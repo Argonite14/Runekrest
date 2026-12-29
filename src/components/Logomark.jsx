@@ -1,4 +1,3 @@
-import React from 'react';
 
 export default function Logomark({ className = "w-6 h-6", stroke = "#C9A84C", strokeWidth = 2 }) {
   return (

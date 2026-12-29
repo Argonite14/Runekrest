@@ -1,8 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useCallback, useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { assetUrl } from '../lib/config';
+import useDocumentTitle from '../hooks/useDocumentTitle';
+import useLockBodyScroll from '../hooks/useLockBodyScroll';
+import useEscapeKey from '../hooks/useEscapeKey';
 
 export default function About() {
+  useDocumentTitle('About the Forge | Runekrest');
   const [modalOpen, setModalOpen] = useState(false);
   const rulersRef = useRef([]);
+
+  const closeModal = useCallback(() => setModalOpen(false), []);
+  useLockBodyScroll(modalOpen);
+  useEscapeKey(closeModal, modalOpen);
 
   // Porting the custom mouse interaction for the ruler marks
   useEffect(() => {
@@ -37,7 +47,7 @@ export default function About() {
           <img
             className="w-full h-full object-cover grayscale opacity-40"
             alt="Misty cliffs in Norway"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTjXY8eUoPCs3BHiYm45tCrQWRuKjlD0ljH6dDmkIp8kRN5afUZ1aJIQrq2mDg3hafBN78CsO268yQigIkfC7rfHHYkXth0iVN_5XnrRRyqXk0Kg390cbOT5Nlz_wCiq-1VvfvHvFHzSdceVDpoKJNh0TTXSrpxia87k1PxVTj1huRr3eNSTID_qVMf587z0gnNxyl0nt0s9zYp39Es7nSeux5OOWSzTGCC4SVQ_1WqhsWf9GNeM7DMh3tZ_jBR-d1126I4SvCOZ8"
+            src={assetUrl('/images/misty-cliffs.jpg')}
           />
         </div>
         <div className="relative z-20 space-y-4 max-w-3xl">
@@ -176,7 +186,8 @@ export default function About() {
             <img
               className="w-full aspect-square object-cover grayscale brightness-75 hover:brightness-100 transition-all duration-700"
               alt="Titanium and Gold mechanism detail"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnvFO2mAD8Ea5IEhL17AX_NTIrT231FsuMWxwHaSw_fTQhhGGbDbFjsoBXOZz4Cr8CVfLqs07GzJnIkanEgbccFz6vyJpkCfbrBpLR_Zr4QczTSVb0AC3-FX8EIzvsS9JqGTlPCQotFQezCWytWcrBnQKRUz3yvthc6q3a93j6DkLntMnDIGPCa08v5U2N9etdvpbjqXVvk-9fyCK0LBGOMqBhIcYmNWJM8UcaP_v8qaOiIbHNhy7_t7h1SLJf4olny0Xm7DNcIvs"
+              src={assetUrl('/images/detail-talisman.jpg')}
+              loading="lazy"
             />
             <div className="absolute bottom-4 left-4 bg-obsidian-deep/80 backdrop-blur-md p-4 border border-glass-stroke select-none">
               <p className="font-label-technical text-[10px] text-primary">COMPONENT_ID: RK-880-TALISMAN</p>
@@ -214,46 +225,100 @@ export default function About() {
         </div>
       </section>
 
+      {/* Shop CTA */}
+      <section className="py-24 px-6 md:px-margin-desktop max-w-container-max mx-auto">
+        <div className="glass-panel corner-brackets p-10 md:p-16 text-center relative overflow-hidden">
+          <div className="absolute inset-0 noise-bg pointer-events-none"></div>
+          <div className="relative z-10">
+            <span className="font-label-technical text-primary uppercase tracking-[0.3em] block mb-3 text-xs">
+              The Archives Are Open
+            </span>
+            <h2 className="font-headline-lg text-3xl md:text-5xl text-on-surface mb-6">Bring an Artifact Home</h2>
+            <p className="font-body-md text-sm md:text-base text-on-surface-variant max-w-xl mx-auto leading-relaxed mb-9">
+              Every piece in the collection is produced in numbered runs and inspected before it leaves the vault.
+              Browse the current archive, or read the field manual for dispatch and warranty details.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                to="/shop"
+                className="btn-primary px-10 py-4 font-label-technical text-xs uppercase tracking-widest"
+              >
+                Shop the Archives
+              </Link>
+              <Link
+                to="/support"
+                className="btn-ghost px-10 py-4 font-label-technical text-xs uppercase tracking-widest"
+              >
+                Read the Field Manual
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Specifications Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 bg-background/90 backdrop-blur-md flex items-center justify-center p-6 z-50 animate-fade-in">
-          <div className="glass-panel p-8 max-w-lg w-full relative">
+        <div
+          className="fixed inset-0 bg-background/90 backdrop-blur-md flex items-center justify-center p-6 z-[80] animate-fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="about-specs-title"
+          onClick={closeModal}
+        >
+          <div
+            className="glass-panel corner-brackets p-8 max-w-lg w-full relative animate-scale-in max-h-[90vh] overflow-y-auto"
+            onClick={(event) => event.stopPropagation()}
+          >
             <button
-              onClick={() => setModalOpen(false)}
+              onClick={closeModal}
               className="absolute top-4 right-4 text-primary hover:opacity-75 transition-opacity"
-              aria-label="Close Modal"
+              aria-label="Close specifications"
             >
               <span className="material-symbols-outlined select-none">close</span>
             </button>
-            <h4 className="font-headline-lg text-primary text-2xl mb-6">Talisman RK-880 specs</h4>
+            <p className="font-label-technical text-[10px] text-primary uppercase tracking-[0.3em] mb-2">
+              Specification_Sheet // RK-880
+            </p>
+            <h4 id="about-specs-title" className="font-headline-lg text-primary text-2xl mb-6">
+              Talisman RK-880 specs
+            </h4>
             <div className="space-y-4 font-label-technical text-xs text-on-surface-variant">
-              <div className="flex justify-between border-b border-glass-stroke/50 pb-2">
+              <div className="flex justify-between gap-4 border-b border-glass-stroke/50 pb-2">
                 <span>MATERIAL</span>
-                <span className="text-on-surface">GRADE 5 ANODIZED TITANIUM</span>
+                <span className="text-on-surface text-right">GRADE 5 ANODIZED TITANIUM</span>
               </div>
-              <div className="flex justify-between border-b border-glass-stroke/50 pb-2">
+              <div className="flex justify-between gap-4 border-b border-glass-stroke/50 pb-2">
                 <span>ENGRAVING</span>
-                <span className="text-on-surface">BEZEL LASER FUT HARK STAVES</span>
+                <span className="text-on-surface text-right">BEZEL LASER FUTHARK STAVES</span>
               </div>
-              <div className="flex justify-between border-b border-glass-stroke/50 pb-2">
+              <div className="flex justify-between gap-4 border-b border-glass-stroke/50 pb-2">
                 <span>FREQUENCY MOD</span>
-                <span className="text-on-surface">7.4 HZ GEOTHERMIC RESONANCE</span>
+                <span className="text-on-surface text-right">7.4 HZ GEOTHERMIC RESONANCE</span>
               </div>
-              <div className="flex justify-between border-b border-glass-stroke/50 pb-2">
+              <div className="flex justify-between gap-4 border-b border-glass-stroke/50 pb-2">
                 <span>TEMPERATURE RANGE</span>
-                <span className="text-on-surface">-40°C TO +85°C</span>
+                <span className="text-on-surface text-right">-40°C TO +85°C</span>
               </div>
-              <div className="flex justify-between pb-2">
+              <div className="flex justify-between gap-4 pb-2">
                 <span>GEOMETRIC ERROR</span>
-                <span className="text-on-surface">&lt; 0.0002MM FRACTAL MATCH</span>
+                <span className="text-on-surface text-right">&lt; 0.0002MM FRACTAL MATCH</span>
               </div>
             </div>
-            <button
-              onClick={() => setModalOpen(false)}
-              className="w-full mt-8 btn-primary py-3 font-label-technical text-xs tracking-widest uppercase"
-            >
-              DISMISS TERM
-            </button>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/product/talisman-rk-880"
+                onClick={closeModal}
+                className="btn-primary flex-1 py-3.5 text-center font-label-technical text-xs tracking-widest uppercase"
+              >
+                Acquire Talisman
+              </Link>
+              <button
+                onClick={closeModal}
+                className="btn-ghost flex-1 py-3.5 font-label-technical text-xs tracking-widest uppercase"
+              >
+                Dismiss Term
+              </button>
+            </div>
           </div>
         </div>
       )}
