@@ -11,7 +11,6 @@ import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 
 const moonlitCitadel = new URL('../assets/Moonlit-Citadel-Over-the-Misty-Valley.png', import.meta.url).href;
 
-const HOME_CATEGORIES = ['apparel', 'technology', 'lifestyle'];
 const AUTO_ADVANCE_MS = 8000;
 
 function HeroProductWindow({ product, status, error, reload, index, total, onPrevious, onNext, live }) {
@@ -178,7 +177,7 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
 
 export default function Home() {
   useDocumentTitle('Runekrest | Modern Precision. Ancient Soul.');
-  const { products, status, error, reload, getCategory } = useCatalog();
+  const { products, status, error, reload } = useCatalog();
 
   const [activeProduct, setActiveProduct] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -382,44 +381,6 @@ export default function Home() {
             <div className="w-px h-16 bg-gradient-to-b from-primary to-transparent"></div>
           </div>
         </Reveal>
-      </section>
-
-      {/* Categories Bento Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-3">
-        {HOME_CATEGORIES.map((categoryId, index) => {
-          const category = getCategory(categoryId);
-          if (!category) return null;
-          return (
-            <Link
-              key={category.id}
-              to={`/shop?category=${category.id}`}
-              className={`group relative h-[60vh] md:h-[70vh] overflow-hidden flex items-end p-6 md:p-10 lg:p-12 border-glass-stroke/10 border-b md:border-b-0 ${
-                index < HOME_CATEGORIES.length - 1 ? 'md:border-r' : ''
-              }`}
-            >
-              <img
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 grayscale group-hover:grayscale-0 brightness-[0.65]"
-                alt={`${category.label} category`}
-                src={assetUrl(category.image)}
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-obsidian-deep/45 group-hover:bg-obsidian-deep/20 transition-colors"></div>
-              <div className="relative z-10 w-full">
-                <span className="font-label-technical text-primary uppercase tracking-[0.4em] mb-2 block text-[10px] md:text-xs">
-                  Category {String(index + 1).padStart(2, '0')} // {category.tagline}
-                </span>
-                <h3 className="font-display-lg text-3xl md:text-5xl text-on-surface mb-6 select-none">{category.label}</h3>
-                <div className="technical-divider mb-8 w-3/4 opacity-50"></div>
-                <div className="flex items-center gap-4 text-primary font-label-technical uppercase tracking-widest text-xs md:text-sm">
-                  {category.accent}
-                  <span className="material-symbols-outlined transition-transform group-hover:translate-x-2 select-none">
-                    arrow_right_alt
-                  </span>
-                </div>
-              </div>
-            </Link>
-          );
-        })}
       </section>
 
       {/* About Teaser */}
