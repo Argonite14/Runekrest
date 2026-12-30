@@ -104,15 +104,16 @@ export default function Home() {
           <figure className="flex flex-col lg:col-span-6 lg:border-l lg:border-rule lg:pl-10">
             <div className="hero-spread relative min-h-[320px] flex-1 overflow-hidden border border-rule lg:min-h-[520px]">
               <img
-                className="photo-mono h-full w-full object-cover"
-                src={assetUrl('/images/toolroom.jpg')}
-                alt="Steel lathe centres and tool bits resting in a worn tray against a workshop wall"
-                width="1920"
-                height="1280"
+                className="h-full w-full object-cover"
+                src={assetUrl('/images/citadel.png')}
+                alt="Moonlit citadel over a misty valley under a full moon with ancient sentinel silhouette"
+                width="1672"
+                height="941"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-deep/80 via-transparent to-transparent"></div>
             </div>
             <figcaption className="mt-3 text-xs leading-relaxed text-muted">
-              Tool hall, Haltern am See. Photograph by Dietmar Rabich, CC BY-SA 4.0.
+               The Citadel at Moonrise. Studio concept painting, 2026.
             </figcaption>
           </figure>
         </div>

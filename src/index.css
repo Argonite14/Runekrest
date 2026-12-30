@@ -21,29 +21,29 @@
   --color-*: initial;
   --font-*: initial;
 
-  /* Palette: cool drafting paper, deep blue-black ink, one enamel orange signal */
-  --color-paper: oklch(94.5% 0.006 240);
-  --color-paper-2: oklch(91% 0.008 240);
-  --color-paper-3: oklch(85% 0.01 240);
-  --color-ink: oklch(19% 0.012 245);
-  --color-ink-2: oklch(27% 0.014 245);
-  --color-ink-3: oklch(36% 0.012 245);
-  --color-muted: oklch(43% 0.012 245);
-  --color-rule: oklch(77% 0.008 240);
-  --color-rule-dark: oklch(72% 0.008 240);
-  --color-accent: oklch(50% 0.16 40);
-  --color-accent-2: oklch(56% 0.17 42);
-  --color-accent-ink: oklch(98% 0.006 60);
-  --color-focus: oklch(46% 0.17 40);
-  --color-danger: oklch(48% 0.17 27);
+  /* Palette: Dark fantasy obsidian, midnight mist, burnished gold & amber fire */
+  --color-paper: oklch(14% 0.015 250);
+  --color-paper-2: oklch(18% 0.018 250);
+  --color-paper-3: oklch(24% 0.02 250);
+  --color-ink: oklch(95% 0.005 80);
+  --color-ink-2: oklch(85% 0.008 80);
+  --color-ink-3: oklch(75% 0.01 80);
+  --color-muted: oklch(65% 0.012 250);
+  --color-rule: oklch(28% 0.02 250);
+  --color-rule-dark: oklch(35% 0.025 250);
+  --color-accent: oklch(70% 0.18 55);
+  --color-accent-2: oklch(78% 0.16 65);
+  --color-accent-ink: oklch(12% 0.02 250);
+  --color-focus: oklch(72% 0.18 55);
+  --color-danger: oklch(58% 0.2 25);
   --color-on-danger: oklch(98% 0.008 60);
-  --color-success: oklch(44% 0.09 158);
-  --color-scrim: oklch(19% 0.012 245 / 0.62);
+  --color-success: oklch(65% 0.12 150);
+  --color-scrim: oklch(10% 0.02 250 / 0.85);
 
   /* Role aliases kept so shared commerce surfaces follow the same tokens */
   --color-background: var(--color-paper);
   --color-on-background: var(--color-ink);
-  --color-surface: var(--color-paper);
+  --color-surface: var(--color-paper-2);
   --color-on-surface: var(--color-ink);
   --color-on-surface-variant: var(--color-muted);
   --color-primary: var(--color-accent);
@@ -53,16 +53,16 @@
   --color-outline: var(--color-muted);
   --color-outline-variant: var(--color-rule);
   --color-glass-stroke: var(--color-rule);
-  --color-obsidian-deep: var(--color-ink);
-  --color-obsidian-deeper: oklch(15% 0.012 245);
+  --color-obsidian-deep: oklch(10% 0.02 250);
+  --color-obsidian-deeper: oklch(8% 0.02 250);
   --color-surface-container-lowest: var(--color-paper);
   --color-surface-container-low: var(--color-paper-2);
   --color-surface-container: var(--color-paper-2);
   --color-surface-container-high: var(--color-paper-3);
   --color-surface-container-highest: var(--color-paper-3);
   --color-burnished-gold: var(--color-accent);
-  --color-aged-parchment: var(--color-paper);
-  --color-forest-mist: var(--color-ink-2);
+  --color-aged-parchment: var(--color-paper-2);
+  --color-forest-mist: oklch(22% 0.025 220);
 
   /* Two families, three weights in use: Newsreader 500, Archivo 400 and 600 */
   --font-display: "Newsreader", Georgia, serif;
@@ -108,26 +108,26 @@
  */
 :root,
 [data-theme="light"] {
-  --color-paper: oklch(94.5% 0.006 240);
-  --color-paper-2: oklch(91% 0.008 240);
-  --color-paper-3: oklch(85% 0.01 240);
-  --color-ink: oklch(19% 0.012 245);
-  --color-ink-2: oklch(27% 0.014 245);
-  --color-ink-3: oklch(36% 0.012 245);
-  --color-muted: oklch(43% 0.012 245);
-  --color-rule: oklch(77% 0.008 240);
-  --color-rule-dark: oklch(72% 0.008 240);
-  --color-accent: oklch(50% 0.16 40);
-  --color-accent-2: oklch(56% 0.17 42);
-  --color-accent-ink: oklch(98% 0.006 60);
-  --color-focus: oklch(46% 0.17 40);
-  --color-danger: oklch(48% 0.17 27);
+  --color-paper: oklch(14% 0.015 250);
+  --color-paper-2: oklch(18% 0.018 250);
+  --color-paper-3: oklch(24% 0.02 250);
+  --color-ink: oklch(95% 0.005 80);
+  --color-ink-2: oklch(85% 0.008 80);
+  --color-ink-3: oklch(75% 0.01 80);
+  --color-muted: oklch(65% 0.012 250);
+  --color-rule: oklch(28% 0.02 250);
+  --color-rule-dark: oklch(35% 0.025 250);
+  --color-accent: oklch(70% 0.18 55);
+  --color-accent-2: oklch(78% 0.16 65);
+  --color-accent-ink: oklch(12% 0.02 250);
+  --color-focus: oklch(72% 0.18 55);
+  --color-danger: oklch(58% 0.2 25);
   --color-on-danger: oklch(98% 0.008 60);
-  --color-success: oklch(44% 0.09 158);
-  --color-scrim: oklch(19% 0.012 245 / 0.62);
+  --color-success: oklch(65% 0.12 150);
+  --color-scrim: oklch(10% 0.02 250 / 0.85);
   --color-background: var(--color-paper);
   --color-on-background: var(--color-ink);
-  --color-surface: var(--color-paper);
+  --color-surface: var(--color-paper-2);
   --color-on-surface: var(--color-ink);
   --color-on-surface-variant: var(--color-muted);
   --color-primary: var(--color-accent);
@@ -137,16 +137,16 @@
   --color-outline: var(--color-muted);
   --color-outline-variant: var(--color-rule);
   --color-glass-stroke: var(--color-rule);
-  --color-obsidian-deep: var(--color-ink);
-  --color-obsidian-deeper: oklch(15% 0.012 245);
+  --color-obsidian-deep: oklch(10% 0.02 250);
+  --color-obsidian-deeper: oklch(8% 0.02 250);
   --color-surface-container-lowest: var(--color-paper);
   --color-surface-container-low: var(--color-paper-2);
   --color-surface-container: var(--color-paper-2);
   --color-surface-container-high: var(--color-paper-3);
   --color-surface-container-highest: var(--color-paper-3);
   --color-burnished-gold: var(--color-accent);
-  --color-aged-parchment: var(--color-paper);
-  --color-forest-mist: var(--color-ink-2);
+  --color-aged-parchment: var(--color-paper-2);
+  --color-forest-mist: oklch(22% 0.025 220);
 }
 
 :root {
@@ -553,12 +553,14 @@
 
   .panel {
     background-color: var(--color-paper);
+    color: var(--color-ink);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
   }
 
   .card {
     background-color: var(--color-paper);
+    color: var(--color-ink);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-card);
   }
