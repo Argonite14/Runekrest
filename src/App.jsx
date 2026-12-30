@@ -62,7 +62,13 @@ function AppContent() {
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen relative overflow-x-hidden bg-background text-on-surface">
+    // Astryx scope boundary: keeps Astryx's raw heading/paragraph typography from
+    // overriding the storefront's inherited Tailwind styles, while tokens and
+    // Astryx components remain available inside.
+    <div
+      data-astryx-theme="runekrest"
+      className="flex flex-col min-h-screen relative overflow-x-hidden bg-background text-on-surface font-body-md text-base"
+    >
       <a
         href="#main-content"
         className="sr-only-focusable fixed top-3 left-3 z-[120] bg-primary text-on-primary px-5 py-3 font-label-technical text-xs uppercase tracking-widest"

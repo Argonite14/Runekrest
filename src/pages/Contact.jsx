@@ -178,9 +178,9 @@ export default function Contact() {
                 />
 
                 {submitError ? (
-                  <div role="alert" className="flex items-start gap-3 border border-error/40 bg-error/10 px-4 py-3.5">
-                    <span className="material-symbols-outlined text-error text-lg shrink-0">error</span>
-                    <p className="font-label-technical text-[10px] text-error leading-relaxed tracking-wide">
+                  <div role="alert" className="flex items-start gap-3 border border-danger/40 bg-danger/10 px-4 py-3.5">
+                    <span className="material-symbols-outlined text-danger text-lg shrink-0">error</span>
+                    <p className="font-label-technical text-[10px] text-danger leading-relaxed tracking-wide">
                       {submitError}
                     </p>
                   </div>

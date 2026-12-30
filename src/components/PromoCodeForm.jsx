@@ -52,7 +52,7 @@ export default function PromoCodeForm({ className = '' }) {
             removeDiscount();
             notify(`Rune code ${discountActive.code} removed.`, { tone: 'info' });
           }}
-          className="text-outline hover:text-error transition-colors shrink-0"
+          className="text-outline hover:text-danger transition-colors shrink-0"
           aria-label={`Remove promo code ${discountActive.code}`}
         >
           <span className="material-symbols-outlined text-base">close</span>
@@ -107,7 +107,7 @@ export default function PromoCodeForm({ className = '' }) {
             </button>
           </div>
           {error ? (
-            <p id="promo-code-error" role="alert" className="mt-2 font-label-technical text-[10px] text-error tracking-wide">
+            <p id="promo-code-error" role="alert" className="mt-2 font-label-technical text-[10px] text-danger tracking-wide">
               {error}
             </p>
           ) : IS_MOCK_CHECKOUT ? (

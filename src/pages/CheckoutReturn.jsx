@@ -171,10 +171,10 @@ export default function CheckoutReturn() {
         >
           <div
             role="alert"
-            className="mb-8 flex items-start gap-3 border border-error/40 bg-error/10 px-4 py-3.5 text-left"
+            className="mb-8 flex items-start gap-3 border border-danger/40 bg-danger/10 px-4 py-3.5 text-left"
           >
-            <span className="material-symbols-outlined text-error text-lg shrink-0">error</span>
-            <p className="font-label-technical text-[10px] text-error leading-relaxed tracking-wide">{errorMessage}</p>
+            <span className="material-symbols-outlined text-danger text-lg shrink-0">error</span>
+            <p className="font-label-technical text-[10px] text-danger leading-relaxed tracking-wide">{errorMessage}</p>
           </div>
           <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-8">
             If authorization completed on {CHECKOUT_PROVIDER_LABEL}, the receipt may take a moment to propagate. Retry

@@ -141,7 +141,7 @@ export default function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.key)}
-                          className="inline-flex items-center gap-1 font-label-technical text-[9px] uppercase tracking-widest text-outline hover:text-error transition-colors"
+                          className="inline-flex items-center gap-1 font-label-technical text-[9px] uppercase tracking-widest text-outline hover:text-danger transition-colors"
                           aria-label={`Remove ${item.title} from manifest`}
                         >
                           <span className="material-symbols-outlined text-sm">delete</span>

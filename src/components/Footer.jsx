@@ -184,7 +184,7 @@ export default function Footer() {
             </p>
           ) : null}
           {status === 'error' ? (
-            <p id="newsletter-error" role="alert" className="mt-3 font-label-technical text-[10px] text-error tracking-wide">
+            <p id="newsletter-error" role="alert" className="mt-3 font-label-technical text-[10px] text-danger tracking-wide">
               {errorMessage}
             </p>
           ) : null}

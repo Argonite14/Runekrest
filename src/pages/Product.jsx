@@ -409,7 +409,7 @@ export default function Product() {
                 </div>
                 <p
                   className={`mt-3 font-label-technical text-[10px] tracking-[0.15em] uppercase ${
-                    isOut ? 'text-error' : stock <= 5 ? 'text-primary' : 'text-outline'
+                    isOut ? 'text-danger' : stock <= 5 ? 'text-primary' : 'text-outline'
                   }`}
                 >
                   {stockLabel}
@@ -418,7 +418,7 @@ export default function Product() {
             ) : (
               <p
                 className={`mb-7 font-label-technical text-[10px] tracking-[0.15em] uppercase ${
-                  isOut ? 'text-error' : stock <= 5 ? 'text-primary' : 'text-outline'
+                  isOut ? 'text-danger' : stock <= 5 ? 'text-primary' : 'text-outline'
                 }`}
               >
                 {stockLabel}

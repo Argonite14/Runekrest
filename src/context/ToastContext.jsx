@@ -10,7 +10,7 @@ const TONE_ICON = {
 
 const TONE_STYLE = {
   success: 'text-primary',
-  error: 'text-error',
+  error: 'text-danger',
   info: 'text-primary',
 };
 

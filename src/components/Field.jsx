@@ -31,7 +31,7 @@ export default function Field({
   const fieldId = id || `field-${name}-${generatedId}`;
   const describedBy = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
   const stateClasses = error
-    ? 'border-error/70 focus:border-error'
+    ? 'border-danger/70 focus:border-danger'
     : 'border-outline/30 focus:border-primary';
   const controlClasses = `${CONTROL_BASE} ${stateClasses} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
 
@@ -79,7 +79,7 @@ export default function Field({
       )}
 
       {error ? (
-        <p id={`${fieldId}-error`} role="alert" className="mt-2 font-label-technical text-[10px] text-error tracking-wide">
+        <p id={`${fieldId}-error`} role="alert" className="mt-2 font-label-technical text-[10px] text-danger tracking-wide">
           {error}
         </p>
       ) : hint ? (

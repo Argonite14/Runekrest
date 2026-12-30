@@ -84,7 +84,7 @@ export default function Cart() {
                     clearCart();
                     notify('Manifest cleared.', { tone: 'info' });
                   }}
-                  className="font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-error transition-colors inline-flex items-center gap-1.5"
+                  className="font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-danger transition-colors inline-flex items-center gap-1.5"
                 >
                   <span className="material-symbols-outlined text-sm">delete_sweep</span>
                   Clear manifest
@@ -144,7 +144,7 @@ export default function Cart() {
                             removeItem(item.key);
                             notify(`${item.title} removed from manifest.`, { tone: 'info' });
                           }}
-                          className="inline-flex items-center gap-1.5 font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-error transition-colors"
+                          className="inline-flex items-center gap-1.5 font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-danger transition-colors"
                           aria-label={`Remove ${item.title} from manifest`}
                         >
                           <span className="material-symbols-outlined text-sm">delete</span>

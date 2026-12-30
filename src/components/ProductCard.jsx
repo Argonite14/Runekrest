@@ -34,8 +34,8 @@ export default function ProductCard({ product, className = '' }) {
         </div>
 
         {soldOut ? (
-          <div className="absolute bottom-4 left-4 bg-obsidian-deep/85 backdrop-blur-md border border-error/40 px-3 py-1">
-            <span className="font-label-technical text-[9px] text-error tracking-widest uppercase">Sold Out // Vault Empty</span>
+          <div className="absolute bottom-4 left-4 bg-obsidian-deep/85 backdrop-blur-md border border-danger/40 px-3 py-1">
+            <span className="font-label-technical text-[9px] text-danger tracking-widest uppercase">Sold Out // Vault Empty</span>
           </div>
         ) : null}
       </div>
