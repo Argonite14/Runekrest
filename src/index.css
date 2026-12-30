@@ -114,6 +114,26 @@ html.no-snap {
   scroll-snap-type: none;
 }
 
+/* Homepage: strong, centered section snapping on desktop. */
+html.home-snap-root {
+  scroll-padding-top: 0;
+}
+
+.home-snap > section {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 1024px) {
+  html.home-snap-root {
+    scroll-snap-type: y mandatory;
+  }
+
+  .home-snap > section {
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+}
+
 body {
   background-color: #131315;
   color: #e5e1e4;

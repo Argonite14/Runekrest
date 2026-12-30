@@ -67,7 +67,7 @@ function AppContent() {
     // Astryx components remain available inside.
     <div
       data-astryx-theme="runekrest"
-      className="flex flex-col min-h-screen relative overflow-x-hidden bg-background text-on-surface font-body-md text-base"
+      className="flex flex-col min-h-screen relative overflow-x-clip bg-background text-on-surface font-body-md text-base"
     >
       <a
         href="#main-content"

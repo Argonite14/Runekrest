@@ -179,6 +179,13 @@ export default function Home() {
   useDocumentTitle('Runekrest | Modern Precision. Ancient Soul.');
   const { products, status, error, reload } = useCatalog();
 
+  // Scope the stronger section-snap behaviour to the homepage only.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('home-snap-root');
+    return () => root.classList.remove('home-snap-root');
+  }, []);
+
   const [activeProduct, setActiveProduct] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
@@ -214,7 +221,7 @@ export default function Home() {
   const showNext = () => goToProduct(currentIndex + 1);
 
   return (
-    <div className="relative">
+    <div className="home-snap relative">
       <div className="absolute inset-0 noise-bg pointer-events-none"></div>
 
       {/* Hero with embedded one-product Curated Selection window */}
@@ -357,7 +364,7 @@ export default function Home() {
       </section>
 
       {/* Brand Statement */}
-      <section className="relative py-32 bg-obsidian-deep overflow-hidden">
+      <section className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-obsidian-deep py-32">
         <div className="noise-bg"></div>
         <Reveal className="px-6 md:px-margin-desktop max-w-container-max mx-auto relative z-10 flex flex-col items-center text-center">
           <div className="flex items-center gap-4 mb-12">
@@ -384,7 +391,7 @@ export default function Home() {
       </section>
 
       {/* About Teaser */}
-      <section className="py-32 bg-surface">
+      <section className="flex min-h-screen flex-col justify-center bg-surface py-32">
         <div className="px-6 md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
           <Reveal className="lg:col-span-5 mb-12 lg:mb-0">
             <span className="font-label-technical text-primary uppercase tracking-[0.3em] block mb-6 text-xs">Our Philosophy</span>
