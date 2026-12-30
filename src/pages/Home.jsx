@@ -18,8 +18,8 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
   const controlsDisabled = status !== 'ready' || total <= 1;
 
   return (
-    <div className="glass-panel relative w-full shrink-0 overflow-hidden lg:w-[320px] xl:w-[350px]">
-      <div className="flex items-center justify-between gap-3 border-b border-glass-stroke bg-obsidian-deep/50 px-4 py-3">
+    <div className="glass-panel relative flex h-[440px] w-full shrink-0 flex-col overflow-hidden lg:w-[320px] xl:w-[350px]">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-glass-stroke bg-obsidian-deep/50 px-4 py-3">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
           <span className="font-label-technical text-[10px] uppercase tracking-[0.22em] text-primary">
@@ -51,18 +51,18 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
         </div>
       </div>
 
-      <div aria-live={live ? 'polite' : 'off'}>
+      <div className="flex min-h-0 flex-1 flex-col" aria-live={live ? 'polite' : 'off'}>
         {status === 'loading' ? (
-          <div className="animate-pulse" aria-label="Loading curated product">
-            <div className="aspect-[4/3] bg-surface-container"></div>
-            <div className="space-y-3 p-5">
+          <div className="flex h-full flex-col animate-pulse" aria-label="Loading curated product">
+            <div className="min-h-0 flex-1 bg-surface-container"></div>
+            <div className="h-[184px] shrink-0 space-y-3 border-t border-glass-stroke p-5">
               <div className="h-3 w-1/3 bg-surface-container"></div>
               <div className="h-5 w-2/3 bg-surface-container"></div>
               <div className="h-3 w-full bg-surface-container"></div>
             </div>
           </div>
         ) : status === 'error' ? (
-          <div className="p-6 text-center">
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <span className="material-symbols-outlined text-3xl text-primary/70 mb-2">cloud_off</span>
             <p className="font-headline-lg text-lg text-on-surface mb-2">Archives out of reach</p>
             <p className="font-label-technical text-[9px] text-on-surface-variant tracking-wide mb-4">{error}</p>
@@ -76,8 +76,8 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
           </div>
         ) : product ? (
           product.locked ? (
-            <article key={product.id} className="group">
-              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-glass-stroke bg-surface-container">
+            <article key={product.id} className="group flex h-full flex-col">
+              <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden border-b border-glass-stroke bg-surface-container">
                 <div className="absolute inset-0 technical-grid opacity-40 pointer-events-none"></div>
                 <div className="relative text-center">
                   <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-glass-stroke text-outline/60 transition-colors duration-500 group-hover:border-primary/60 group-hover:text-primary">
@@ -98,16 +98,16 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
                   </span>
                 </div>
               </div>
-              <div className="p-5">
-                <div className="mb-2 flex items-start justify-between gap-3">
-                  <h2 className="font-headline-lg text-xl leading-tight text-on-surface">{product.title}</h2>
+              <div className="flex h-[184px] shrink-0 flex-col p-5">
+                <div className="mb-2 flex min-h-[50px] items-start justify-between gap-3">
+                  <h2 className="line-clamp-2 font-headline-lg text-xl leading-tight text-on-surface">{product.title}</h2>
                   <span className="pt-0.5 font-label-technical text-sm text-outline">TBA</span>
                 </div>
-                <p className="mb-4 line-clamp-2 font-body-md text-xs leading-relaxed text-on-surface-variant">
+                <p className="mb-3 line-clamp-2 h-[40px] font-body-md text-xs leading-relaxed text-on-surface-variant">
                   {product.description}
                 </p>
-                <div className="technical-divider mb-4 opacity-70"></div>
-                <div className="flex items-center justify-between gap-3">
+                <div className="technical-divider mb-3 mt-auto opacity-70"></div>
+                <div className="flex h-5 items-center justify-between gap-3">
                   <span className="truncate font-label-technical text-[10px] uppercase tracking-wider text-outline">
                     {product.tagline}
                   </span>
@@ -124,8 +124,8 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
               </div>
             </article>
           ) : (
-            <Link key={product.id} to={`/product/${product.slug}`} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden border-b border-glass-stroke">
+            <Link key={product.id} to={`/product/${product.slug}`} className="group flex h-full flex-col">
+              <div className="relative min-h-0 flex-1 overflow-hidden border-b border-glass-stroke">
                 <ProductImagePlaceholder className="transition-transform duration-700 ease-out group-hover:scale-105" />
                 <div className="absolute left-3 top-3 border border-glass-stroke bg-obsidian-deep/70 px-2.5 py-1 backdrop-blur-md">
                   <span className="font-label-technical text-[8px] uppercase tracking-[0.18em] text-primary">
@@ -133,17 +133,20 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
                   </span>
                 </div>
               </div>
-              <div className="p-5">
-                <div className="mb-2 flex items-start justify-between gap-3">
-                  <h2 className="font-headline-lg text-xl leading-tight text-on-surface transition-colors duration-300 group-hover:text-primary">
+              <div className="flex h-[184px] shrink-0 flex-col p-5">
+                <div className="mb-2 flex min-h-[50px] items-start justify-between gap-3">
+                  <h2 className="line-clamp-2 font-headline-lg text-xl leading-tight text-on-surface transition-colors duration-300 group-hover:text-primary">
                     {product.title}
                   </h2>
                   <span className="whitespace-nowrap pt-0.5 font-label-technical text-sm text-primary">
                     {formatMoney(product.price)}
                   </span>
                 </div>
-                <div className="technical-divider mb-4 opacity-70"></div>
-                <div className="flex items-center justify-between gap-3">
+                <p className="mb-3 line-clamp-2 h-[40px] font-body-md text-xs leading-relaxed text-on-surface-variant">
+                  {product.description}
+                </p>
+                <div className="technical-divider mb-3 mt-auto opacity-70"></div>
+                <div className="flex h-5 items-center justify-between gap-3">
                   <span className="truncate font-label-technical text-[10px] uppercase tracking-wider text-outline">
                     {product.tagline}
                   </span>
@@ -158,7 +161,7 @@ function HeroProductWindow({ product, status, error, reload, index, total, onPre
             </Link>
           )
         ) : (
-          <div className="p-6 text-center">
+          <div className="flex h-full flex-col items-center justify-center p-6 text-center">
             <p className="mb-4 font-headline-lg text-lg text-on-surface">New artifacts coming soon</p>
             <Link
               to="/shop"
