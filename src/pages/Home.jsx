@@ -7,20 +7,177 @@ import { formatMoney } from '../lib/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import Reveal from '../components/Reveal';
-import UpcomingCard from '../components/UpcomingCard';
 import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 
 const moonlitCitadel = new URL('../assets/Moonlit-Citadel-Over-the-Misty-Valley.png', import.meta.url).href;
 
 const HOME_CATEGORIES = ['apparel', 'technology', 'lifestyle'];
-const SLIDE_COUNT = 2;
 const AUTO_ADVANCE_MS = 8000;
+
+function HeroProductWindow({ product, status, error, reload, index, total, onPrevious, onNext, live }) {
+  const controlsDisabled = status !== 'ready' || total <= 1;
+
+  return (
+    <div className="glass-panel relative w-full shrink-0 overflow-hidden lg:w-[320px] xl:w-[350px]">
+      <div className="flex items-center justify-between gap-3 border-b border-glass-stroke bg-obsidian-deep/50 px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
+          <span className="font-label-technical text-[10px] uppercase tracking-[0.22em] text-primary">
+            Curated Selection
+          </span>
+          <span className="font-label-technical text-[9px] tracking-[0.15em] text-outline">
+            {total > 0 ? `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}` : '-- / --'}
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onPrevious}
+            disabled={controlsDisabled}
+            aria-label="Show previous product"
+            className="inline-flex h-7 w-7 items-center justify-center border border-glass-stroke text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span className="material-symbols-outlined text-base select-none">chevron_left</span>
+          </button>
+          <button
+            type="button"
+            onClick={onNext}
+            disabled={controlsDisabled}
+            aria-label="Show next product"
+            className="inline-flex h-7 w-7 items-center justify-center border border-glass-stroke text-primary transition-colors hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <span className="material-symbols-outlined text-base select-none">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div aria-live={live ? 'polite' : 'off'}>
+        {status === 'loading' ? (
+          <div className="animate-pulse" aria-label="Loading curated product">
+            <div className="aspect-[4/3] bg-surface-container"></div>
+            <div className="space-y-3 p-5">
+              <div className="h-3 w-1/3 bg-surface-container"></div>
+              <div className="h-5 w-2/3 bg-surface-container"></div>
+              <div className="h-3 w-full bg-surface-container"></div>
+            </div>
+          </div>
+        ) : status === 'error' ? (
+          <div className="p-6 text-center">
+            <span className="material-symbols-outlined text-3xl text-primary/70 mb-2">cloud_off</span>
+            <p className="font-headline-lg text-lg text-on-surface mb-2">Archives out of reach</p>
+            <p className="font-label-technical text-[9px] text-on-surface-variant tracking-wide mb-4">{error}</p>
+            <button
+              type="button"
+              onClick={reload}
+              className="btn-primary px-6 py-2.5 font-label-technical text-[10px] uppercase tracking-widest"
+            >
+              Retry Connection
+            </button>
+          </div>
+        ) : product ? (
+          product.locked ? (
+            <article key={product.id} className="group">
+              <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-glass-stroke bg-surface-container">
+                <div className="absolute inset-0 technical-grid opacity-40 pointer-events-none"></div>
+                <div className="relative text-center">
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-glass-stroke text-outline/60 transition-colors duration-500 group-hover:border-primary/60 group-hover:text-primary">
+                    <span className="material-symbols-outlined text-2xl">lock</span>
+                  </span>
+                  <p className="mt-3 font-label-technical text-[9px] uppercase tracking-[0.25em] text-outline/60">
+                    Decryption Required
+                  </p>
+                </div>
+                <div className="absolute left-3 top-3 border border-glass-stroke bg-obsidian-deep/70 px-2.5 py-1 backdrop-blur-md">
+                  <span className="font-label-technical text-[8px] uppercase tracking-[0.18em] text-primary">
+                    {product.eyebrow}
+                  </span>
+                </div>
+                <div className="absolute right-3 top-3 rounded-full border border-glass-stroke bg-obsidian-deep/70 px-2.5 py-1 backdrop-blur-md">
+                  <span className="font-label-technical text-[8px] uppercase tracking-wider text-outline">
+                    {product.badge}
+                  </span>
+                </div>
+              </div>
+              <div className="p-5">
+                <div className="mb-2 flex items-start justify-between gap-3">
+                  <h2 className="font-headline-lg text-xl leading-tight text-on-surface">{product.title}</h2>
+                  <span className="pt-0.5 font-label-technical text-sm text-outline">TBA</span>
+                </div>
+                <p className="mb-4 line-clamp-2 font-body-md text-xs leading-relaxed text-on-surface-variant">
+                  {product.description}
+                </p>
+                <div className="technical-divider mb-4 opacity-70"></div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate font-label-technical text-[10px] uppercase tracking-wider text-outline">
+                    {product.tagline}
+                  </span>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap font-label-technical text-[10px] uppercase tracking-widest text-primary transition-opacity hover:opacity-80"
+                  >
+                    Notify Me
+                    <span className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-0.5">
+                      north_east
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ) : (
+            <Link key={product.id} to={`/product/${product.slug}`} className="group block">
+              <div className="relative aspect-[4/3] overflow-hidden border-b border-glass-stroke">
+                <ProductImagePlaceholder className="transition-transform duration-700 ease-out group-hover:scale-105" />
+                <div className="absolute left-3 top-3 border border-glass-stroke bg-obsidian-deep/70 px-2.5 py-1 backdrop-blur-md">
+                  <span className="font-label-technical text-[8px] uppercase tracking-[0.18em] text-primary">
+                    {product.eyebrow}
+                  </span>
+                </div>
+              </div>
+              <div className="p-5">
+                <div className="mb-2 flex items-start justify-between gap-3">
+                  <h2 className="font-headline-lg text-xl leading-tight text-on-surface transition-colors duration-300 group-hover:text-primary">
+                    {product.title}
+                  </h2>
+                  <span className="whitespace-nowrap pt-0.5 font-label-technical text-sm text-primary">
+                    {formatMoney(product.price)}
+                  </span>
+                </div>
+                <div className="technical-divider mb-4 opacity-70"></div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate font-label-technical text-[10px] uppercase tracking-wider text-outline">
+                    {product.tagline}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-label-technical text-[10px] uppercase tracking-widest text-primary">
+                    View Artifact
+                    <span className="material-symbols-outlined text-sm transition-transform duration-300 group-hover:translate-x-0.5">
+                      arrow_forward_ios
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )
+        ) : (
+          <div className="p-6 text-center">
+            <p className="mb-4 font-headline-lg text-lg text-on-surface">New artifacts coming soon</p>
+            <Link
+              to="/shop"
+              className="btn-primary inline-flex px-6 py-2.5 font-label-technical text-[10px] uppercase tracking-widest"
+            >
+              Browse the Archives
+            </Link>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   useDocumentTitle('Runekrest | Modern Precision. Ancient Soul.');
   const { products, status, error, reload, getCategory } = useCatalog();
 
-  const [activeSlide, setActiveSlide] = useState(0);
+  const [activeProduct, setActiveProduct] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocusWithin, setIsFocusWithin] = useState(false);
@@ -33,27 +190,34 @@ export default function Home() {
     );
   }, [products]);
 
-  const autoAdvancePaused = isPaused || isHovered || isFocusWithin || prefersReducedMotion;
+  const total = featured.length;
+  const currentIndex = total > 0 ? activeProduct % total : 0;
+  const currentProduct = total > 0 ? featured[currentIndex] : null;
+  const autoAdvancePaused =
+    isPaused || isHovered || isFocusWithin || prefersReducedMotion || total <= 1 || status !== 'ready';
 
   useEffect(() => {
     if (autoAdvancePaused) return undefined;
     const timer = window.setInterval(() => {
-      setActiveSlide((slide) => (slide + 1) % SLIDE_COUNT);
+      setActiveProduct((index) => (index + 1) % total);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [autoAdvancePaused, activeSlide]);
+  }, [autoAdvancePaused, total, currentIndex]);
 
-  const goToSlide = (index) => setActiveSlide(((index % SLIDE_COUNT) + SLIDE_COUNT) % SLIDE_COUNT);
-  const showPrevious = () => setActiveSlide((slide) => (slide - 1 + SLIDE_COUNT) % SLIDE_COUNT);
-  const showNext = () => setActiveSlide((slide) => (slide + 1) % SLIDE_COUNT);
+  const goToProduct = (index) => {
+    if (total <= 0) return;
+    setActiveProduct(((index % total) + total) % total);
+  };
+  const showPrevious = () => goToProduct(currentIndex - 1);
+  const showNext = () => goToProduct(currentIndex + 1);
 
   return (
     <div className="relative">
       <div className="absolute inset-0 noise-bg pointer-events-none"></div>
 
-      {/* Main Home Carousel: hero + Curated Selection */}
+      {/* Hero with embedded one-product Curated Selection window */}
       <section
-        className="relative h-screen min-h-[600px] w-full overflow-hidden bg-obsidian-deep"
+        className="relative min-h-screen w-full overflow-hidden bg-obsidian-deep"
         role="region"
         aria-roledescription="carousel"
         aria-label="Runekrest highlights"
@@ -64,171 +228,76 @@ export default function Home() {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsFocusWithin(false);
         }}
       >
-        <div
-          className="flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
-          aria-live={autoAdvancePaused ? 'polite' : 'off'}
-        >
-          {/* Slide 1: Main hero */}
-          <div
-            role="group"
-            aria-roledescription="slide"
-            aria-label="Slide 1 of 2: Modern Precision, Ancient Soul"
-            aria-hidden={activeSlide !== 0}
-            inert={activeSlide !== 0 ? true : undefined}
-            className="relative h-full w-full shrink-0 overflow-hidden"
-          >
-            <div className="absolute inset-0 z-0">
-              <img
-                alt="Moonlit Citadel Over the Misty Valley"
-                className="w-full h-full object-cover grayscale brightness-[0.4] scale-105"
-                src={moonlitCitadel}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian-deep via-transparent to-transparent"></div>
+        <div className="absolute inset-0 z-0">
+          <img
+            alt="Moonlit Citadel Over the Misty Valley"
+            className="h-full w-full scale-105 object-cover grayscale brightness-[0.4]"
+            src={moonlitCitadel}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian-deep via-transparent to-transparent"></div>
+        </div>
+
+        <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-container-max flex-col justify-center gap-10 px-6 pb-28 pt-28 md:px-margin-desktop lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-28">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 bg-obsidian-deep/80 border border-glass-stroke px-4 py-1.5 rounded-full mb-8 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span className="font-label-technical text-[10px] text-primary uppercase tracking-[0.2em]">New Drop — Vol. I</span>
             </div>
 
-            <div className="relative z-10 h-full flex items-center px-6 md:px-margin-desktop max-w-container-max mx-auto w-full">
-              <div>
-                <div className="inline-flex items-center gap-2 bg-obsidian-deep/80 border border-glass-stroke px-4 py-1.5 rounded-full mb-8 backdrop-blur-md">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                  <span className="font-label-technical text-[10px] text-primary uppercase tracking-[0.2em]">New Drop — Vol. I</span>
-                </div>
+            <h1 className="font-headline-lg-mobile md:font-display-lg text-[42px] md:text-display-lg text-on-surface mb-6 max-w-3xl leading-[1.1] select-none">
+              Modern Precision. <br />
+              <span className="italic font-accent-italic text-primary">Ancient Soul.</span>
+            </h1>
 
-                <h1 className="font-headline-lg-mobile md:font-display-lg text-[42px] md:text-display-lg text-on-surface mb-6 max-w-3xl leading-[1.1] select-none">
-                  Modern Precision. <br />
-                  <span className="italic font-accent-italic text-primary">Ancient Soul.</span>
-                </h1>
+            <p className="font-body-md text-on-surface-variant max-w-lg mb-10 leading-relaxed text-sm md:text-base">
+              Engineering forged in older traditions. We craft technical artifacts that bridge the gap between the ethereal and the industrial.
+            </p>
 
-                <p className="font-body-md text-on-surface-variant max-w-lg mb-10 leading-relaxed text-sm md:text-base">
-                  Engineering forged in older traditions. We craft technical artifacts that bridge the gap between the ethereal and the industrial.
-                </p>
-
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Link
-                    to="/shop"
-                    className="btn-primary px-10 py-4 font-label-technical text-center uppercase tracking-widest text-xs md:text-sm"
-                  >
-                    Shop Now
-                  </Link>
-                  <Link
-                    to="/about"
-                    className="border border-outline/30 px-10 py-4 font-label-technical text-center text-on-surface uppercase tracking-widest text-xs md:text-sm hover:bg-surface-variant/20 transition-all backdrop-blur-sm"
-                  >
-                    The Lore
-                  </Link>
-                </div>
-
-                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-label-technical text-[10px] uppercase tracking-[0.2em] text-outline/70">
-                  <span className="inline-flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">local_shipping</span>
-                    Complimentary courier over $250
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">verified_user</span>
-                    Forged warranty // 2 years
-                  </span>
-                </div>
-              </div>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link
+                to="/shop"
+                className="btn-primary px-10 py-4 font-label-technical text-center uppercase tracking-widest text-xs md:text-sm"
+              >
+                Shop Now
+              </Link>
+              <Link
+                to="/about"
+                className="border border-outline/30 px-10 py-4 font-label-technical text-center text-on-surface uppercase tracking-widest text-xs md:text-sm hover:bg-surface-variant/20 transition-all backdrop-blur-sm"
+              >
+                The Lore
+              </Link>
             </div>
 
-            {/* Technical Coordinate Decorations */}
-            <div className="absolute left-6 md:left-16 bottom-24 hidden sm:block">
-              <div className="font-label-technical text-[10px] text-outline/50 space-y-1 select-none">
-                <p>LAT: 64.1265° N</p>
-                <p>LON: 21.8174° W</p>
-              </div>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-label-technical text-[10px] uppercase tracking-[0.2em] text-outline/70">
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm text-primary">local_shipping</span>
+                Complimentary courier over $250
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-sm text-primary">verified_user</span>
+                Forged warranty // 2 years
+              </span>
             </div>
           </div>
 
-          {/* Slide 2: Curated Selection */}
-          <div
-            role="group"
-            aria-roledescription="slide"
-            aria-label="Slide 2 of 2: Curated Selection"
-            aria-hidden={activeSlide !== 1}
-            inert={activeSlide !== 1 ? true : undefined}
-            className="relative h-full w-full shrink-0 overflow-y-auto scroll-hide bg-surface"
-          >
-            <div className="relative min-h-full flex flex-col justify-center px-6 md:px-margin-desktop max-w-container-max mx-auto w-full py-24 md:py-28">
-              <div className="text-center mb-8 md:mb-10">
-                <span className="font-label-technical text-primary uppercase tracking-[0.3em] block mb-2 text-xs">Technical Artifacts</span>
-                <h2 className="font-headline-lg text-headline-lg text-on-surface">Curated Selection</h2>
-              </div>
+          <HeroProductWindow
+            product={currentProduct}
+            status={status}
+            error={error}
+            reload={reload}
+            index={currentIndex}
+            total={total}
+            onPrevious={showPrevious}
+            onNext={showNext}
+            live={autoAdvancePaused}
+          />
+        </div>
 
-              {status === 'loading' ? (
-                <div className="flex gap-gutter overflow-hidden" aria-label="Loading curated artifacts">
-                  {[0, 1, 2].map((index) => (
-                    <div
-                      key={index}
-                      className="glass-panel w-[260px] sm:w-[280px] xl:w-[calc((100%-72px)/4)] flex-shrink-0 animate-pulse"
-                    >
-                      <div className="aspect-[4/5] bg-surface-container"></div>
-                      <div className="p-6 space-y-4">
-                        <div className="h-4 w-1/2 bg-surface-container"></div>
-                        <div className="h-3 w-3/4 bg-surface-container"></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : status === 'error' ? (
-                <div className="glass-panel p-8 md:p-10 text-center max-w-xl mx-auto">
-                  <span className="material-symbols-outlined text-4xl text-primary/70 mb-4">cloud_off</span>
-                  <p className="font-headline-lg text-xl text-on-surface mb-3">The archives are out of reach</p>
-                  <p className="font-label-technical text-[10px] text-on-surface-variant tracking-wide mb-6">{error}</p>
-                  <button type="button" onClick={reload} className="btn-primary px-8 py-3 font-label-technical text-xs uppercase tracking-widest">
-                    Retry Connection
-                  </button>
-                </div>
-              ) : (
-                <div className="flex gap-gutter overflow-x-auto scroll-hide pb-2 snap-x snap-mandatory">
-                  {featured.map((product) => {
-                    const cardClass =
-                      'w-[260px] sm:w-[280px] xl:w-[calc((100%-72px)/4)] flex-shrink-0 snap-start h-auto';
-
-                    if (product.locked) {
-                      return <UpcomingCard key={product.id} drop={product} className={cardClass} />;
-                    }
-
-                    return (
-                      <Link
-                        key={product.id}
-                        to={`/product/${product.slug}`}
-                        className={`${cardClass} glass-panel group cursor-pointer relative overflow-hidden flex flex-col`}
-                      >
-                        <div className="aspect-[4/5] overflow-hidden bg-obsidian-deep/40">
-                          <ProductImagePlaceholder className="transition-transform duration-700 ease-out group-hover:scale-105" />
-                        </div>
-
-                        <div className="p-6 border-t border-glass-stroke flex-1 flex flex-col">
-                          <div className="flex justify-between items-start gap-4 mb-4">
-                            <div>
-                              <span className="font-label-technical text-[10px] text-outline uppercase tracking-widest">
-                                {product.eyebrow}
-                              </span>
-                              <h3 className="font-headline-lg text-xl md:text-2xl text-on-surface mt-1 group-hover:text-primary transition-colors duration-300">
-                                {product.title}
-                              </h3>
-                            </div>
-                            <span className="font-label-technical text-primary text-base md:text-lg whitespace-nowrap">
-                              {formatMoney(product.price)}
-                            </span>
-                          </div>
-                          <div className="technical-divider mb-5"></div>
-                          <div className="flex justify-between items-center gap-4 mt-auto">
-                            <span className="font-label-technical text-[10px] text-on-surface-variant uppercase">
-                              {product.tagline}
-                            </span>
-                            <span className="material-symbols-outlined text-primary text-xl select-none transition-transform duration-300 group-hover:translate-x-1">
-                              arrow_forward_ios
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+        {/* Technical Coordinate Decorations */}
+        <div className="absolute bottom-24 left-6 z-10 hidden lg:block md:left-16">
+          <div className="font-label-technical text-[10px] text-outline/50 space-y-1 select-none">
+            <p>LAT: 64.1265° N</p>
+            <p>LON: 21.8174° W</p>
           </div>
         </div>
 
@@ -237,22 +306,23 @@ export default function Home() {
           <button
             type="button"
             onClick={showPrevious}
-            className="inline-flex h-11 w-11 items-center justify-center border border-glass-stroke bg-obsidian-deep/70 text-primary backdrop-blur-md transition-colors duration-300 hover:bg-primary/10"
-            aria-label="Show previous slide"
+            disabled={total <= 1 || status !== 'ready'}
+            className="inline-flex h-11 w-11 items-center justify-center border border-glass-stroke bg-obsidian-deep/70 text-primary backdrop-blur-md transition-colors duration-300 hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-label="Show previous product"
           >
             <span className="material-symbols-outlined text-xl select-none">chevron_left</span>
           </button>
 
           <div className="flex h-11 items-center gap-2 border border-glass-stroke bg-obsidian-deep/70 px-3 backdrop-blur-md">
-            {[0, 1].map((index) => (
+            {featured.map((product, index) => (
               <button
-                key={index}
+                key={product.id}
                 type="button"
-                onClick={() => goToSlide(index)}
-                aria-label={index === 0 ? 'Show slide 1: Modern Precision' : 'Show slide 2: Curated Selection'}
-                aria-current={activeSlide === index ? 'true' : undefined}
+                onClick={() => goToProduct(index)}
+                aria-label={`Show product ${index + 1}: ${product.title}`}
+                aria-current={currentIndex === index ? 'true' : undefined}
                 className={`h-2 transition-all duration-300 ${
-                  activeSlide === index ? 'w-7 bg-primary' : 'w-2 bg-outline/50 hover:bg-primary/70'
+                  currentIndex === index ? 'w-7 bg-primary' : 'w-2 bg-outline/50 hover:bg-primary/70'
                 }`}
               />
             ))}
@@ -275,8 +345,9 @@ export default function Home() {
           <button
             type="button"
             onClick={showNext}
-            className="inline-flex h-11 w-11 items-center justify-center border border-glass-stroke bg-obsidian-deep/70 text-primary backdrop-blur-md transition-colors duration-300 hover:bg-primary/10"
-            aria-label="Show next slide"
+            disabled={total <= 1 || status !== 'ready'}
+            className="inline-flex h-11 w-11 items-center justify-center border border-glass-stroke bg-obsidian-deep/70 text-primary backdrop-blur-md transition-colors duration-300 hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-label="Show next product"
           >
             <span className="material-symbols-outlined text-xl select-none">chevron_right</span>
           </button>
