@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { beginCheckout } from '../lib/services/checkout';
-import { CHECKOUT_PROVIDER_LABEL, IS_MOCK_CHECKOUT, STORE, assetUrl } from '../lib/config';
+import { CHECKOUT_PROVIDER_LABEL, IS_MOCK_CHECKOUT, STORE } from '../lib/config';
+import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 import { formatMoney } from '../lib/format';
 import { getShippingCost } from '../lib/totals';
 import useDocumentTitle from '../hooks/useDocumentTitle';
@@ -585,9 +586,7 @@ export default function Checkout() {
                   {items.map((item) => (
                     <li key={item.key} className="flex gap-4 py-3.5 first:pt-0">
                       <div className="relative shrink-0 w-16 h-20 overflow-hidden border border-glass-stroke/40 bg-obsidian-deep">
-                        {item.image ? (
-                          <img src={assetUrl(item.image)} alt="" className="w-full h-full object-cover" />
-                        ) : null}
+                        <ProductImagePlaceholder compact />
                         <span className="absolute -top-0 -right-0 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary font-label-technical text-[9px] font-bold flex items-center justify-center leading-none">
                           {item.quantity}
                         </span>

@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { formatMoney } from '../lib/format';
-import { assetUrl, IS_MOCK_CHECKOUT } from '../lib/config';
+import { IS_MOCK_CHECKOUT } from '../lib/config';
+import ProductImagePlaceholder from './ProductImagePlaceholder';
 import QuantityStepper from './QuantityStepper';
 import useLockBodyScroll from '../hooks/useLockBodyScroll';
 import useEscapeKey from '../hooks/useEscapeKey';
@@ -99,13 +100,7 @@ export default function CartDrawer() {
                       tabIndex={-1}
                       aria-hidden="true"
                     >
-                      {item.image ? (
-                        <img
-                          src={assetUrl(item.image)}
-                          alt=""
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                        />
-                      ) : null}
+                      <ProductImagePlaceholder compact />
                     </Link>
 
                     <div className="flex-1 min-w-0">

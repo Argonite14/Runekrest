@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getOrder } from '../lib/services/orders';
-import { assetUrl } from '../lib/config';
+import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 import { formatDateTime, formatMoney } from '../lib/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import OrderTotals from '../components/OrderTotals';
@@ -197,13 +197,7 @@ export default function OrderConfirmation() {
                       className="shrink-0 w-20 md:w-24 aspect-[4/5] overflow-hidden border border-glass-stroke/40 bg-obsidian-deep"
                       aria-label={`View ${item.title}`}
                     >
-                      {item.image ? (
-                        <img
-                          src={assetUrl(item.image)}
-                          alt=""
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                        />
-                      ) : null}
+                      <ProductImagePlaceholder compact />
                     </Link>
 
                     <div className="flex-1 min-w-0">

@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { formatMoney } from '../lib/format';
-import { assetUrl, IS_MOCK_CHECKOUT, STORE } from '../lib/config';
+import { IS_MOCK_CHECKOUT, STORE } from '../lib/config';
+import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import QuantityStepper from '../components/QuantityStepper';
 import OrderTotals from '../components/OrderTotals';
@@ -99,13 +100,7 @@ export default function Cart() {
                       className="shrink-0 w-24 md:w-28 aspect-[4/5] overflow-hidden border border-glass-stroke/40 bg-obsidian-deep"
                       aria-label={`View ${item.title}`}
                     >
-                      {item.image ? (
-                        <img
-                          src={assetUrl(item.image)}
-                          alt=""
-                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-                        />
-                      ) : null}
+                      <ProductImagePlaceholder compact />
                     </Link>
 
                     <div className="flex-1 min-w-0 flex flex-col">

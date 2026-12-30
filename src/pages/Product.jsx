@@ -4,10 +4,11 @@ import { useCatalog } from '../context/CatalogContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { getDefaultVariant, UPCOMING_DROPS } from '../data/products';
-import { assetUrl, IS_MOCK_CHECKOUT } from '../lib/config';
+import { IS_MOCK_CHECKOUT } from '../lib/config';
 import { formatMoney } from '../lib/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 import ProductCard from '../components/ProductCard';
+import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
 import QuantityStepper from '../components/QuantityStepper';
 import Reveal from '../components/Reveal';
 
@@ -37,7 +38,6 @@ export default function Product() {
   const product = getProductBySlug(slug) || UPCOMING_DROPS.find((drop) => drop.slug === slug) || null;
   const [selectedVariantId, setSelectedVariantId] = useState(null);
   const [quantity, setQuantity] = useState(1);
-  const [activeImage, setActiveImage] = useState(0);
   const [openPanel, setOpenPanel] = useState('specs');
   const [lastSlug, setLastSlug] = useState(slug);
 
@@ -47,7 +47,6 @@ export default function Product() {
     setLastSlug(slug);
     setSelectedVariantId(null);
     setQuantity(1);
-    setActiveImage(0);
     setOpenPanel('specs');
   }
 
@@ -171,8 +170,6 @@ export default function Product() {
   }
 
   const category = categories.find((entry) => entry.id === product.category) || null;
-  const images = product.images || [];
-  const currentImage = images[activeImage] || images[0] || '';
   const price = selectedVariant?.price ?? product.price;
   const stock = selectedVariant?.stock ?? 0;
   const isOut = stock <= 0;
@@ -275,20 +272,10 @@ export default function Product() {
           <div className="lg:col-span-7">
             <div className="relative glass-panel corner-brackets overflow-hidden bg-obsidian-deep">
               <div className="relative aspect-square">
-                {currentImage ? (
-                  <img
-                    src={assetUrl(currentImage)}
-                    alt={`${product.title}${images.length > 1 ? ` — view ${activeImage + 1}` : ''}`}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="material-symbols-outlined text-6xl text-outline/30">hide_image</span>
-                  </div>
-                )}
+                <ProductImagePlaceholder />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian-deep/45 via-transparent to-transparent pointer-events-none"></div>
                 <div className="absolute top-4 left-4 bg-obsidian-deep/75 backdrop-blur-md border border-glass-stroke px-3 py-1.5 font-label-technical text-[9px] text-primary tracking-[0.2em] uppercase">
-                  Visual Ref // {String(activeImage + 1).padStart(3, '0')}
+                  Visual Ref // TBA
                 </div>
                 <div className="absolute bottom-4 right-4 hidden sm:flex items-center gap-2 bg-obsidian-deep/75 backdrop-blur-md border border-glass-stroke px-3 py-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
@@ -298,27 +285,6 @@ export default function Product() {
                 </div>
               </div>
             </div>
-
-            {images.length > 1 ? (
-              <div className="flex gap-3 mt-4">
-                {images.map((image, index) => (
-                  <button
-                    key={`${image}-${index}`}
-                    type="button"
-                    onClick={() => setActiveImage(index)}
-                    aria-label={`View image ${index + 1}`}
-                    aria-pressed={activeImage === index}
-                    className={`w-20 h-24 overflow-hidden border transition-all duration-300 ${
-                      activeImage === index
-                        ? 'border-primary opacity-100'
-                        : 'border-glass-stroke/40 opacity-50 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={assetUrl(image)} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            ) : null}
 
             <div className="hidden md:flex items-center justify-between mt-6 font-label-technical text-[9px] text-outline/70 uppercase tracking-[0.2em] select-none">
               <span>

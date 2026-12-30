@@ -1,30 +1,18 @@
 import { Link } from 'react-router-dom';
-import { assetUrl } from '../lib/config';
 import { formatMoney } from '../lib/format';
+import ProductImagePlaceholder from './ProductImagePlaceholder';
 
 /**
  * Catalog product card. The whole card is clickable through a stretched link
  * on the title, so no interactive elements are nested.
  */
 export default function ProductCard({ product, className = '' }) {
-  const image = product.images?.[0] || '';
   const soldOut = product.stock <= 0;
 
   return (
     <article className={`glass-card group relative flex flex-col overflow-hidden h-full ${className}`}>
       <div className="relative aspect-[4/5] overflow-hidden bg-obsidian-deep">
-        {image ? (
-          <img
-            src={assetUrl(image)}
-            alt={product.title}
-            loading="lazy"
-            className="w-full h-full object-cover grayscale opacity-85 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out"
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="material-symbols-outlined text-5xl text-outline/30">hide_image</span>
-          </div>
-        )}
+        <ProductImagePlaceholder className="transition-transform duration-700 ease-out group-hover:scale-105" />
 
         <div className="absolute top-4 left-4 bg-obsidian-deep/70 backdrop-blur-md border border-glass-stroke px-3 py-1">
           <span className="font-label-technical text-[9px] text-primary tracking-[0.18em] uppercase">{product.eyebrow}</span>
