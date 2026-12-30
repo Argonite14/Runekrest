@@ -10,54 +10,44 @@ export default function ProductCard({ product, className = '' }) {
   const soldOut = product.stock <= 0;
 
   return (
-    <article className={`glass-card group relative flex flex-col overflow-hidden h-full ${className}`}>
-      <div className="relative aspect-[4/5] overflow-hidden bg-obsidian-deep">
-        <ProductImagePlaceholder className="transition-transform duration-700 ease-out group-hover:scale-105" />
+    <article className={`card group relative flex h-full flex-col overflow-hidden ${className}`}>
+      <div className="relative aspect-[4/5] overflow-hidden border-b border-glass-stroke bg-obsidian-deep">
+        <ProductImagePlaceholder />
 
-        <div className="absolute top-4 left-4 bg-obsidian-deep/70 backdrop-blur-md border border-glass-stroke px-3 py-1">
-          <span className="font-label-technical text-[9px] text-primary tracking-[0.18em] uppercase">{product.eyebrow}</span>
-        </div>
-        <div className="absolute top-4 right-4 bg-primary/10 backdrop-blur-md border border-primary/20 px-3 py-1 rounded-full">
-          <span className="font-label-technical text-[9px] text-primary tracking-wider">{product.badge}</span>
-        </div>
+        <span className="absolute left-4 top-4 rounded-md border border-glass-stroke bg-obsidian-deep/80 px-2.5 py-1 text-xs text-on-surface-variant">
+          {product.eyebrow}
+        </span>
+        <span className="absolute right-4 top-4 rounded-md border border-glass-stroke bg-obsidian-deep/80 px-2.5 py-1 text-xs text-outline">
+          {product.badge}
+        </span>
 
         {soldOut ? (
-          <div className="absolute bottom-4 left-4 bg-obsidian-deep/85 backdrop-blur-md border border-danger/40 px-3 py-1">
-            <span className="font-label-technical text-[9px] text-danger tracking-widest uppercase">Sold Out // Vault Empty</span>
-          </div>
+          <span className="absolute bottom-4 left-4 rounded-md border border-glass-stroke bg-obsidian-deep/85 px-2.5 py-1 text-xs text-danger">
+            Sold out
+          </span>
         ) : null}
       </div>
 
-      <div className="flex flex-col flex-grow p-6 border-t border-glass-stroke/60">
-        <div className="flex items-start justify-between gap-4 mb-3">
-          <h3 className="font-headline-lg text-xl md:text-2xl leading-tight text-on-surface">
+      <div className="flex flex-grow flex-col p-5">
+        <div className="mb-2 flex items-start justify-between gap-4">
+          <h3 className="font-display text-xl leading-snug text-on-surface">
             <Link
               to={`/product/${product.slug}`}
-              className="after:absolute after:inset-0 after:z-[1] hover:text-primary transition-colors duration-300"
+              className="transition-colors duration-150 after:absolute after:inset-0 after:z-[1] group-hover:text-primary"
             >
               {product.title}
             </Link>
           </h3>
-          <span className="font-label-technical text-primary text-sm md:text-base whitespace-nowrap pt-1">
-            {formatMoney(product.price)}
-          </span>
+          <span className="meta whitespace-nowrap pt-1 text-primary">{formatMoney(product.price)}</span>
         </div>
 
-        <p className="text-on-surface-variant font-body-md text-sm leading-relaxed line-clamp-2 mb-5">
-          {product.description}
-        </p>
+        <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-on-surface-variant">{product.description}</p>
 
-        <div className="technical-divider mb-5 mt-auto opacity-70"></div>
-
-        <div className="flex justify-between items-center gap-4">
-          <span className="font-label-technical text-[10px] text-outline uppercase tracking-wider truncate">
-            {product.tagline}
-          </span>
-          <span className="inline-flex items-center gap-2 font-label-technical text-[10px] uppercase tracking-widest text-primary whitespace-nowrap">
-            Acquire
-            <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-x-1">
-              arrow_forward
-            </span>
+        <div className="mt-auto flex items-center justify-between gap-4 border-t border-glass-stroke pt-4">
+          <span className="truncate text-xs text-outline">{product.tagline}</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm text-on-surface-variant transition-colors duration-150 group-hover:text-primary">
+            View
+            <span className="material-symbols-outlined text-base">arrow_forward</span>
           </span>
         </div>
       </div>

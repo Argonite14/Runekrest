@@ -1,10 +1,7 @@
 import { useId } from 'react';
 
-const CONTROL_BASE =
-  'w-full bg-transparent border-0 border-b px-0 py-2.5 font-body-md text-sm text-on-surface placeholder:text-outline/40 focus:outline-none focus:ring-0 transition-colors duration-300';
-
 /**
- * Line-style form field matching the Runekrest technical aesthetic.
+ * Form field matching the Runekrest studio aesthetic.
  * Supports as="input" | "textarea" | "select".
  */
 export default function Field({
@@ -30,10 +27,7 @@ export default function Field({
   const generatedId = useId();
   const fieldId = id || `field-${name}-${generatedId}`;
   const describedBy = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
-  const stateClasses = error
-    ? 'border-danger/70 focus:border-danger'
-    : 'border-outline/30 focus:border-primary';
-  const controlClasses = `${CONTROL_BASE} ${stateClasses} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`;
+  const controlClasses = `input ${disabled ? 'cursor-not-allowed opacity-50' : ''}`;
 
   const sharedProps = {
     id: fieldId,
@@ -50,19 +44,16 @@ export default function Field({
 
   return (
     <div className={className}>
-      <label
-        htmlFor={fieldId}
-        className="font-label-technical text-[10px] text-primary block mb-1.5 select-none uppercase tracking-[0.15em]"
-      >
+      <label htmlFor={fieldId} className="field-label">
         {label}
-        {required ? <span className="text-primary/60"> *</span> : null}
+        {required ? <span className="text-primary"> *</span> : null}
       </label>
 
       {as === 'textarea' ? (
         <textarea {...sharedProps} rows={rows} {...rest} />
       ) : as === 'select' ? (
         <div className="relative">
-          <select {...sharedProps} {...rest} className={`${controlClasses} appearance-none pr-7 cursor-pointer`}>
+          <select {...sharedProps} {...rest} className={`${controlClasses} cursor-pointer appearance-none pr-9`}>
             {children ||
               (options || []).map((option) => (
                 <option key={option.value} value={option.value}>
@@ -70,7 +61,7 @@ export default function Field({
                 </option>
               ))}
           </select>
-          <span className="material-symbols-outlined pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-lg text-primary/80">
+          <span className="material-symbols-outlined pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-base text-outline">
             expand_more
           </span>
         </div>
@@ -79,11 +70,11 @@ export default function Field({
       )}
 
       {error ? (
-        <p id={`${fieldId}-error`} role="alert" className="mt-2 font-label-technical text-[10px] text-danger tracking-wide">
+        <p id={`${fieldId}-error`} role="alert" className="mt-1.5 text-xs text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${fieldId}-hint`} className="mt-2 font-label-technical text-[10px] text-outline/70 tracking-wide">
+        <p id={`${fieldId}-hint`} className="mt-1.5 text-xs text-outline">
           {hint}
         </p>
       ) : null}

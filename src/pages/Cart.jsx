@@ -11,7 +11,7 @@ import FreeShippingMeter from '../components/FreeShippingMeter';
 import PromoCodeForm from '../components/PromoCodeForm';
 
 export default function Cart() {
-  useDocumentTitle('Your Manifest | Runekrest');
+  useDocumentTitle('Your cart | Runekrest');
   const {
     items,
     itemCount,
@@ -26,194 +26,169 @@ export default function Cart() {
   const { notify } = useToast();
 
   return (
-    <div className="relative">
-      <div className="absolute inset-0 noise-bg pointer-events-none"></div>
+    <main className="page-shell relative z-10 pb-24 pt-28 md:pt-36">
+      {/* Page header */}
+      <section className="mb-10 border-b border-glass-stroke pb-10">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="eyebrow">Your selection</p>
+            <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Cart</h1>
+          </div>
+          <Link
+            to="/shop"
+            className="inline-flex items-center gap-2 self-start pb-1 text-sm text-on-surface-variant transition-colors duration-150 hover:text-on-surface md:self-auto"
+          >
+            <span className="material-symbols-outlined text-base">arrow_back</span>
+            Continue shopping
+          </Link>
+        </div>
+      </section>
 
-      <main className="pt-28 md:pt-36 pb-24 px-6 md:px-margin-desktop max-w-container-max mx-auto relative z-10">
-        {/* Page header */}
-        <section className="mb-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-            <div>
-              <span className="font-label-technical text-xs text-primary uppercase tracking-[0.3em] block mb-4">
-                Manifest // In Review
-              </span>
-              <h1 className="font-display-lg text-4xl md:text-6xl text-on-surface leading-none select-none">
-                Acquisition Manifest
-              </h1>
-            </div>
-            <Link
-              to="/shop"
-              className="inline-flex items-center gap-2 font-label-technical text-[10px] uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors self-start md:self-auto pb-1"
-            >
-              <span className="material-symbols-outlined text-base">arrow_back</span>
-              Continue exploring
+      {items.length === 0 ? (
+        <section className="panel mx-auto max-w-2xl p-10 text-center md:p-16">
+          <span className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-glass-stroke text-outline">
+            <span className="material-symbols-outlined text-2xl">shopping_bag</span>
+          </span>
+          <h2 className="mb-3 font-display text-2xl text-on-surface md:text-3xl">Your cart is empty</h2>
+          <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-on-surface-variant md:text-base">
+            Nothing here yet. Browse the shop and find something built to last.
+          </p>
+          <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/shop" className="btn-primary">
+              Browse the shop
+            </Link>
+            <Link to="/support" className="btn-ghost">
+              Read the field manual
             </Link>
           </div>
-          <div className="technical-ruler"></div>
         </section>
-
-        {items.length === 0 ? (
-          <section className="glass-panel corner-brackets max-w-2xl mx-auto p-10 md:p-16 text-center">
-            <div className="w-20 h-20 rounded-full border border-glass-stroke flex items-center justify-center mx-auto mb-6">
-              <span className="material-symbols-outlined text-3xl text-outline/50">shopping_bag</span>
+      ) : (
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 xl:gap-10">
+          {/* Line items */}
+          <section className="panel overflow-hidden lg:col-span-8" aria-label="Items in your cart">
+            <div className="flex items-center justify-between gap-4 border-b border-glass-stroke px-5 py-4 md:px-6">
+              <span className="text-sm text-on-surface-variant">
+                {itemCount} {itemCount === 1 ? 'item' : 'items'}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  clearCart();
+                  notify('Cart cleared.', { tone: 'info' });
+                }}
+                className="inline-flex items-center gap-1.5 text-sm text-outline transition-colors duration-150 hover:text-danger"
+              >
+                <span className="material-symbols-outlined text-base">delete_sweep</span>
+                Clear cart
+              </button>
             </div>
-            <h2 className="font-headline-lg text-2xl md:text-3xl text-on-surface mb-4">The vault is empty</h2>
-            <p className="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed max-w-md mx-auto mb-9">
-              Nothing has been secured yet. Walk the archives and choose an artifact built to outlast the
-              season.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/shop" className="btn-primary px-8 py-3.5 font-label-technical text-xs uppercase tracking-[0.2em]">
-                Enter the Archives
-              </Link>
-              <Link to="/support" className="btn-ghost px-8 py-3.5 font-label-technical text-xs uppercase tracking-[0.2em]">
-                Read the Field Manual
-              </Link>
+
+            <ul className="divide-y divide-glass-stroke">
+              {items.map((item) => (
+                <li key={item.key} className="flex gap-4 p-5 md:gap-6 md:p-6">
+                  <Link
+                    to={`/product/${item.slug}`}
+                    className="aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-lg border border-glass-stroke bg-obsidian-deep md:w-28"
+                    aria-label={`View ${item.title}`}
+                  >
+                    <ProductImagePlaceholder compact />
+                  </Link>
+
+                  <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h2 className="font-display text-lg leading-snug text-on-surface md:text-xl">
+                          <Link to={`/product/${item.slug}`} className="transition-colors duration-150 hover:text-primary">
+                            {item.title}
+                          </Link>
+                        </h2>
+                        {item.variantLabel && item.optionName ? (
+                          <p className="mt-1 text-sm text-outline">
+                            {item.optionName}: {item.variantLabel}
+                          </p>
+                        ) : null}
+                        <p className="mt-1 text-sm text-outline">Unit price {formatMoney(item.unitPrice)}</p>
+                      </div>
+                      <span className="meta whitespace-nowrap text-sm text-primary md:text-base">
+                        {formatMoney(item.unitPrice * item.quantity)}
+                      </span>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 md:mt-auto md:pt-4">
+                      <QuantityStepper
+                        size="sm"
+                        value={item.quantity}
+                        max={item.maxQuantity}
+                        onChange={(next) => updateQuantity(item.key, next)}
+                        label={`${item.title} quantity`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          removeItem(item.key);
+                          notify(`${item.title} removed from cart.`, { tone: 'info' });
+                        }}
+                        className="inline-flex items-center gap-1.5 text-sm text-outline transition-colors duration-150 hover:text-danger"
+                        aria-label={`Remove ${item.title} from cart`}
+                      >
+                        <span className="material-symbols-outlined text-base">delete</span>
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="border-t border-glass-stroke bg-obsidian-deep/40 px-5 py-6 md:px-6">
+              <PromoCodeForm />
             </div>
           </section>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
-            {/* Line items */}
-            <section className="lg:col-span-8 glass-panel overflow-hidden" aria-label="Artifacts in your manifest">
-              <div className="flex items-center justify-between gap-4 px-5 md:px-7 py-4 border-b border-glass-stroke">
-                <span className="font-label-technical text-[10px] uppercase tracking-[0.2em] text-on-surface-variant">
-                  {String(itemCount).padStart(2, '0')} {itemCount === 1 ? 'artifact' : 'artifacts'} secured
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    clearCart();
-                    notify('Manifest cleared.', { tone: 'info' });
-                  }}
-                  className="font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-danger transition-colors inline-flex items-center gap-1.5"
-                >
-                  <span className="material-symbols-outlined text-sm">delete_sweep</span>
-                  Clear manifest
-                </button>
+
+          {/* Summary */}
+          <aside className="lg:sticky lg:top-24 lg:col-span-4">
+            <div className="panel p-6 md:p-7">
+              <h2 className="mb-6 font-display text-2xl text-on-surface">Order summary</h2>
+
+              <FreeShippingMeter subtotal={subtotal} className="mb-6" />
+
+              <OrderTotals
+                subtotal={subtotal}
+                discountAmount={totals.discountAmount}
+                discountLabel={discountActive?.code || ''}
+                shipping={totals.shipping}
+                shippingLabel={shippingMethod.name}
+                tax={totals.tax}
+                taxRate={STORE.taxRate}
+                total={totals.total}
+              />
+
+              <div className="mt-6 space-y-3">
+                <Link to="/checkout" className="btn-primary w-full">
+                  <span className="material-symbols-outlined text-base">lock</span>
+                  Proceed to checkout
+                </Link>
+                <p className="text-center text-xs leading-relaxed text-outline">
+                  {IS_MOCK_CHECKOUT
+                    ? 'Demo checkout — nothing will be charged.'
+                    : 'Secure checkout handled by our payment partner.'}
+                </p>
               </div>
 
-              <ul className="divide-y divide-glass-stroke/15">
-                {items.map((item) => (
-                  <li key={item.key} className="flex gap-4 md:gap-6 p-5 md:p-7">
-                    <Link
-                      to={`/product/${item.slug}`}
-                      className="shrink-0 w-24 md:w-28 aspect-[4/5] overflow-hidden border border-glass-stroke/40 bg-obsidian-deep"
-                      aria-label={`View ${item.title}`}
-                    >
-                      <ProductImagePlaceholder compact />
-                    </Link>
-
-                    <div className="flex-1 min-w-0 flex flex-col">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                          <h2 className="font-headline-lg text-lg md:text-xl text-on-surface leading-snug">
-                            <Link to={`/product/${item.slug}`} className="hover:text-primary transition-colors">
-                              {item.title}
-                            </Link>
-                          </h2>
-                          {item.variantLabel && item.optionName ? (
-                            <p className="font-label-technical text-[10px] text-outline uppercase tracking-[0.18em] mt-1.5">
-                              {item.optionName} // {item.variantLabel}
-                            </p>
-                          ) : null}
-                          <p className="font-label-technical text-[10px] text-outline/80 tracking-wide mt-1">
-                            UNIT {formatMoney(item.unitPrice)}
-                          </p>
-                        </div>
-                        <span className="font-label-technical text-sm md:text-base text-primary whitespace-nowrap">
-                          {formatMoney(item.unitPrice * item.quantity)}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-3 mt-4 md:mt-auto md:pt-4">
-                        <QuantityStepper
-                          size="sm"
-                          value={item.quantity}
-                          max={item.maxQuantity}
-                          onChange={(next) => updateQuantity(item.key, next)}
-                          label={`${item.title} quantity`}
-                        />
-                        <button
-                          type="button"
-                          onClick={() => {
-                            removeItem(item.key);
-                            notify(`${item.title} removed from manifest.`, { tone: 'info' });
-                          }}
-                          className="inline-flex items-center gap-1.5 font-label-technical text-[9px] uppercase tracking-[0.18em] text-outline hover:text-danger transition-colors"
-                          aria-label={`Remove ${item.title} from manifest`}
-                        >
-                          <span className="material-symbols-outlined text-sm">delete</span>
-                          Remove
-                        </button>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="px-5 md:px-7 py-6 border-t border-glass-stroke/40 bg-obsidian-deep/40">
-                <div className="flex items-start gap-3">
-                  <span className="material-symbols-outlined text-primary text-lg mt-0.5">sell</span>
-                  <div className="flex-1">
-                    <PromoCodeForm />
-                  </div>
-                </div>
+              <div className="mt-6 space-y-2 border-t border-glass-stroke pt-5 text-sm text-on-surface-variant">
+                <p className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-outline">local_shipping</span>
+                  {shippingMethod.name} · {shippingMethod.eta}
+                </p>
+                <p className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-outline">verified_user</span>
+                  30-day returns · Two-year warranty
+                </p>
               </div>
-            </section>
-
-            {/* Summary */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28">
-              <div className="glass-panel p-6 md:p-7">
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <h2 className="font-headline-lg text-2xl text-on-surface">Order Summary</h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.2em]">
-                    Vault // 01
-                  </span>
-                </div>
-
-                <FreeShippingMeter subtotal={subtotal} className="mb-6" />
-
-                <OrderTotals
-                  subtotal={subtotal}
-                  discountAmount={totals.discountAmount}
-                  discountLabel={discountActive?.code || ''}
-                  shipping={totals.shipping}
-                  shippingLabel={shippingMethod.name}
-                  tax={totals.tax}
-                  taxRate={STORE.taxRate}
-                  total={totals.total}
-                />
-
-                <div className="mt-7 space-y-3">
-                  <Link
-                    to="/checkout"
-                    className="btn-primary w-full py-4 font-label-technical text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-2"
-                  >
-                    <span className="material-symbols-outlined text-base">lock</span>
-                    Proceed to Checkout
-                  </Link>
-                  <p className="font-label-technical text-[9px] text-outline/70 tracking-wide text-center leading-relaxed">
-                    {IS_MOCK_CHECKOUT
-                      ? 'SIMULATED PAYMENT VAULT // DEMO — NOTHING WILL BE CHARGED'
-                      : 'SECURE CHECKOUT // PAYMENT HANDLED BY OUR PAYMENT PARTNER'}
-                  </p>
-                </div>
-
-                <div className="mt-6 pt-5 border-t border-glass-stroke/30 space-y-2.5 font-label-technical text-[9px] text-outline/80 uppercase tracking-wider">
-                  <p className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">local_shipping</span>
-                    {shippingMethod.name} // {shippingMethod.eta}
-                  </p>
-                  <p className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">verified_user</span>
-                    30-day returns // 2-year forge warranty
-                  </p>
-                </div>
-              </div>
-            </aside>
-          </div>
-        )}
-      </main>
-    </div>
+            </div>
+          </aside>
+        </div>
+      )}
+    </main>
   );
 }

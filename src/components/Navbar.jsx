@@ -44,38 +44,34 @@ export default function Navbar() {
 
   const desktopLinkClass = (path) => {
     const active = isLinkActive(pathname, path);
-    return `font-label-technical text-xs uppercase tracking-widest transition-colors duration-300 py-1 border-b ${
+    return `inline-flex h-8 items-center border-b text-sm transition-colors duration-150 ${
       active
-        ? 'text-primary font-bold border-primary'
-        : 'text-on-surface-variant hover:text-primary border-transparent'
+        ? 'border-primary font-medium text-on-surface'
+        : 'border-transparent text-on-surface-variant hover:text-on-surface'
     }`;
   };
 
   const mobileLinkClass = (path) => {
     const active = isLinkActive(pathname, path);
-    return `font-label-technical text-lg uppercase tracking-[0.2em] transition-colors duration-300 ${
-      active ? 'text-primary font-bold' : 'text-on-surface-variant hover:text-primary'
+    return `text-lg transition-colors duration-150 ${
+      active ? 'font-medium text-primary' : 'text-on-surface-variant hover:text-on-surface'
     }`;
   };
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 bg-background/60 backdrop-blur-md border-b border-glass-stroke shadow-none">
-        <nav
-          aria-label="Primary"
-          className="flex items-center justify-between gap-4 px-6 md:px-margin-desktop h-16 md:h-20 max-w-container-max mx-auto"
-        >
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-stroke bg-background/85 backdrop-blur-md">
+        <nav aria-label="Primary" className="page-shell flex h-16 items-center justify-between gap-4">
           <Link
             to="/"
             onClick={closeMobileMenu}
-            className="flex items-center gap-2 shrink-0 font-headline-lg font-semibold text-2xl leading-8 md:text-[40px] md:leading-[48px] text-primary select-none group"
+            className="flex shrink-0 items-center gap-2.5 text-on-surface"
           >
-            <Logomark className="w-6 h-6 md:w-7 md:h-7 text-primary transition-transform duration-500 group-hover:rotate-180" />
-            <span className="tracking-tight whitespace-nowrap">Runekrest</span>
+            <Logomark className="h-6 w-6 text-primary" />
+            <span className="font-display text-xl font-medium leading-none tracking-tight md:text-2xl">Runekrest</span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-8 items-center">
+          <div className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -88,17 +84,16 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Action Controls */}
-          <div className="flex items-center gap-2 md:gap-4 shrink-0">
+          <div className="flex shrink-0 items-center gap-1 md:gap-2">
             <button
               type="button"
               onClick={handleOpenCart}
-              className="relative inline-flex items-center justify-center w-10 h-10 text-primary hover:opacity-75 transition-opacity"
-              aria-label={`Open acquisition manifest, ${itemCount} ${itemCount === 1 ? 'artifact' : 'artifacts'}`}
+              className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface"
+              aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
             >
-              <span className="material-symbols-outlined text-2xl select-none">shopping_bag</span>
+              <span className="material-symbols-outlined text-xl">shopping_bag</span>
               {itemCount > 0 ? (
-                <span className="absolute top-0.5 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-on-primary font-label-technical text-[9px] font-bold flex items-center justify-center leading-none">
+                <span className="meta absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded bg-primary px-1 text-[10px] font-medium leading-none text-on-primary">
                   {itemCount > 99 ? '99+' : itemCount}
                 </span>
               ) : null}
@@ -107,32 +102,27 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex items-center justify-center w-10 h-10 text-primary hover:opacity-75 transition-opacity md:hidden"
-              aria-label="Toggle Menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface md:hidden"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
             >
-              <span className="material-symbols-outlined text-3xl select-none">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              <span className="material-symbols-outlined text-xl">{mobileMenuOpen ? 'close' : 'menu'}</span>
             </button>
           </div>
         </nav>
       </header>
 
       {/*
-        Mobile Drawer
-        Rendered outside <header> on purpose: the header's backdrop-filter creates a
-        containing block, which would make this fixed drawer size to the header instead
-        of the viewport and clip the nav links.
+        Mobile drawer is rendered outside <header> on purpose: the header's
+        backdrop-filter creates a containing block that would clip a fixed child.
       */}
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-background/95 backdrop-blur-lg border-t border-glass-stroke overflow-y-auto animate-fade-in"
+          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-glass-stroke bg-background/95 backdrop-blur-lg animate-fade-in md:hidden"
         >
-          <div className="relative min-h-full flex flex-col justify-center items-center gap-8 px-6 py-10">
-            <div className="absolute inset-0 noise-bg pointer-events-none"></div>
+          <div className="page-shell flex min-h-full flex-col justify-center items-start gap-6 py-10">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -148,15 +138,11 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleOpenCart}
-              className="mt-4 inline-flex items-center gap-3 border border-glass-stroke px-6 py-3 font-label-technical text-xs uppercase tracking-[0.2em] text-primary hover:bg-primary/10 transition-colors"
+              className="btn-ghost mt-4 w-full px-5 py-3"
             >
               <span className="material-symbols-outlined text-lg">shopping_bag</span>
-              Manifest // {String(itemCount).padStart(2, '0')}
+              Cart{itemCount > 0 ? ` (${itemCount})` : ''}
             </button>
-
-            <div className="mt-4 font-label-technical text-[10px] text-outline/40 tracking-widest text-center">
-              SYSTEM_PROTOCOL_STABLE // VERSION: 1.1.0
-            </div>
           </div>
         </div>
       )}

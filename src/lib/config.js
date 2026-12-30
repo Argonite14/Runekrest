@@ -21,7 +21,7 @@ export const CHECKOUT_PROVIDER = rawProvider || (API_BASE_URL ? 'hosted' : 'mock
 export const IS_MOCK_CHECKOUT = CHECKOUT_PROVIDER === 'mock';
 export const CHECKOUT_PROVIDER_LABEL =
   import.meta.env.VITE_CHECKOUT_PROVIDER_LABEL ||
-  (IS_MOCK_CHECKOUT ? 'Simulated Payment Vault' : 'Secure Payment Partner');
+  (IS_MOCK_CHECKOUT ? 'Demo checkout' : 'Secure payment partner');
 
 export const STORE = {
   name: 'Runekrest',
@@ -35,16 +35,16 @@ export const STORE = {
   shippingMethods: [
     {
       id: 'standard',
-      name: 'Standard Courier',
-      description: 'Tracked dispatch // 4–7 business days',
+      name: 'Standard courier',
+      description: 'Tracked delivery, 4–7 business days',
       eta: '4–7 business days',
       price: 1800,
       freeOverThreshold: true,
     },
     {
       id: 'express',
-      name: 'Express Dispatch',
-      description: 'Priority courier // signature on delivery',
+      name: 'Express dispatch',
+      description: 'Priority courier, signature on delivery',
       eta: '1–2 business days',
       price: 3600,
       freeOverThreshold: false,

@@ -9,9 +9,9 @@ import useDocumentTitle from '../hooks/useDocumentTitle';
 
 const SORT_OPTIONS = [
   { value: 'featured', label: 'Featured' },
-  { value: 'newest', label: 'Newest Arrival' },
-  { value: 'price-asc', label: 'Price: Low → High' },
-  { value: 'price-desc', label: 'Price: High → Low' },
+  { value: 'newest', label: 'Newest' },
+  { value: 'price-asc', label: 'Price: low to high' },
+  { value: 'price-desc', label: 'Price: high to low' },
 ];
 
 function sortBuyable(list, sort) {
@@ -31,7 +31,7 @@ function sortBuyable(list, sort) {
 }
 
 export default function Shop() {
-  useDocumentTitle('Shop the Archives | Runekrest');
+  useDocumentTitle('Shop | Runekrest');
   const { products, categories, status, error, reload } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -102,192 +102,160 @@ export default function Shop() {
   const hasActiveFilters = activeCategory !== 'all' || query.trim() !== '' || sort !== 'featured';
 
   return (
-    <div className="relative">
-      <div className="absolute inset-0 noise-bg pointer-events-none"></div>
+    <main className="page-shell relative z-10 pb-24 pt-28 md:pt-36">
+      {/* Page header */}
+      <section className="mb-10 border-b border-glass-stroke pb-10">
+        <div className="max-w-2xl">
+          <p className="eyebrow">{activeCategoryData ? `Collection · ${activeCategoryData.label}` : 'Collection'}</p>
+          <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">The archives</h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-surface-variant">
+            {activeCategoryData
+              ? activeCategoryData.description
+              : 'Precision instruments, technical apparel and objects of daily ritual — where ancestral geometry meets modern fabrication.'}
+          </p>
+        </div>
+      </section>
 
-      <main className="pt-28 md:pt-36 pb-24 px-6 md:px-margin-desktop max-w-container-max mx-auto relative z-10">
-        {/* Page Hero */}
-        <section className="mb-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-            <div className="max-w-2xl">
-              <span className="font-label-technical text-xs text-primary uppercase tracking-[0.3em] block mb-4">
-                Collection 001 / {activeCategoryData ? activeCategoryData.label : 'All Artifacts'}
-              </span>
-              <h1 className="font-display-lg text-4xl md:text-7xl text-on-surface leading-none select-none">
-                The Archives
-              </h1>
-              <p className="mt-6 text-on-surface-variant max-w-xl font-body-md text-sm md:text-base leading-relaxed">
-                {activeCategoryData
-                  ? activeCategoryData.description
-                  : 'A curated repository of precision instruments, technical apparel and objects of daily ritual — where ancestral geometry meets modern fabrication.'}
-              </p>
-            </div>
-            <div className="flex flex-col md:items-end gap-2 text-left md:text-right font-label-technical text-[10px] text-outline select-none shrink-0">
-              <span>LOC: NORTHERN_QUARTER</span>
-              <span>CRD: 59.3293° N, 18.0686° E</span>
-              <span>VAULT_STATUS: OPEN</span>
-            </div>
-          </div>
-          <div className="technical-ruler"></div>
-        </section>
-
-        {/* Toolbar: categories, search, sort */}
-        <div className="sticky top-16 md:top-20 z-30 -mx-6 md:mx-0 mb-10 px-6 md:px-5 py-4 bg-surface/90 backdrop-blur-xl border-y border-glass-stroke shadow-[0_18px_30px_-20px_rgba(0,0,0,0.9)]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <nav
-              aria-label="Filter artifacts by category"
-              className="bg-surface-container-low/50 border border-glass-stroke p-1 rounded-full flex gap-1 overflow-x-auto scroll-hide self-start max-w-full"
-            >
-              {[{ id: 'all', label: 'All' }, ...categories].map((category) => {
-                const active = activeCategory === category.id;
-                const count = catalog.filter(
-                  (item) => category.id === 'all' || item.category === category.id,
-                ).length;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => updateParams({ category: category.id })}
-                    aria-pressed={active}
-                    className={`px-4 md:px-5 py-2 rounded-full font-label-technical text-[10px] md:text-[11px] uppercase tracking-[0.15em] whitespace-nowrap transition-all duration-300 ${
-                      active
-                        ? 'bg-primary text-on-primary font-bold'
-                        : 'text-on-surface-variant hover:text-primary'
-                    }`}
-                  >
-                    {category.label}
-                    <span className={`ml-1.5 text-[9px] ${active ? 'opacity-60' : 'text-outline/70'}`}>
-                      {String(count).padStart(2, '0')}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 lg:gap-6">
-              <div className="relative flex-1 sm:w-60 sm:flex-none">
-                <span className="material-symbols-outlined absolute left-0 top-1/2 -translate-y-1/2 text-lg text-outline/70 pointer-events-none">
-                  search
-                </span>
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(event) => updateParams({ q: event.target.value })}
-                  placeholder="Search artifacts..."
-                  aria-label="Search artifacts"
-                  className="w-full bg-transparent border-0 border-b border-outline/30 pl-7 pr-2 py-2 font-label-technical text-[11px] tracking-wide text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary transition-colors"
-                />
-              </div>
-
-              <div className="relative shrink-0">
-                <label htmlFor="shop-sort" className="sr-only">
-                  Sort artifacts
-                </label>
-                <select
-                  id="shop-sort"
-                  value={sort}
-                  onChange={(event) => updateParams({ sort: event.target.value })}
-                  className="w-full sm:w-48 appearance-none bg-transparent border-0 border-b border-outline/30 pl-0 pr-7 py-2 font-label-technical text-[11px] uppercase tracking-wider text-on-surface-variant focus:outline-none focus:border-primary cursor-pointer transition-colors"
+      {/* Toolbar: categories, search, sort */}
+      <div className="sticky top-16 z-30 -mx-6 mb-8 border-b border-glass-stroke bg-background/95 px-6 py-4 backdrop-blur md:mx-0 md:rounded-lg md:border md:px-5">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <nav
+            aria-label="Filter products by category"
+            className="scroll-hide flex max-w-full gap-1 self-start overflow-x-auto rounded-lg border border-glass-stroke bg-surface-container-low p-1"
+          >
+            {[{ id: 'all', label: 'All' }, ...categories].map((category) => {
+              const active = activeCategory === category.id;
+              const count = catalog.filter(
+                (item) => category.id === 'all' || item.category === category.id,
+              ).length;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => updateParams({ category: category.id })}
+                  aria-pressed={active}
+                  className={`flex items-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm transition-colors duration-150 ${
+                    active
+                      ? 'bg-primary font-medium text-on-primary'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
                 >
-                  {SORT_OPTIONS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <span className="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-lg text-primary/80 pointer-events-none">
-                  expand_more
-                </span>
-              </div>
+                  {category.label}
+                  <span className={`meta text-xs ${active ? 'opacity-70' : 'text-outline'}`}>{count}</span>
+                </button>
+              );
+            })}
+          </nav>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:gap-6">
+            <div className="relative flex-1 sm:w-60 sm:flex-none">
+              <span className="material-symbols-outlined pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-lg text-outline">
+                search
+              </span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => updateParams({ q: event.target.value })}
+                placeholder="Search products"
+                aria-label="Search products"
+                className="w-full border-0 border-b border-outline/30 bg-transparent py-2 pl-7 pr-2 text-sm text-on-surface transition-colors duration-150 placeholder:text-outline/70 focus:border-primary focus:outline-none"
+              />
+            </div>
+
+            <div className="relative shrink-0">
+              <label htmlFor="shop-sort" className="sr-only">
+                Sort products
+              </label>
+              <select
+                id="shop-sort"
+                value={sort}
+                onChange={(event) => updateParams({ sort: event.target.value })}
+                className="w-full cursor-pointer appearance-none border-0 border-b border-outline/30 bg-transparent py-2 pl-0 pr-7 text-sm text-on-surface-variant transition-colors duration-150 focus:border-primary focus:outline-none sm:w-48"
+              >
+                {SORT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <span className="material-symbols-outlined pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-lg text-outline">
+                expand_more
+              </span>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Result meta */}
-        {status === 'ready' ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-8 font-label-technical text-[10px] uppercase tracking-[0.2em] text-outline">
-            <span>
-              Showing <span className="text-primary">{String(filtered.length).padStart(2, '0')}</span> //{' '}
-              {String(catalog.length).padStart(2, '0')} Artifacts
-              {query.trim() ? <span className="text-on-surface-variant"> // Query: &quot;{query.trim()}&quot;</span> : null}
-            </span>
-            {hasActiveFilters ? (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 text-primary hover:opacity-80 transition-opacity uppercase tracking-[0.2em]"
-              >
-                <span className="material-symbols-outlined text-sm">restart_alt</span>
-                Reset Filters
-              </button>
-            ) : null}
-          </div>
-        ) : null}
-
-        {/* Catalog Grid */}
-        {status === 'loading' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter" aria-label="Loading artifacts">
-            {[0, 1, 2, 3, 4, 5].map((index) => (
-              <div key={index} className="glass-panel overflow-hidden">
-                <div className="aspect-[4/5] bg-surface-container animate-pulse"></div>
-                <div className="p-6 space-y-4">
-                  <div className="h-5 w-2/3 bg-surface-container animate-pulse"></div>
-                  <div className="h-3 w-full bg-surface-container animate-pulse"></div>
-                  <div className="h-3 w-4/5 bg-surface-container animate-pulse"></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : status === 'error' ? (
-          <div className="glass-panel p-10 md:p-16 text-center max-w-xl mx-auto">
-            <span className="material-symbols-outlined text-5xl text-primary/70 mb-4">cloud_off</span>
-            <h2 className="font-headline-lg text-2xl text-on-surface mb-3">Archives out of reach</h2>
-            <p className="font-label-technical text-[11px] text-on-surface-variant tracking-wide leading-relaxed mb-8">
-              {error || 'The catalog could not be loaded.'}
-            </p>
-            <button
-              type="button"
-              onClick={reload}
-              className="btn-primary px-8 py-3.5 font-label-technical text-xs uppercase tracking-widest"
-            >
-              Retry Connection
-            </button>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="glass-panel p-10 md:p-16 text-center max-w-xl mx-auto">
-            <span className="material-symbols-outlined text-5xl text-outline/50 mb-4">search_off</span>
-            <h2 className="font-headline-lg text-2xl text-on-surface mb-3">No artifacts match this query</h2>
-            <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-8">
-              Try a broader term, or clear the filters to walk the full collection.
-            </p>
+      {/* Result meta */}
+      {status === 'ready' ? (
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm text-outline">
+          <span>
+            Showing <span className="tabular-nums text-on-surface">{filtered.length}</span> of{' '}
+            <span className="tabular-nums">{catalog.length}</span> products
+            {query.trim() ? <span className="text-on-surface-variant"> for “{query.trim()}”</span> : null}
+          </span>
+          {hasActiveFilters ? (
             <button
               type="button"
               onClick={clearFilters}
-              className="btn-primary px-8 py-3.5 font-label-technical text-xs uppercase tracking-widest"
+              className="inline-flex items-center gap-1.5 text-primary transition-colors duration-150 hover:text-on-surface"
             >
-              Reset Filters
+              <span className="material-symbols-outlined text-base">restart_alt</span>
+              Clear filters
             </button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter">
-            {filtered.map((product, index) => (
-              <Reveal key={product.id} delay={(index % 3) * 90} className="h-full">
-                {product.locked ? <UpcomingCard drop={product} /> : <ProductCard product={product} />}
-              </Reveal>
-            ))}
-          </div>
-        )}
-
-        {/* Footer technical detail */}
-        <div className="mt-20 flex flex-col items-center gap-4 select-none">
-          <div className="technical-ruler w-full"></div>
-          <div className="flex items-center gap-8 font-label-technical text-[10px] text-primary">
-            <span className="font-bold tracking-widest">PAGE_01</span>
-            <span className="text-outline">/</span>
-            <span className="text-outline tracking-widest">END_OF_COLLECTION</span>
-          </div>
+          ) : null}
         </div>
-      </main>
-    </div>
+      ) : null}
+
+      {/* Catalog grid */}
+      {status === 'loading' ? (
+        <div
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          aria-label="Loading products"
+          aria-busy="true"
+        >
+          {[0, 1, 2, 3, 4, 5].map((index) => (
+            <div key={index} className="card overflow-hidden">
+              <div className="aspect-[4/5] bg-surface-container"></div>
+              <div className="space-y-3 p-5">
+                <div className="h-5 w-2/3 rounded bg-surface-container"></div>
+                <div className="h-4 w-full rounded bg-surface-container"></div>
+                <div className="h-4 w-4/5 rounded bg-surface-container"></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : status === 'error' ? (
+        <div className="panel mx-auto max-w-xl p-10 text-center md:p-16">
+          <span className="material-symbols-outlined mb-4 text-4xl text-outline">cloud_off</span>
+          <h2 className="mb-3 font-display text-2xl text-on-surface">Couldn’t load the catalog</h2>
+          <p className="mb-8 text-sm leading-relaxed text-on-surface-variant">
+            {error || 'The catalog could not be loaded.'}
+          </p>
+          <button type="button" onClick={reload} className="btn-primary">
+            Try again
+          </button>
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="panel mx-auto max-w-xl p-10 text-center md:p-16">
+          <span className="material-symbols-outlined mb-4 text-4xl text-outline">search_off</span>
+          <h2 className="mb-3 font-display text-2xl text-on-surface">No products match your search</h2>
+          <p className="mb-8 text-sm leading-relaxed text-on-surface-variant">
+            Try a broader term, or clear the filters to see the full collection.
+          </p>
+          <button type="button" onClick={clearFilters} className="btn-primary">
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((product, index) => (
+            <Reveal key={product.id} delay={(index % 3) * 80} className="h-full">
+              {product.locked ? <UpcomingCard drop={product} /> : <ProductCard product={product} />}
+            </Reveal>
+          ))}
+        </div>
+      )}
+    </main>
   );
 }

@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { CatalogProvider } from './context/CatalogContext';
 import { CartProvider } from './context/CartContext';
@@ -44,42 +43,23 @@ function LegacyArchivesRedirect() {
 }
 
 function AppContent() {
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return undefined;
-
-    const handleMouseMove = (e) => {
-      const cursorGlow = document.getElementById('cursor-glow');
-      if (cursorGlow) {
-        cursorGlow.style.left = `${e.clientX}px`;
-        cursorGlow.style.top = `${e.clientY}px`;
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
     // Astryx scope boundary: keeps Astryx's raw heading/paragraph typography from
     // overriding the storefront's inherited Tailwind styles, while tokens and
     // Astryx components remain available inside.
     <div
       data-astryx-theme="runekrest"
-      className="flex flex-col min-h-screen relative overflow-x-clip bg-background text-on-surface font-body-md text-base"
+      className="relative flex min-h-screen flex-col overflow-x-clip bg-background font-sans text-base text-on-surface"
     >
       <a
         href="#main-content"
-        className="sr-only-focusable fixed top-3 left-3 z-[120] bg-primary text-on-primary px-5 py-3 font-label-technical text-xs uppercase tracking-widest"
+        className="sr-only-focusable fixed left-3 top-3 z-[120] rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary"
       >
         Skip to content
       </a>
 
-      {/* Global Navbar */}
       <Navbar />
 
-      {/* Main Pages */}
       <div id="main-content" tabIndex={-1} className="flex-grow outline-none">
         <ScrollToTop />
         <Routes>
@@ -98,19 +78,8 @@ function AppContent() {
         </Routes>
       </div>
 
-      {/* Global Footer */}
       <Footer />
-
-      {/* Slide-in acquisition manifest */}
       <CartDrawer />
-
-      {/* Atmospheric Cursor Glow overlay */}
-      <div
-        id="cursor-glow"
-        aria-hidden="true"
-        className="fixed pointer-events-none w-96 h-96 -translate-x-1/2 -translate-y-1/2 bg-primary/5 rounded-full blur-[100px] z-0 hidden sm:block"
-        style={{ left: '-500px', top: '-500px', transition: 'left 0.1s ease-out, top 0.1s ease-out' }}
-      ></div>
     </div>
   );
 }

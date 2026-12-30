@@ -5,13 +5,13 @@ const ToastContext = createContext(null);
 const TONE_ICON = {
   success: 'check_circle',
   error: 'error',
-  info: 'auto_awesome',
+  info: 'info',
 };
 
 const TONE_STYLE = {
   success: 'text-primary',
   error: 'text-danger',
-  info: 'text-primary',
+  info: 'text-outline',
 };
 
 export function ToastProvider({ children }) {
@@ -56,7 +56,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="fixed bottom-6 left-1/2 md:left-auto md:right-6 md:translate-x-0 -translate-x-1/2 z-[95] flex flex-col gap-3 w-[calc(100%-32px)] max-w-sm pointer-events-none"
+        className="pointer-events-none fixed bottom-6 left-4 right-4 z-[95] flex max-w-sm flex-col gap-3 md:left-auto md:right-6 md:w-full"
         aria-live="polite"
         aria-atomic="false"
       >
@@ -64,18 +64,18 @@ export function ToastProvider({ children }) {
           <div
             key={toast.id}
             role="status"
-            className="animate-fade-up pointer-events-auto glass-panel flex items-start gap-3 px-4 py-3.5 shadow-2xl shadow-black/50"
+            className="panel pointer-events-auto flex items-start gap-3 p-4 animate-fade-up"
           >
-            <span className={`material-symbols-outlined text-xl shrink-0 ${TONE_STYLE[toast.tone] || TONE_STYLE.info}`}>
+            <span
+              className={`material-symbols-outlined shrink-0 text-xl ${TONE_STYLE[toast.tone] || TONE_STYLE.info}`}
+            >
               {TONE_ICON[toast.tone] || TONE_ICON.info}
             </span>
-            <p className="font-label-technical text-[11px] leading-relaxed tracking-wide text-on-surface flex-grow pt-0.5">
-              {toast.message}
-            </p>
+            <p className="flex-grow pt-0.5 text-sm leading-relaxed text-on-surface">{toast.message}</p>
             <button
               type="button"
               onClick={() => dismiss(toast.id)}
-              className="text-outline hover:text-primary transition-colors shrink-0"
+              className="shrink-0 text-outline transition-colors duration-150 hover:text-on-surface"
               aria-label="Dismiss notification"
             >
               <span className="material-symbols-outlined text-base">close</span>

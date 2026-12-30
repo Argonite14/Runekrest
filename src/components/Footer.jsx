@@ -3,6 +3,22 @@ import { Link } from 'react-router-dom';
 import { subscribeNewsletter } from '../lib/services/contact';
 import { IS_MOCK_CHECKOUT } from '../lib/config';
 
+const shopLinks = [
+  { label: 'All artifacts', to: '/shop' },
+  { label: 'Technology', to: '/shop?category=technology' },
+  { label: 'Apparel', to: '/shop?category=apparel' },
+  { label: 'Lifestyle', to: '/shop?category=lifestyle' },
+  { label: 'About the studio', to: '/about' },
+];
+
+const supportLinks = [
+  { label: 'Support', to: '/support' },
+  { label: 'Shipping', to: '/support#shipping' },
+  { label: 'Returns', to: '/support#returns' },
+  { label: 'Warranty', to: '/support#warranty' },
+  { label: 'FAQ', to: '/support#faq' },
+];
+
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
@@ -32,175 +48,110 @@ export default function Footer() {
       }, 4000);
     } catch (err) {
       setStatus('error');
-      setErrorMessage(err?.message || 'Registry unreachable. Try again shortly.');
+      setErrorMessage(err?.message || 'Could not subscribe right now. Try again shortly.');
     }
   };
 
   const isSuccess = status === 'success';
 
   return (
-    <footer className="bg-obsidian-deep border-t border-glass-stroke relative before:content-[''] before:absolute before:top-0 before:left-0 before:w-4 before:h-1 before:bg-primary py-24 z-10">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter px-6 md:px-margin-desktop max-w-container-max mx-auto">
-        {/* Col 1: Brand Info */}
-        <div className="mb-12 md:mb-0 lg:col-span-2 lg:pr-10">
-          <div className="font-headline-lg text-headline-lg text-primary mb-8 select-none">Runekrest</div>
-          <p className="font-label-technical text-on-surface-variant text-xs leading-loose max-w-sm">
-            A design and engineering studio crafting technical artifacts for the modern age. From instruments and
-            electronics to apparel and objects of daily ritual — every piece is a testament to the enduring power of
-            ancient soul and modern precision.
+    <footer className="relative z-10 border-t border-glass-stroke bg-obsidian-deep">
+      <div className="page-shell grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="lg:col-span-5 lg:pr-12">
+          <Link to="/" className="font-display text-2xl font-medium text-on-surface">
+            Runekrest
+          </Link>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
+            A design and engineering studio making technical artifacts for the modern age — instruments, electronics,
+            apparel and objects of daily ritual, each built to outlast its season.
           </p>
-          <div className="flex gap-4 mt-8">
-            <Link
-              to="/support"
-              aria-label="Read the field manual"
-              className="w-10 h-10 border border-glass-stroke flex items-center justify-center text-primary hover:bg-primary hover:text-obsidian-deep transition-all duration-300"
-            >
-              <span className="material-symbols-outlined text-lg select-none">menu_book</span>
-            </Link>
-            <Link
-              to="/contact"
-              aria-label="Contact the studio"
-              className="w-10 h-10 border border-glass-stroke flex items-center justify-center text-primary hover:bg-primary hover:text-obsidian-deep transition-all duration-300"
-            >
-              <span className="material-symbols-outlined text-lg select-none">alternate_email</span>
-            </Link>
-          </div>
+          <Link
+            to="/contact"
+            className="mt-6 inline-flex h-8 items-center text-sm text-primary transition-colors duration-150 hover:text-on-surface"
+          >
+            Contact the studio
+          </Link>
         </div>
 
-        {/* Col 2: Ecosystem */}
-        <div className="mb-8 md:mb-0">
-          <h4 className="font-label-technical text-primary uppercase tracking-[0.3em] mb-8 select-none">Ecosystem</h4>
-          <ul className="space-y-4 font-label-technical text-on-surface-variant text-xs">
-            <li>
-              <Link to="/shop" className="hover:text-primary transition-all underline decoration-primary/30">
-                Shop All Artifacts
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop?category=technology" className="hover:text-primary transition-all underline decoration-primary/30">
-                Technology
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop?category=apparel" className="hover:text-primary transition-all underline decoration-primary/30">
-                Apparel
-              </Link>
-            </li>
-            <li>
-              <Link to="/shop?category=lifestyle" className="hover:text-primary transition-all underline decoration-primary/30">
-                Lifestyle
-              </Link>
-            </li>
-            <li>
-              <Link to="/about" className="hover:text-primary transition-all underline decoration-primary/30">
-                The Lore
-              </Link>
-            </li>
+        <div className="lg:col-span-2">
+          <h4 className="text-sm font-medium text-on-surface">Shop</h4>
+          <ul className="mt-4 space-y-3 text-sm">
+            {shopLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-on-surface-variant transition-colors duration-150 hover:text-on-surface">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Col 3: Client Care */}
-        <div className="mb-8 md:mb-0">
-          <h4 className="font-label-technical text-primary uppercase tracking-[0.3em] mb-8 select-none">Client Care</h4>
-          <ul className="space-y-4 font-label-technical text-on-surface-variant text-xs">
-            <li>
-              <Link to="/support" className="hover:text-primary transition-all underline decoration-primary/30">
-                Field Manual
-              </Link>
-            </li>
-            <li>
-              <Link to="/support#shipping" className="hover:text-primary transition-all underline decoration-primary/30">
-                Dispatch &amp; Delivery
-              </Link>
-            </li>
-            <li>
-              <Link to="/support#returns" className="hover:text-primary transition-all underline decoration-primary/30">
-                Returns Protocol
-              </Link>
-            </li>
-            <li>
-              <Link to="/support#warranty" className="hover:text-primary transition-all underline decoration-primary/30">
-                Forge Warranty
-              </Link>
-            </li>
-            <li>
-              <Link to="/support#faq" className="hover:text-primary transition-all underline decoration-primary/30">
-                FAQ
-              </Link>
-            </li>
+        <div className="lg:col-span-2">
+          <h4 className="text-sm font-medium text-on-surface">Support</h4>
+          <ul className="mt-4 space-y-3 text-sm">
+            {supportLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-on-surface-variant transition-colors duration-150 hover:text-on-surface">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Col 4: Registry */}
-        <div>
-          <h4 className="font-label-technical text-primary uppercase tracking-[0.3em] mb-8 select-none">Registry</h4>
-          <p className="font-label-technical text-[10px] text-outline mb-6 leading-relaxed">
-            Join the internal network to receive early access to technical drops and journal entries.
+        <div className="lg:col-span-3">
+          <h4 className="text-sm font-medium text-on-surface">Newsletter</h4>
+          <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
+            Early access to new drops and notes from the studio.
           </p>
-          <form onSubmit={handleSubmit} className="relative" noValidate>
+          <form onSubmit={handleSubmit} className="mt-4" noValidate>
             <label htmlFor="newsletter-email" className="sr-only">
               Email address
             </label>
-            <input
-              id="newsletter-email"
-              type="email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (status === 'error') setStatus('idle');
-              }}
-              disabled={status === 'submitting' || isSuccess}
-              aria-invalid={status === 'error' ? 'true' : undefined}
-              aria-describedby={status === 'error' ? 'newsletter-error' : undefined}
-              className="w-full bg-surface-container-low border-0 border-b border-burnished-gold py-3 px-0 font-label-technical text-[10px] text-primary focus:outline-none focus:border-primary placeholder:text-outline/40 uppercase disabled:opacity-50"
-              placeholder={
-                isSuccess ? 'REGISTRY_CONNECTED' : status === 'submitting' ? 'TRANSMITTING...' : 'ENCRYPTED@MAIL.COM'
-              }
-              required
-            />
-            {status !== 'submitting' && !isSuccess ? (
+            <div className="flex gap-2">
+              <input
+                id="newsletter-email"
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status === 'error') setStatus('idle');
+                }}
+                disabled={status === 'submitting' || isSuccess}
+                aria-invalid={status === 'error' ? 'true' : undefined}
+                aria-describedby={status === 'error' ? 'newsletter-error' : undefined}
+                className="input min-w-0 flex-1"
+                placeholder={isSuccess ? 'Subscribed' : 'Email address'}
+                autoComplete="email"
+                required
+              />
               <button
                 type="submit"
-                className="absolute right-0 top-1/2 -translate-y-1/2 text-primary hover:opacity-80 transition-opacity"
-                aria-label="Join the registry"
+                disabled={status === 'submitting' || isSuccess}
+                className="btn-primary shrink-0 px-4"
               >
-                <span className="material-symbols-outlined select-none">chevron_right</span>
+                {status === 'submitting' ? 'Joining' : 'Join'}
               </button>
-            ) : null}
-            {status === 'submitting' ? (
-              <span className="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-primary animate-spin select-none">
-                progress_activity
-              </span>
-            ) : null}
-            {isSuccess ? (
-              <span className="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-primary animate-pulse select-none">
-                done
-              </span>
-            ) : null}
+            </div>
           </form>
           {isSuccess ? (
-            <p className="mt-3 font-label-technical text-[10px] text-primary/80 tracking-wide">
-              Signal received. You are on the registry.
+            <p className="mt-3 text-sm text-primary" role="status">
+              You are on the list.
             </p>
           ) : null}
           {status === 'error' ? (
-            <p id="newsletter-error" role="alert" className="mt-3 font-label-technical text-[10px] text-danger tracking-wide">
+            <p id="newsletter-error" role="alert" className="mt-3 text-sm text-danger">
               {errorMessage}
             </p>
           ) : null}
         </div>
       </div>
 
-      {/* Footer Meta Details */}
-      <div className="mt-24 px-6 md:px-margin-desktop max-w-container-max mx-auto pt-8 border-t border-outline/10 flex flex-col md:flex-row justify-between items-center gap-4">
-        <span className="font-label-technical text-[10px] text-outline tracking-widest uppercase select-none text-center md:text-left">
-          © {new Date().getFullYear()} RUNEKREST ENGINEERING. ALL RIGHTS RESERVED.
+      <div className="page-shell flex flex-col items-start justify-between gap-3 border-t border-glass-stroke py-6 text-sm text-outline md:flex-row md:items-center">
+        <span>
+          © {new Date().getFullYear()} Runekrest. All rights reserved.
         </span>
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-label-technical text-[8px] text-outline/50 tracking-[0.3em] uppercase select-none">
-          <span>System: 1.1.0v</span>
-          <span>Uptime: 99.9%</span>
-          <span>Vault: {IS_MOCK_CHECKOUT ? 'Simulated' : 'Secure'}</span>
-        </div>
+        <span>{IS_MOCK_CHECKOUT ? 'Demo checkout — no real charges' : 'Secure checkout'}</span>
       </div>
     </footer>
   );

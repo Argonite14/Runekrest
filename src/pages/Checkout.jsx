@@ -45,19 +45,19 @@ const INITIAL_FORM = {
 function validateCheckout(form) {
   const errors = {};
   const email = form.email.trim();
-  if (!email) errors.email = 'Email address is required for the dispatch receipt.';
+  if (!email) errors.email = 'Enter your email address for the receipt.';
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = 'Enter a valid email address.';
 
-  if (!form.name.trim()) errors.name = 'Full name is required.';
+  if (!form.name.trim()) errors.name = 'Enter your full name.';
   else if (form.name.trim().length < 2) errors.name = 'Enter your full name.';
 
   if (form.phone.trim() && !/^[+()\d\s.-]{6,20}$/.test(form.phone.trim())) {
     errors.phone = 'Enter a valid phone number or leave this blank.';
   }
 
-  if (!form.address1.trim()) errors.address1 = 'Street address is required.';
-  if (!form.city.trim()) errors.city = 'City is required.';
-  if (!form.postalCode.trim()) errors.postalCode = 'Postal code is required.';
+  if (!form.address1.trim()) errors.address1 = 'Enter your street address.';
+  if (!form.city.trim()) errors.city = 'Enter your city.';
+  if (!form.postalCode.trim()) errors.postalCode = 'Enter your postal code.';
   if (!form.country) errors.country = 'Select a country.';
   return errors;
 }
@@ -67,26 +67,26 @@ function AuthorizationOverlay({ steps, activeStep }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-obsidian-deep/95 backdrop-blur-xl flex items-center justify-center px-6 animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian-deep/95 px-6 backdrop-blur-xl animate-fade-in"
       role="alertdialog"
       aria-modal="true"
-      aria-label="Authorizing acquisition"
+      aria-label="Placing your order"
     >
-      <div className="w-full max-w-md glass-panel corner-brackets p-8 md:p-10 text-center animate-scale-in">
-        <div className="relative w-24 h-24 mx-auto mb-7">
-          <div className="absolute inset-0 rounded-full border border-primary/20"></div>
-          <div className="absolute inset-0 rounded-full border-t-2 border-primary animate-spin"></div>
-          <div className="absolute inset-3 flex items-center justify-center rounded-full bg-obsidian-deep border border-glass-stroke">
-            <Logomark className="w-8 h-8" />
+      <div className="panel w-full max-w-md p-8 text-center animate-scale-in md:p-10">
+        <div className="relative mx-auto mb-7 h-20 w-20">
+          <div className="absolute inset-0 rounded-full border border-glass-stroke"></div>
+          <div className="absolute inset-0 animate-spin rounded-full border-t-2 border-primary"></div>
+          <div className="absolute inset-3 flex items-center justify-center rounded-full border border-glass-stroke bg-obsidian-deep">
+            <Logomark className="h-8 w-8 text-primary" />
           </div>
         </div>
 
-        <p className="font-label-technical text-[10px] text-primary uppercase tracking-[0.35em] mb-2">
-          Secure Protocol // Active
-        </p>
-        <h2 className="font-headline-lg text-2xl text-on-surface mb-6">Authorizing Acquisition</h2>
+        <p className="eyebrow">Checkout</p>
+        <h2 className="mb-6 mt-2 font-display text-2xl text-on-surface">
+          {IS_MOCK_CHECKOUT ? 'Placing your order' : 'Opening secure checkout'}
+        </h2>
 
-        <ul className="space-y-3 text-left font-label-technical text-[10px] uppercase tracking-[0.15em] mb-7">
+        <ul className="mb-7 space-y-3 text-left text-sm">
           {steps.map((step, index) => {
             const done = index < activeStep;
             const current = index === activeStep;
@@ -94,7 +94,7 @@ function AuthorizationOverlay({ steps, activeStep }) {
               <li
                 key={step}
                 className={`flex items-center gap-3 ${
-                  done ? 'text-primary' : current ? 'text-on-surface' : 'text-outline/50'
+                  done ? 'text-primary' : current ? 'text-on-surface' : 'text-outline'
                 }`}
               >
                 <span className="material-symbols-outlined text-base">
@@ -106,10 +106,10 @@ function AuthorizationOverlay({ steps, activeStep }) {
           })}
         </ul>
 
-        <p className="font-label-technical text-[9px] text-outline/70 tracking-wide leading-relaxed">
-          Do not close this terminal.{' '}
+        <p className="text-xs leading-relaxed text-outline">
+          Please keep this page open.{' '}
           {IS_MOCK_CHECKOUT
-            ? 'Simulated vault — no funds will move.'
+            ? 'This is a demo order — no payment will be taken.'
             : 'You may be redirected to our payment partner.'}
         </p>
       </div>
@@ -118,7 +118,7 @@ function AuthorizationOverlay({ steps, activeStep }) {
 }
 
 export default function Checkout() {
-  useDocumentTitle('Secure Checkout | Runekrest');
+  useDocumentTitle('Checkout | Runekrest');
   const navigate = useNavigate();
   const {
     items,
@@ -144,8 +144,8 @@ export default function Checkout() {
   const authSteps = useMemo(
     () =>
       IS_MOCK_CHECKOUT
-        ? ['Encrypting manifest', 'Contacting payment vault', 'Authorizing total', 'Sealing order record']
-        : ['Encrypting manifest', 'Opening secure session', 'Redirecting to payment partner'],
+        ? ['Confirming order details', 'Checking delivery and totals', 'Creating your receipt']
+        : ['Confirming order details', 'Opening a secure session', 'Redirecting to payment partner'],
     [],
   );
 
@@ -169,7 +169,7 @@ export default function Checkout() {
     setErrors(nextErrors);
     const errorFields = Object.keys(nextErrors);
     if (errorFields.length > 0) {
-      setSubmitError('Some fields need attention before authorization can begin.');
+      setSubmitError('Some fields need attention before you can continue.');
       const firstField = document.getElementById(`checkout-${errorFields[0]}`);
       if (firstField) firstField.focus();
       return;
@@ -208,11 +208,11 @@ export default function Checkout() {
       const { order } = result;
       closeCart();
       clearCart();
-      notify(`Acquisition authorized. Receipt ${order.id} sealed.`, { tone: 'success' });
+      notify(`Order placed. Receipt ${order.id} is ready.`, { tone: 'success' });
       navigate(`/order/${order.id}`, { replace: true });
     } catch (err) {
       setPhase('idle');
-      const message = err?.message || 'Authorization failed. Check your connection and try again.';
+      const message = err?.message || 'Payment could not be completed. Check your connection and try again.';
       setSubmitError(message);
       notify(message, { tone: 'error' });
     } finally {
@@ -224,92 +224,83 @@ export default function Checkout() {
 
   return (
     <div className="relative">
-      <div className="absolute inset-0 noise-bg pointer-events-none"></div>
-
-      <main className="pt-28 md:pt-36 pb-24 px-6 md:px-margin-desktop max-w-container-max mx-auto relative z-10">
+      <main className="page-shell pb-24 pt-28 md:pt-36">
         {/* Header */}
-        <section className="mb-10">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <span className="font-label-technical text-xs text-primary uppercase tracking-[0.3em] block">
-              Checkout_Protocol // Secure
-            </span>
-            <ol className="hidden md:flex items-center gap-2.5 font-label-technical text-[9px] uppercase tracking-[0.2em] text-outline">
+        <section className="mb-10 border-b border-glass-stroke pb-10">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="eyebrow">Checkout</p>
+            <ol className="flex items-center gap-2 text-sm text-outline">
               <li>
-                <Link to="/cart" className="hover:text-primary transition-colors">
-                  01 Manifest
+                <Link to="/cart" className="transition-colors duration-150 hover:text-on-surface">
+                  Cart
                 </Link>
               </li>
               <li aria-hidden="true">
-                <span className="material-symbols-outlined text-xs">chevron_right</span>
+                <span className="material-symbols-outlined text-base">chevron_right</span>
               </li>
               <li className="text-primary" aria-current="step">
-                02 Details
+                Details
               </li>
               <li aria-hidden="true">
-                <span className="material-symbols-outlined text-xs">chevron_right</span>
+                <span className="material-symbols-outlined text-base">chevron_right</span>
               </li>
-              <li>03 {IS_MOCK_CHECKOUT ? 'Authorization' : 'Payment'}</li>
+              <li>{IS_MOCK_CHECKOUT ? 'Confirmation' : 'Payment'}</li>
             </ol>
           </div>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div className="mt-4 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <h1 className="font-display-lg text-4xl md:text-6xl text-on-surface leading-none select-none">
-                Secure Checkout
-              </h1>
-              <p className="mt-5 font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed max-w-xl">
-                Confirm your coordinates and choose a delivery method. Payment is completed through{' '}
-                <span className="text-primary">{CHECKOUT_PROVIDER_LABEL}</span>
-                {IS_MOCK_CHECKOUT ? ' — a simulated vault, so nothing is charged.' : ' when you authorize.'}
+              <h1 className="font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Checkout</h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-on-surface-variant">
+                Confirm your details and choose a delivery method. Payment is completed through{' '}
+                <span className="text-on-surface">{CHECKOUT_PROVIDER_LABEL}</span>
+                {IS_MOCK_CHECKOUT ? ' — this is demo mode, so nothing is charged.' : ' when you continue.'}
               </p>
             </div>
             <Link
               to="/cart"
-              className="inline-flex items-center gap-2 font-label-technical text-[10px] uppercase tracking-[0.2em] text-on-surface-variant hover:text-primary transition-colors self-start md:self-auto pb-1"
+              className="inline-flex items-center gap-2 self-start pb-1 text-sm text-on-surface-variant transition-colors duration-150 hover:text-on-surface md:self-auto"
             >
               <span className="material-symbols-outlined text-base">arrow_back</span>
-              Back to manifest
+              Back to cart
             </Link>
           </div>
-          <div className="technical-ruler"></div>
         </section>
 
         {items.length === 0 ? (
-          <section className="glass-panel corner-brackets max-w-2xl mx-auto p-10 md:p-16 text-center">
-            <span className="material-symbols-outlined text-5xl text-outline/50 mb-4">shopping_bag</span>
-            <h2 className="font-headline-lg text-2xl md:text-3xl text-on-surface mb-4">Nothing to authorize</h2>
-            <p className="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed max-w-md mx-auto mb-9">
-              Your acquisition manifest is empty. Secure at least one artifact before entering checkout.
+          <section className="panel mx-auto max-w-2xl p-10 text-center md:p-16">
+            <span className="material-symbols-outlined mb-4 text-4xl text-outline">shopping_bag</span>
+            <h2 className="mb-3 font-display text-2xl text-on-surface md:text-3xl">Your cart is empty</h2>
+            <p className="mx-auto mb-8 max-w-md text-base leading-relaxed text-on-surface-variant">
+              Add at least one item to your cart before checking out.
             </p>
-            <Link to="/shop" className="btn-primary px-8 py-3.5 font-label-technical text-xs uppercase tracking-[0.2em]">
-              Enter the Archives
+            <Link to="/shop" className="btn-primary">
+              Browse the shop
             </Link>
           </section>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-10 items-start">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 xl:gap-10">
             {/* Form column */}
-            <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 space-y-7">
-              {/* 01 Contact */}
-              <section className="glass-panel p-6 md:p-8" aria-labelledby="checkout-contact-heading">
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <h2 id="checkout-contact-heading" className="font-headline-lg text-2xl text-on-surface">
+            <form onSubmit={handleSubmit} noValidate className="space-y-6 lg:col-span-7">
+              {/* Contact */}
+              <section className="panel p-6 md:p-8" aria-labelledby="checkout-contact-heading">
+                <div className="mb-2 flex items-baseline justify-between gap-4">
+                  <h2 id="checkout-contact-heading" className="font-display text-2xl text-on-surface">
                     Contact
                   </h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.25em]">
-                    01 // Signal
-                  </span>
+                  <span className="meta text-xs text-outline">01</span>
                 </div>
-                <p className="font-body-md text-sm text-on-surface-variant mb-7">
-                  Your dispatch receipt and tracking telemetry are sent here.
+                <p className="mb-7 text-sm text-on-surface-variant">
+                  We’ll send your receipt and tracking updates here.
                 </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7">
+                <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
                   <Field
                     id="checkout-email"
                     name="email"
-                    label="Email Address"
+                    label="Email address"
                     type="email"
                     required
                     autoComplete="email"
-                    placeholder="operator@domain.sys"
+                    placeholder="you@example.com"
                     value={form.email}
                     onChange={updateField('email')}
                     error={errors.email}
@@ -318,11 +309,11 @@ export default function Checkout() {
                   <Field
                     id="checkout-name"
                     name="name"
-                    label="Full Name"
+                    label="Full name"
                     type="text"
                     required
                     autoComplete="name"
-                    placeholder="Identity string"
+                    placeholder="Your name"
                     value={form.name}
                     onChange={updateField('name')}
                     error={errors.name}
@@ -330,7 +321,7 @@ export default function Checkout() {
                   <Field
                     id="checkout-phone"
                     name="phone"
-                    label="Phone"
+                    label="Phone (optional)"
                     type="tel"
                     autoComplete="tel"
                     placeholder="+47 400 00 000"
@@ -341,27 +332,23 @@ export default function Checkout() {
                 </div>
               </section>
 
-              {/* 02 Shipping address */}
-              <section className="glass-panel p-6 md:p-8" aria-labelledby="checkout-address-heading">
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <h2 id="checkout-address-heading" className="font-headline-lg text-2xl text-on-surface">
-                    Shipping Address
+              {/* Shipping address */}
+              <section className="panel p-6 md:p-8" aria-labelledby="checkout-address-heading">
+                <div className="mb-2 flex items-baseline justify-between gap-4">
+                  <h2 id="checkout-address-heading" className="font-display text-2xl text-on-surface">
+                    Shipping address
                   </h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.25em]">
-                    02 // Coordinates
-                  </span>
+                  <span className="meta text-xs text-outline">02</span>
                 </div>
-                <p className="font-body-md text-sm text-on-surface-variant mb-7">
-                  Where the courier should deliver your artifact.
-                </p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-7">
+                <p className="mb-7 text-sm text-on-surface-variant">Where should we deliver your order?</p>
+                <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-2">
                   <Field
                     id="checkout-address1"
                     name="address1"
-                    label="Street Address"
+                    label="Street address"
                     required
                     autoComplete="address-line1"
-                    placeholder="Vault lane 12"
+                    placeholder="Street and number"
                     value={form.address1}
                     onChange={updateField('address1')}
                     error={errors.address1}
@@ -370,9 +357,9 @@ export default function Checkout() {
                   <Field
                     id="checkout-address2"
                     name="address2"
-                    label="Apartment, Suite (Optional)"
+                    label="Apartment, suite, etc. (optional)"
                     autoComplete="address-line2"
-                    placeholder="Forge number, floor, unit"
+                    placeholder="Apartment, floor, unit"
                     value={form.address2}
                     onChange={updateField('address2')}
                     error={errors.address2}
@@ -392,7 +379,7 @@ export default function Checkout() {
                   <Field
                     id="checkout-postalCode"
                     name="postalCode"
-                    label="Postal Code"
+                    label="Postal code"
                     required
                     autoComplete="postal-code"
                     placeholder="0000"
@@ -403,9 +390,9 @@ export default function Checkout() {
                   <Field
                     id="checkout-region"
                     name="region"
-                    label="Region / State (Optional)"
+                    label="Region / state (optional)"
                     autoComplete="address-level1"
-                    placeholder="County / state / province"
+                    placeholder="County, state or province"
                     value={form.region}
                     onChange={updateField('region')}
                     error={errors.region}
@@ -430,30 +417,28 @@ export default function Checkout() {
                 </div>
               </section>
 
-              {/* 03 Delivery method */}
-              <section className="glass-panel p-6 md:p-8" aria-labelledby="checkout-delivery-heading">
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <h2 id="checkout-delivery-heading" className="font-headline-lg text-2xl text-on-surface">
-                    Delivery Method
+              {/* Delivery method */}
+              <section className="panel p-6 md:p-8" aria-labelledby="checkout-delivery-heading">
+                <div className="mb-2 flex items-baseline justify-between gap-4">
+                  <h2 id="checkout-delivery-heading" className="font-display text-2xl text-on-surface">
+                    Delivery method
                   </h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.25em]">
-                    03 // Dispatch
-                  </span>
+                  <span className="meta text-xs text-outline">03</span>
                 </div>
-                <p className="font-body-md text-sm text-on-surface-variant mb-7">
-                  Standard courier is complimentary on orders over {formatMoney(STORE.freeShippingThreshold)}.
+                <p className="mb-7 text-sm text-on-surface-variant">
+                  Standard shipping is free on orders over {formatMoney(STORE.freeShippingThreshold)}.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4" role="radiogroup" aria-label="Delivery method">
+                <div className="grid gap-4 sm:grid-cols-2" role="radiogroup" aria-label="Delivery method">
                   {STORE.shippingMethods.map((method) => {
                     const selected = shippingMethodId === method.id;
                     const cost = subtotal > 0 ? getShippingCost(method.id, subtotal) : method.price;
                     return (
                       <label
                         key={method.id}
-                        className={`relative flex items-start gap-3 p-4 border cursor-pointer transition-all duration-300 ${
+                        className={`relative flex cursor-pointer items-start gap-3 rounded-lg border p-4 transition-colors duration-150 ${
                           selected
                             ? 'border-primary bg-primary/[0.06]'
-                            : 'border-glass-stroke/50 hover:border-primary/50'
+                            : 'border-glass-stroke hover:border-outline'
                         }`}
                       >
                         <input
@@ -462,27 +447,23 @@ export default function Checkout() {
                           value={method.id}
                           checked={selected}
                           onChange={() => setShippingMethod(method.id)}
-                          className="mt-0.5 w-4 h-4 shrink-0 accent-[#e6c364] cursor-pointer"
+                          className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-primary"
                         />
-                        <span className="flex-1 min-w-0">
+                        <span className="min-w-0 flex-1">
                           <span className="flex items-start justify-between gap-3">
-                            <span className="font-label-technical text-[11px] text-on-surface uppercase tracking-[0.15em]">
-                              {method.name}
-                            </span>
+                            <span className="text-sm font-medium text-on-surface">{method.name}</span>
                             <span
-                              className={`font-label-technical text-[11px] whitespace-nowrap ${
+                              className={`meta whitespace-nowrap text-sm ${
                                 cost === 0 ? 'text-primary' : 'text-on-surface'
                               }`}
                             >
-                              {cost === 0 ? 'FREE' : formatMoney(cost)}
+                              {cost === 0 ? 'Free' : formatMoney(cost)}
                             </span>
                           </span>
-                          <span className="block font-label-technical text-[9px] text-outline uppercase tracking-wider mt-2 leading-relaxed">
+                          <span className="mt-1 block text-sm leading-relaxed text-on-surface-variant">
                             {method.description}
                           </span>
-                          <span className="block font-label-technical text-[9px] text-primary/80 uppercase tracking-wider mt-1.5">
-                            ETA // {method.eta}
-                          </span>
+                          <span className="mt-2 block text-sm text-outline">Estimated delivery: {method.eta}</span>
                         </span>
                       </label>
                     );
@@ -490,128 +471,110 @@ export default function Checkout() {
                 </div>
               </section>
 
-              {/* 04 Payment */}
-              <section className="glass-panel p-6 md:p-8" aria-labelledby="checkout-payment-heading">
-                <div className="flex items-baseline justify-between gap-4 mb-2">
-                  <h2 id="checkout-payment-heading" className="font-headline-lg text-2xl text-on-surface">
+              {/* Payment */}
+              <section className="panel p-6 md:p-8" aria-labelledby="checkout-payment-heading">
+                <div className="mb-2 flex items-baseline justify-between gap-4">
+                  <h2 id="checkout-payment-heading" className="font-display text-2xl text-on-surface">
                     Payment
                   </h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.25em]">
-                    04 // Vault
-                  </span>
+                  <span className="meta text-xs text-outline">04</span>
                 </div>
-                <p className="font-body-md text-sm text-on-surface-variant mb-7">
+                <p className="mb-7 text-sm text-on-surface-variant">
                   {IS_MOCK_CHECKOUT
                     ? 'No payment details are required in demo mode.'
-                    : 'Authorization is completed on our payment partner’s secure page.'}
+                    : 'Payment is completed on our payment partner’s secure page.'}
                 </p>
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-5 justify-between border border-glass-stroke/50 bg-obsidian-deep/50 p-5">
+                <div className="flex flex-col gap-5 rounded-lg border border-glass-stroke bg-obsidian-deep/50 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 border border-glass-stroke flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-primary text-xl">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-glass-stroke text-outline">
+                      <span className="material-symbols-outlined text-xl">
                         {IS_MOCK_CHECKOUT ? 'science' : 'lock'}
                       </span>
                     </div>
                     <div>
-                      <p className="font-label-technical text-[11px] text-on-surface uppercase tracking-[0.18em]">
-                        {CHECKOUT_PROVIDER_LABEL}
-                      </p>
-                      <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mt-1.5 max-w-md">
+                      <p className="text-sm font-medium text-on-surface">{CHECKOUT_PROVIDER_LABEL}</p>
+                      <p className="mt-1 max-w-md text-sm leading-relaxed text-on-surface-variant">
                         {IS_MOCK_CHECKOUT
-                          ? 'Demo mode is active. Authorizing creates a simulated order stored only on this device — no card details are requested and no funds move.'
-                          : 'When you authorize, you will be redirected to our payment partner to complete the acquisition. Card details never touch Runekrest servers.'}
+                          ? 'Demo mode is active. Placing an order creates a sample receipt stored only on this device — no card details are requested and no payment is taken.'
+                          : 'When you continue, you will be redirected to our payment partner to complete payment. Card details never touch Runekrest servers.'}
                       </p>
                     </div>
-                  </div>
-                  <div className="flex flex-row sm:flex-col gap-2 sm:items-end shrink-0">
-                    {(IS_MOCK_CHECKOUT ? ['SIMULATED_VAULT', 'NO_CHARGE'] : ['PCI_DSS', 'TLS_1.3', '3D_SECURE']).map(
-                      (tag) => (
-                        <span
-                          key={tag}
-                          className="font-label-technical text-[8px] uppercase tracking-[0.2em] text-outline border border-glass-stroke/50 px-2 py-1 whitespace-nowrap"
-                        >
-                          {tag}
-                        </span>
-                      ),
-                    )}
                   </div>
                 </div>
 
                 {submitError ? (
                   <div
                     role="alert"
-                    className="mt-6 flex items-start gap-3 border border-danger/40 bg-danger/10 px-4 py-3.5"
+                    className="mt-6 flex items-start gap-3 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3.5"
                   >
-                    <span className="material-symbols-outlined text-danger text-lg shrink-0">error</span>
-                    <p className="font-label-technical text-[10px] text-danger leading-relaxed tracking-wide">
-                      {submitError}
-                    </p>
+                    <span className="material-symbols-outlined shrink-0 text-lg text-danger">error</span>
+                    <p className="text-sm leading-relaxed text-danger">{submitError}</p>
                   </div>
                 ) : null}
 
                 <div className="mt-7 space-y-3">
-                  <button
-                    type="submit"
-                    disabled={isAuthorizing}
-                    className="btn-primary w-full py-4 px-6 font-label-technical text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 disabled:pointer-events-none"
-                  >
+                  <button type="submit" disabled={isAuthorizing} className="btn-primary w-full disabled:pointer-events-none">
                     <span className="material-symbols-outlined text-base">lock</span>
                     {IS_MOCK_CHECKOUT
-                      ? `Authorize Acquisition // ${formatMoney(totals.total)}`
-                      : `Continue to Secure Payment // ${formatMoney(totals.total)}`}
+                      ? `Place order · ${formatMoney(totals.total)}`
+                      : `Continue to payment · ${formatMoney(totals.total)}`}
                   </button>
-                  <p className="font-label-technical text-[9px] text-outline/70 tracking-wide text-center leading-relaxed">
-                    By authorizing you agree to the{' '}
-                    <Link to="/support#terms" className="text-primary underline decoration-primary/40 underline-offset-2 hover:decoration-primary">
-                      Terms of Acquisition
+                  <p className="text-center text-xs leading-relaxed text-outline">
+                    By placing your order you agree to the{' '}
+                    <Link
+                      to="/support#terms"
+                      className="text-primary underline decoration-primary/40 underline-offset-2 transition-colors duration-150 hover:decoration-primary"
+                    >
+                      Terms
                     </Link>
-                    . {IS_MOCK_CHECKOUT ? 'Demo order — nothing will be charged.' : 'Payment is processed by our payment partner.'}
+                    .{' '}
+                    {IS_MOCK_CHECKOUT
+                      ? 'Demo order — nothing will be charged.'
+                      : 'Payment is processed by our payment partner.'}
                   </p>
                 </div>
               </section>
             </form>
 
             {/* Summary column */}
-            <aside className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="glass-panel p-6 md:p-7">
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <h2 className="font-headline-lg text-2xl text-on-surface">Manifest Summary</h2>
-                  <span className="font-label-technical text-[9px] text-outline uppercase tracking-[0.2em]">
-                    {String(itemCount).padStart(2, '0')} {itemCount === 1 ? 'artifact' : 'artifacts'}
+            <aside className="lg:sticky lg:top-24 lg:col-span-5">
+              <div className="panel p-6 md:p-7">
+                <div className="mb-6 flex items-center justify-between gap-4">
+                  <h2 className="font-display text-2xl text-on-surface">Order summary</h2>
+                  <span className="text-sm text-outline">
+                    {itemCount} {itemCount === 1 ? 'item' : 'items'}
                   </span>
                 </div>
 
-                <ul className="divide-y divide-glass-stroke/15 max-h-[320px] overflow-y-auto pr-1 -mr-1">
+                <ul className="-mr-1 max-h-[320px] divide-y divide-glass-stroke overflow-y-auto pr-1">
                   {items.map((item) => (
                     <li key={item.key} className="flex gap-4 py-3.5 first:pt-0">
-                      <div className="relative shrink-0 w-16 h-20 overflow-hidden border border-glass-stroke/40 bg-obsidian-deep">
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-glass-stroke bg-obsidian-deep">
                         <ProductImagePlaceholder compact />
-                        <span className="absolute -top-0 -right-0 min-w-[18px] h-[18px] px-1 bg-primary text-on-primary font-label-technical text-[9px] font-bold flex items-center justify-center leading-none">
+                        <span className="meta absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded bg-primary px-1 text-xs font-medium leading-none text-on-primary">
                           {item.quantity}
                         </span>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="font-headline-lg text-base text-on-surface leading-snug truncate">
-                          {item.title}
-                        </p>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-display text-base leading-snug text-on-surface">{item.title}</p>
                         {item.variantLabel && item.optionName ? (
-                          <p className="font-label-technical text-[9px] text-outline uppercase tracking-wider mt-1">
-                            {item.optionName} // {item.variantLabel}
+                          <p className="mt-1 text-sm text-outline">
+                            {item.optionName}: {item.variantLabel}
                           </p>
                         ) : null}
-                        <p className="font-label-technical text-[9px] text-outline/80 tracking-wide mt-1">
+                        <p className="meta mt-1 text-xs text-outline">
                           {item.quantity} × {formatMoney(item.unitPrice)}
                         </p>
                       </div>
-                      <span className="font-label-technical text-xs text-primary whitespace-nowrap pt-1">
+                      <span className="meta whitespace-nowrap pt-1 text-xs text-primary">
                         {formatMoney(item.unitPrice * item.quantity)}
                       </span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="border-t border-glass-stroke/30 mt-5 pt-5 mb-6">
+                <div className="mb-6 mt-5 border-t border-glass-stroke pt-5">
                   <PromoCodeForm />
                 </div>
 
@@ -626,20 +589,20 @@ export default function Checkout() {
                   total={totals.total}
                 />
 
-                <div className="mt-6 pt-5 border-t border-glass-stroke/30 space-y-2.5 font-label-technical text-[9px] text-outline/80 uppercase tracking-wider">
+                <div className="mt-6 space-y-2 border-t border-glass-stroke pt-5 text-sm text-on-surface-variant">
                   <p className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">local_shipping</span>
-                    Delivery estimate // {shippingMethod.eta}
+                    <span className="material-symbols-outlined text-base text-outline">local_shipping</span>
+                    Delivery estimate: {shippingMethod.eta}
                   </p>
                   <p className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">lock</span>
-                    {IS_MOCK_CHECKOUT ? 'Simulated payment vault // demo mode' : `Payment partner // ${CHECKOUT_PROVIDER_LABEL}`}
+                    <span className="material-symbols-outlined text-base text-outline">lock</span>
+                    {IS_MOCK_CHECKOUT ? 'Demo checkout — no charge' : `Payment via ${CHECKOUT_PROVIDER_LABEL}`}
                   </p>
                   <p className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-sm text-primary">support_agent</span>
+                    <span className="material-symbols-outlined text-base text-outline">support_agent</span>
                     Need help?{' '}
                     <Link to="/contact" className="text-primary hover:underline underline-offset-4">
-                      Open a support terminal
+                      Contact the studio
                     </Link>
                   </p>
                 </div>

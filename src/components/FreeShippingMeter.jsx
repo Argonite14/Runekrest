@@ -12,27 +12,24 @@ export default function FreeShippingMeter({ subtotal, className = '' }) {
 
   return (
     <div className={className}>
-      <p className="font-label-technical text-[10px] tracking-wide text-on-surface-variant mb-2">
+      <p className="mb-2 text-sm text-on-surface-variant">
         {remaining > 0 ? (
           <>
-            Add <span className="text-primary">{formatMoney(remaining)}</span> for complimentary standard courier
+            Add <span className="tabular-nums text-primary">{formatMoney(remaining)}</span> for free standard shipping
           </>
         ) : (
-          <span className="text-primary">Complimentary standard courier unlocked</span>
+          <span className="text-primary">Free standard shipping unlocked</span>
         )}
       </p>
       <div
-        className="h-1.5 w-full bg-surface-container border border-glass-stroke/40 overflow-hidden"
+        className="h-2 w-full overflow-hidden rounded-full bg-surface-container"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
-        aria-label="Progress toward complimentary shipping"
+        aria-label="Progress toward free shipping"
       >
-        <div
-          className="h-full bg-gradient-to-r from-burnished-gold to-primary transition-all duration-700 ease-out"
-          style={{ width: `${progress}%` }}
-        />
+        <div className="h-full rounded-full bg-burnished-gold" style={{ width: `${progress}%` }} />
       </div>
     </div>
   );
