@@ -56,7 +56,7 @@ export function ToastProvider({ children }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="pointer-events-none fixed bottom-6 left-4 right-4 z-[95] flex max-w-sm flex-col gap-3 md:left-auto md:right-6 md:w-full"
+        className="pointer-events-none fixed bottom-6 left-4 right-4 z-[500] flex max-w-sm flex-col gap-3 md:left-auto md:right-6 md:w-full"
         aria-live="polite"
         aria-atomic="false"
       >

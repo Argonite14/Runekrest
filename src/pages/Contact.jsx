@@ -83,31 +83,30 @@ export default function Contact() {
   return (
     <main className="page-shell relative z-10 pb-24 pt-28 md:pt-36">
       {/* Page header */}
-      <section className="mb-12 border-b border-glass-stroke pb-10">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Contact</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Get in touch</h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-surface-variant">
-            Questions about specifications, an order or a project? Send us a message and we’ll reply within two
-            business days. Order questions may already be answered in the{' '}
-            <Link
-              to="/support"
-              className="text-primary underline decoration-primary/40 underline-offset-4 transition-colors duration-150 hover:decoration-primary"
-            >
-              field manual
-            </Link>
-            .
-          </p>
+      <section className="mb-12 grid grid-cols-1 gap-6 border-b border-ink pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-6">
+          <h1 className="font-display text-display font-medium leading-[1.02] text-ink">Get in touch.</h1>
         </div>
+        <p className="max-w-xl text-base leading-relaxed text-muted lg:col-span-6">
+          Questions about specifications, an order or a repair? Send us a message and we’ll reply within two business
+          days. Order questions may already be answered in the{' '}
+          <Link
+            to="/support"
+            className="text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
+          >
+            maker’s promise
+          </Link>
+          .
+        </p>
       </section>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 xl:gap-14">
         {/* Contact form */}
-        <div className="panel p-8 lg:col-span-7 md:p-12">
-          <h2 className="mb-8 font-display text-2xl text-on-surface md:text-3xl">Send a message</h2>
+        <div className="border-t border-ink pt-6 lg:col-span-7">
+          <h2 className="mb-8 font-display text-3xl font-medium leading-tight text-ink">Send a message</h2>
 
           {formStatus === 'idle' && (
-            <form onSubmit={handleSubmit} noValidate className="space-y-8">
+            <form onSubmit={handleSubmit} noValidate className="space-y-7">
               <Field
                 id="contact-name"
                 name="name"
@@ -141,49 +140,38 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleInputChange('message')}
                 placeholder="How can we help?"
-                rows={4}
+                rows={5}
                 required
                 error={errors.message}
               />
 
               {submitError ? (
-                <div
-                  role="alert"
-                  className="flex items-start gap-3 rounded-lg border border-danger/40 bg-danger/10 px-4 py-3.5"
-                >
-                  <span className="material-symbols-outlined shrink-0 text-lg text-danger">error</span>
+                <div role="alert" className="border-l-2 border-danger bg-paper-2 px-4 py-3.5">
                   <p className="text-sm leading-relaxed text-danger">{submitError}</p>
                 </div>
               ) : null}
 
               <button type="submit" className="btn-primary">
                 Send message
-                <span className="material-symbols-outlined text-base">send</span>
               </button>
             </form>
           )}
 
           {formStatus === 'sending' && (
-            <div className="py-24 text-center" role="status" aria-live="polite">
-              <span className="material-symbols-outlined mb-4 block text-3xl text-outline">mail</span>
-              <p className="text-base text-on-surface">Sending your message…</p>
+            <div className="py-20" role="status" aria-live="polite">
+              <p className="font-display text-2xl text-ink">Sending your message…</p>
             </div>
           )}
 
           {formStatus === 'success' && (
-            <div className="py-24 text-center" role="status" aria-live="polite">
-              <span className="material-symbols-outlined mb-4 block text-5xl text-primary">check_circle</span>
-              <h3 className="mb-3 font-display text-2xl text-on-surface">Message sent</h3>
-              <p className="mx-auto max-w-md text-sm leading-relaxed text-on-surface-variant">
-                Thanks — we’ve received your message and will reply to your email within two business days.
+            <div className="py-16" role="status" aria-live="polite">
+              <h3 className="font-display text-3xl text-ink">Message sent</h3>
+              <p className="mt-3 max-w-md text-base leading-relaxed text-muted">
+                Thanks. We’ve received your message and will reply to your email within two business days.
               </p>
-              <div className="pt-6">
-                <Link
-                  to="/shop"
-                  className="inline-flex items-center gap-2 text-sm text-primary transition-colors duration-150 hover:text-on-surface"
-                >
-                  Browse the shop
-                  <span className="material-symbols-outlined text-base">arrow_forward</span>
+              <div className="mt-6">
+                <Link to="/shop" className="btn-quiet">
+                  Browse the collection
                 </Link>
               </div>
             </div>
@@ -192,62 +180,58 @@ export default function Contact() {
 
         {/* Studio details */}
         <div className="flex flex-col gap-8 lg:col-span-5">
-          <div className="panel p-8">
-            <div className="mb-4 flex items-center gap-2 text-outline">
-              <span className="material-symbols-outlined text-xl">location_on</span>
-              <h3 className="text-sm font-medium text-on-surface">Studio</h3>
+          <dl className="ledger">
+            <div className="ledger__row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt className="text-sm font-semibold text-ink sm:col-span-4">Studio</dt>
+              <dd className="text-sm leading-relaxed text-muted sm:col-span-8">
+                Runekrest
+                <br />
+                Lofoten, Northern Norway
+              </dd>
             </div>
-            <p className="font-display text-2xl text-on-surface">Runekrest</p>
-            <p className="mt-2 text-base text-on-surface-variant">Lofoten Archipelago, Northern Norway</p>
-          </div>
-
-          <div className="panel p-8">
-            <div className="mb-6 flex items-center gap-2 text-outline">
-              <span className="material-symbols-outlined text-xl">alternate_email</span>
-              <h3 className="text-sm font-medium text-on-surface">Direct contact</h3>
-            </div>
-            <ul className="space-y-4">
-              <li className="flex items-center justify-between gap-4 border-b border-glass-stroke pb-3">
-                <span className="text-sm text-on-surface-variant">General</span>
+            <div className="ledger__row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt className="text-sm font-semibold text-ink sm:col-span-4">General & orders</dt>
+              <dd className="text-sm leading-relaxed sm:col-span-8">
                 <a
                   href={`mailto:${STORE.email}`}
-                  className="text-sm text-on-surface transition-colors duration-150 hover:text-primary"
+                  className="text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
                 >
                   {STORE.email}
                 </a>
-              </li>
-              <li className="flex items-center justify-between gap-4 border-b border-glass-stroke pb-3">
-                <span className="text-sm text-on-surface-variant">Engineering</span>
+              </dd>
+            </div>
+            <div className="ledger__row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt className="text-sm font-semibold text-ink sm:col-span-4">Repairs & warranty</dt>
+              <dd className="text-sm leading-relaxed sm:col-span-8">
                 <a
-                  href="mailto:forge@runekrest.no"
-                  className="text-sm text-on-surface transition-colors duration-150 hover:text-primary"
+                  href="mailto:support@runekrest.no"
+                  className="text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
                 >
-                  forge@runekrest.no
+                  support@runekrest.no
                 </a>
-              </li>
-              <li className="flex items-center justify-between gap-4">
-                <span className="text-sm text-on-surface-variant">Phone</span>
-                <a
-                  href="tel:+4740000000"
-                  className="text-sm text-on-surface transition-colors duration-150 hover:text-primary"
-                >
-                  +47 400 00 000
-                </a>
-              </li>
-            </ul>
-            <p className="mt-6 border-t border-glass-stroke pt-5 text-sm text-outline">
-              We reply within two business days.
-            </p>
-          </div>
+              </dd>
+            </div>
+            <div className="ledger__row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt className="text-sm font-semibold text-ink sm:col-span-4">Response</dt>
+              <dd className="text-sm leading-relaxed text-muted sm:col-span-8">Within two business days</dd>
+            </div>
+          </dl>
 
-          <div className="overflow-hidden rounded-2xl border border-glass-stroke">
-            <img
-              alt="Foggy cliffs in Northern Norway"
-              className="aspect-video w-full object-cover"
-              loading="lazy"
-              src={assetUrl('/images/contact-cliffs.jpg')}
-            />
-          </div>
+          <figure>
+            <div className="aspect-[4/3] overflow-hidden border border-rule">
+              <img
+                className="photo-mono h-full w-full object-cover"
+                src={assetUrl('/images/soldering.jpg')}
+                alt="An early soldering iron resting on a workbench beside small tools"
+                loading="lazy"
+                width="1920"
+                height="1280"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs leading-relaxed text-muted">
+              Bench tools, studio archive. Photograph by Doug butler, CC BY-SA 4.0.
+            </figcaption>
+          </figure>
         </div>
       </div>
     </main>

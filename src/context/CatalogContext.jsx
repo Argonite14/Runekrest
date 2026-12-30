@@ -26,7 +26,7 @@ export function CatalogProvider({ children }) {
       })
       .catch((err) => {
         if (!active || err?.name === 'AbortError') return;
-        setError(err?.message || 'Unable to load the archives.');
+        setError(err?.message || 'Unable to load the collection.');
         setStatus('error');
       });
 

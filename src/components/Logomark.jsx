@@ -1,24 +1,24 @@
-export default function Logomark({ className = 'w-6 h-6', stroke = 'currentColor', strokeWidth = 2 }) {
+/**
+ * Studio mark: a geometric R drawn like a drafting square, with a single
+ * enamel-coloured registration dot.
+ */
+export default function Logomark({ className = 'w-6 h-6' }) {
   return (
     <svg
-      viewBox="0 0 100 100"
+      viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
       <path
-        d="M50 10V90M50 10L75 35L50 60M50 35L25 10M50 60L75 85"
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M5 21V3h7.5a5 5 0 0 1 0 10H5M12.5 13L19 21"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
-      <circle cx="50" cy="10" r="2" fill={stroke} />
-      <circle cx="50" cy="90" r="2" fill={stroke} />
-      <circle cx="25" cy="10" r="1.5" fill={stroke} />
-      <circle cx="75" cy="35" r="1.5" fill={stroke} />
-      <circle cx="75" cy="85" r="1.5" fill={stroke} />
+      <circle cx="5" cy="3" r="1.6" fill="currentColor" />
     </svg>
   );
 }

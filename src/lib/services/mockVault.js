@@ -31,13 +31,13 @@ export async function createMockOrder(payload = {}) {
 
   const requestedItems = Array.isArray(payload.items) ? payload.items : [];
   if (requestedItems.length === 0) {
-    throw new ApiError('Your acquisition manifest is empty.', { code: 'EMPTY_CART' });
+    throw new ApiError('Your cart is empty.', { code: 'EMPTY_CART' });
   }
 
   const lines = requestedItems.map((line) => {
     const product = getProductById(line.productId);
     if (!product) {
-      throw new ApiError('One of the selected artifacts is no longer in the archives.', { code: 'PRODUCT_UNAVAILABLE' });
+      throw new ApiError('One of the selected objects is no longer available.', { code: 'PRODUCT_UNAVAILABLE' });
     }
     const variant = getVariant(product, line.variantId);
     if (!variant) {
@@ -120,7 +120,7 @@ export async function createMockOrder(payload = {}) {
     },
     payment: {
       provider: 'mock',
-      label: 'Simulated Payment Vault',
+      label: 'Demo checkout',
       status: 'authorized',
       reference: `SIM-${Date.now().toString(36).toUpperCase()}`,
     },

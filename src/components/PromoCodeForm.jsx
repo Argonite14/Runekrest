@@ -23,7 +23,7 @@ export default function PromoCodeForm({ className = '' }) {
     setError('');
     try {
       const applied = await applyDiscount(cleaned);
-      notify(`Promo code ${applied.code} applied${applied.label ? ` — ${applied.label}` : ''}.`, { tone: 'success' });
+      notify(`Promo code ${applied.code} applied${applied.label ? `: ${applied.label}` : ''}.`, { tone: 'success' });
       setCode('');
       setOpen(false);
     } catch (err) {
@@ -110,7 +110,7 @@ export default function PromoCodeForm({ className = '' }) {
       )}
 
       {discount && !discountActive ? (
-        <p className="mt-2 text-xs text-outline">Code {discount.code} saved — order minimum not met yet.</p>
+        <p className="mt-2 text-xs text-outline">Code {discount.code} saved. Order minimum not met yet.</p>
       ) : null}
     </div>
   );

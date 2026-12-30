@@ -12,21 +12,21 @@ import { findLocalDiscount, normalizeDiscount } from '../totals';
 export async function validateDiscountCode(code) {
   const cleaned = String(code || '').trim().toUpperCase();
   if (!cleaned) {
-    throw new ApiError('Enter a rune code to apply.', { code: 'EMPTY_CODE' });
+    throw new ApiError('Enter a promo code to apply.', { code: 'EMPTY_CODE' });
   }
 
   if (API_BASE_URL) {
     const data = await apiRequest('/discounts/validate', { method: 'POST', body: { code: cleaned } });
     const discount = normalizeDiscount(data?.discount ?? data);
     if (!discount) {
-      throw new ApiError('That rune code is not recognized.', { code: 'INVALID_CODE' });
+      throw new ApiError('That promo code is not recognized.', { code: 'INVALID_CODE' });
     }
     return discount;
   }
 
   const local = findLocalDiscount(cleaned);
   if (!local) {
-    throw new ApiError('That rune code is not recognized by the vault.', { code: 'INVALID_CODE' });
+    throw new ApiError('That promo code is not recognized.', { code: 'INVALID_CODE' });
   }
   return normalizeDiscount(local);
 }

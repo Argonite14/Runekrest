@@ -37,7 +37,7 @@ function sanitizeCart(stored) {
         key: item.key,
         productId: item.productId,
         slug: typeof item.slug === 'string' ? item.slug : '',
-        title: typeof item.title === 'string' ? item.title : 'Artifact',
+        title: typeof item.title === 'string' ? item.title : 'Object',
         variantId: item.variantId,
         variantLabel: typeof item.variantLabel === 'string' ? item.variantLabel : '',
         optionName: typeof item.optionName === 'string' ? item.optionName : '',
@@ -76,7 +76,7 @@ export function CartProvider({ children }) {
   const closeCart = useCallback(() => setCartOpen(false), []);
 
   const addItem = useCallback((product, { variantId, quantity = 1, openDrawer = true } = {}) => {
-    if (!product) return { ok: false, message: 'Artifact unavailable.' };
+    if (!product) return { ok: false, message: 'Object unavailable.' };
     const variant = getVariant(product, variantId);
     if (!variant) return { ok: false, message: 'Select a valid configuration first.' };
     if (variant.stock <= 0) return { ok: false, message: 'This configuration is out of stock.' };
@@ -89,7 +89,7 @@ export function CartProvider({ children }) {
     const nextQuantity = Math.min(maxQuantity, currentQuantity + requested);
 
     if (nextQuantity === currentQuantity) {
-      return { ok: false, message: `Only ${variant.stock} remaining in the vault.` };
+      return { ok: false, message: `Only ${variant.stock} remaining in stock.` };
     }
 
     const line = existing
@@ -123,7 +123,7 @@ export function CartProvider({ children }) {
       capped,
       message: capped
         ? `Quantity capped at ${maxQuantity} per order.`
-        : `${product.title} secured in your manifest.`,
+        : `${product.title} added to your cart.`,
     };
   }, []);
 
@@ -159,7 +159,7 @@ export function CartProvider({ children }) {
     const currentSubtotal = cartRef.current.items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
     if (discount.minSubtotal && currentSubtotal < discount.minSubtotal) {
       const missing = formatMoney(discount.minSubtotal - currentSubtotal);
-      throw new Error(`Add ${missing} more to your manifest to unlock this code.`);
+      throw new Error(`Add ${missing} more to your cart to unlock this code.`);
     }
     setCart((prev) => ({ ...prev, discount }));
     return discount;

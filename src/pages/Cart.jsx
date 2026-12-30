@@ -31,8 +31,7 @@ export default function Cart() {
       <section className="mb-10 border-b border-glass-stroke pb-10">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">Your selection</p>
-            <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Cart</h1>
+            <h1 className="font-display text-display font-medium leading-[1.02] text-ink">Cart</h1>
           </div>
           <Link
             to="/shop"
@@ -51,14 +50,14 @@ export default function Cart() {
           </span>
           <h2 className="mb-3 font-display text-2xl text-on-surface md:text-3xl">Your cart is empty</h2>
           <p className="mx-auto mb-8 max-w-md text-sm leading-relaxed text-on-surface-variant md:text-base">
-            Nothing here yet. Browse the shop and find something built to last.
+            Nothing here yet. Browse the collection and find something built to last.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/shop" className="btn-primary">
-              Browse the shop
+              Browse the collection
             </Link>
             <Link to="/support" className="btn-ghost">
-              Read the field manual
+              Read the maker’s promise
             </Link>
           </div>
         </section>
@@ -170,7 +169,7 @@ export default function Cart() {
                 </Link>
                 <p className="text-center text-xs leading-relaxed text-outline">
                   {IS_MOCK_CHECKOUT
-                    ? 'Demo checkout — nothing will be charged.'
+                    ? 'Demo checkout. Nothing will be charged.'
                     : 'Secure checkout handled by our payment partner.'}
                 </p>
               </div>

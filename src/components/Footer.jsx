@@ -1,84 +1,98 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { subscribeNewsletter } from '../lib/services/contact';
-import { IS_MOCK_CHECKOUT } from '../lib/config';
+import { IS_MOCK_CHECKOUT, STORE } from '../lib/config';
+import Logomark from './Logomark';
 
-const shopLinks = [
-  { label: 'All artifacts', to: '/shop' },
-  { label: 'Technology', to: '/shop?category=technology' },
-  { label: 'Apparel', to: '/shop?category=apparel' },
-  { label: 'Lifestyle', to: '/shop?category=lifestyle' },
-  { label: 'About the studio', to: '/about' },
+const collectionLinks = [
+  { label: 'All objects', to: '/shop' },
+  { label: 'Keyboards', to: '/shop?category=keyboards' },
+  { label: 'Macro pads', to: '/shop?category=macro-pads' },
+  { label: 'Desk tools', to: '/shop?category=desk' },
 ];
 
-const supportLinks = [
-  { label: 'Support', to: '/support' },
+const studioLinks = [
+  { label: 'Craft & making', to: '/craft' },
+  { label: 'The studio', to: '/about' },
+  { label: "Maker's promise", to: '/support' },
+  { label: 'Contact', to: '/contact' },
+];
+
+const careLinks = [
   { label: 'Shipping', to: '/support#shipping' },
   { label: 'Returns', to: '/support#returns' },
-  { label: 'Warranty', to: '/support#warranty' },
-  { label: 'FAQ', to: '/support#faq' },
+  { label: 'Warranty & repairs', to: '/support#warranty' },
+  { label: 'Questions', to: '/support#faq' },
+];
+
+const photoCredits = [
+  {
+    title: 'Tool hall, Haltern am See',
+    author: 'Dietmar Rabich',
+    licence: 'CC BY-SA 4.0',
+  },
+  {
+    title: 'Luthier at work',
+    author: 'Kritzolina',
+    licence: 'CC BY-SA 4.0',
+  },
+  {
+    title: 'Tools on a pegboard',
+    author: 'Shixart1985',
+    licence: 'CC BY 2.0',
+  },
+  {
+    title: 'Traditional hand plane',
+    author: 'Rod Waddington',
+    licence: 'CC BY-SA 2.0',
+  },
+  {
+    title: 'Carpenter marking timber',
+    author: 'Kambai Akau',
+    licence: 'CC BY-SA 4.0',
+  },
+  {
+    title: 'Goldsmith engraving a ring',
+    author: 'SerChevalerie',
+    licence: 'CC0',
+  },
+  {
+    title: 'Early soldering iron',
+    author: 'Doug butler',
+    licence: 'CC BY-SA 4.0',
+  },
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
-  const [errorMessage, setErrorMessage] = useState('');
-  const resetTimer = useRef(null);
-
-  useEffect(
-    () => () => {
-      if (resetTimer.current) clearTimeout(resetTimer.current);
-    },
-    [],
-  );
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const cleaned = email.trim();
-    if (!cleaned || status === 'submitting') return;
-
-    setStatus('submitting');
-    setErrorMessage('');
-    try {
-      await subscribeNewsletter(cleaned);
-      setStatus('success');
-      resetTimer.current = setTimeout(() => {
-        setEmail('');
-        setStatus('idle');
-      }, 4000);
-    } catch (err) {
-      setStatus('error');
-      setErrorMessage(err?.message || 'Could not subscribe right now. Try again shortly.');
-    }
-  };
-
-  const isSuccess = status === 'success';
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 border-t border-glass-stroke bg-obsidian-deep">
-      <div className="page-shell grid grid-cols-1 gap-10 py-16 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <footer className="relative z-10 bg-ink text-paper">
+      <div className="page-shell grid grid-cols-1 gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
         <div className="lg:col-span-5 lg:pr-12">
-          <Link to="/" className="font-display text-2xl font-medium text-on-surface">
+          <Link to="/" className="inline-flex items-center gap-3 font-display text-3xl font-medium text-paper">
+            <Logomark className="h-7 w-7 text-accent-2" />
             Runekrest
           </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-surface-variant">
-            A design and engineering studio making technical artifacts for the modern age — instruments, electronics,
-            apparel and objects of daily ritual, each built to outlast its season.
+          <p className="mt-5 max-w-sm font-display text-xl leading-snug text-paper/85">
+            Made with purpose. Built to endure.
           </p>
-          <Link
-            to="/contact"
-            className="mt-6 inline-flex h-8 items-center text-sm text-primary transition-colors duration-150 hover:text-on-surface"
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/65">
+            An independent design and engineering studio making mechanical keyboards, macro pads and desk tools in
+            small runs. Every object is meant to be used, maintained and kept.
+          </p>
+          <a
+            href={`mailto:${STORE.email}`}
+            className="mt-6 inline-flex text-sm text-paper underline decoration-accent-2 underline-offset-4 transition-colors duration-150 hover:text-accent-2"
           >
-            Contact the studio
-          </Link>
+            {STORE.email}
+          </a>
         </div>
 
         <div className="lg:col-span-2">
-          <h4 className="text-sm font-medium text-on-surface">Shop</h4>
+          <h2 className="font-sans text-xs font-semibold text-paper/60">Collection</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            {shopLinks.map((link) => (
+            {collectionLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-on-surface-variant transition-colors duration-150 hover:text-on-surface">
+                <Link to={link.to} className="text-paper/80 transition-colors duration-150 hover:text-paper">
                   {link.label}
                 </Link>
               </li>
@@ -87,11 +101,11 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-2">
-          <h4 className="text-sm font-medium text-on-surface">Support</h4>
+          <h2 className="font-sans text-xs font-semibold text-paper/60">Studio</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            {supportLinks.map((link) => (
+            {studioLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-on-surface-variant transition-colors duration-150 hover:text-on-surface">
+                <Link to={link.to} className="text-paper/80 transition-colors duration-150 hover:text-paper">
                   {link.label}
                 </Link>
               </li>
@@ -100,58 +114,42 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h4 className="text-sm font-medium text-on-surface">Newsletter</h4>
-          <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
-            Early access to new drops and notes from the studio.
+          <h2 className="font-sans text-xs font-semibold text-paper/60">Care</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {careLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to} className="text-paper/80 transition-colors duration-150 hover:text-paper">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm leading-relaxed text-paper/60">
+            Dispatched within 48 hours. Two-year warranty. Thirty-day returns.
           </p>
-          <form onSubmit={handleSubmit} className="mt-4" noValidate>
-            <label htmlFor="newsletter-email" className="sr-only">
-              Email address
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="newsletter-email"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (status === 'error') setStatus('idle');
-                }}
-                disabled={status === 'submitting' || isSuccess}
-                aria-invalid={status === 'error' ? 'true' : undefined}
-                aria-describedby={status === 'error' ? 'newsletter-error' : undefined}
-                className="input min-w-0 flex-1"
-                placeholder={isSuccess ? 'Subscribed' : 'Email address'}
-                autoComplete="email"
-                required
-              />
-              <button
-                type="submit"
-                disabled={status === 'submitting' || isSuccess}
-                className="btn-primary shrink-0 px-4"
-              >
-                {status === 'submitting' ? 'Joining' : 'Join'}
-              </button>
-            </div>
-          </form>
-          {isSuccess ? (
-            <p className="mt-3 text-sm text-primary" role="status">
-              You are on the list.
-            </p>
-          ) : null}
-          {status === 'error' ? (
-            <p id="newsletter-error" role="alert" className="mt-3 text-sm text-danger">
-              {errorMessage}
-            </p>
-          ) : null}
         </div>
       </div>
 
-      <div className="page-shell flex flex-col items-start justify-between gap-3 border-t border-glass-stroke py-6 text-sm text-outline md:flex-row md:items-center">
-        <span>
-          © {new Date().getFullYear()} Runekrest. All rights reserved.
-        </span>
-        <span>{IS_MOCK_CHECKOUT ? 'Demo checkout — no real charges' : 'Secure checkout'}</span>
+      <div className="page-shell border-t border-paper/15 py-8">
+        <details className="group">
+          <summary className="cursor-pointer list-none text-xs text-paper/55 transition-colors duration-150 hover:text-paper/80 [&::-webkit-details-marker]:hidden">
+            Photography credits
+          </summary>
+          <ul className="mt-4 grid grid-cols-1 gap-2 text-xs leading-relaxed text-paper/55 sm:grid-cols-2 lg:grid-cols-3">
+            {photoCredits.map((credit) => (
+              <li key={credit.title}>
+                {credit.title}. {credit.author}, {credit.licence}, via Wikimedia Commons.
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-paper/55 md:flex-row md:items-center">
+          <span>
+            © {year} {STORE.name}. Lofoten, Norway.
+          </span>
+          <span>{IS_MOCK_CHECKOUT ? 'Demo checkout. No real charges.' : 'Secure checkout'}</span>
+        </div>
       </div>
     </footer>
   );

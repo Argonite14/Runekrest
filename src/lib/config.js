@@ -25,8 +25,8 @@ export const CHECKOUT_PROVIDER_LABEL =
 
 export const STORE = {
   name: 'Runekrest',
-  tagline: 'Modern Precision. Ancient Soul.',
-  email: 'nexus@runekrest.no',
+  tagline: 'Made with purpose. Built to endure.',
+  email: 'hello@runekrest.no',
   currency: 'USD',
   locale: 'en-US',
   /** Estimated tax rate used for client-side totals. A real backend / tax provider overrides this. */
@@ -35,7 +35,7 @@ export const STORE = {
   shippingMethods: [
     {
       id: 'standard',
-      name: 'Standard courier',
+      name: 'Standard delivery',
       description: 'Tracked delivery, 4–7 business days',
       eta: '4–7 business days',
       price: 1800,
@@ -43,7 +43,7 @@ export const STORE = {
     },
     {
       id: 'express',
-      name: 'Express dispatch',
+      name: 'Express delivery',
       description: 'Priority courier, signature on delivery',
       eta: '1–2 business days',
       price: 3600,
@@ -60,7 +60,7 @@ export const STORAGE_KEYS = {
 };
 
 /**
- * Resolve a public asset path (e.g. "/images/product-watch.jpg") against the
+ * Resolve a public asset path (e.g. "/images/toolroom.jpg") against the
  * Vite base URL so the store works when hosted under a sub-path.
  */
 export function assetUrl(path) {

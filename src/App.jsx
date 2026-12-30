@@ -16,13 +16,14 @@ import CheckoutReturn from './pages/CheckoutReturn';
 import OrderConfirmation from './pages/OrderConfirmation';
 import Support from './pages/Support';
 import About from './pages/About';
+import Craft from './pages/Craft';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
 /**
- * Legacy route: the old site linked to /archives?id=watch|tee|case and
- * /archives?category=apparel|technology. Product ids redirect to their new
- * canonical product page; everything else is forwarded to /shop with the
+ * Legacy route: the old site linked to /archives?id=... and
+ * /archives?category=... . Product ids redirect to their canonical product
+ * page when they still exist; everything else is forwarded to /shop with the
  * remaining query parameters intact.
  */
 function LegacyArchivesRedirect() {
@@ -53,7 +54,7 @@ function AppContent() {
     >
       <a
         href="#main-content"
-        className="sr-only-focusable fixed left-3 top-3 z-[120] rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-on-primary"
+        className="skip-link"
       >
         Skip to content
       </a>
@@ -72,6 +73,7 @@ function AppContent() {
           <Route path="/checkout/return" element={<CheckoutReturn />} />
           <Route path="/order/:id" element={<OrderConfirmation />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/craft" element={<Craft />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

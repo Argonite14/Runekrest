@@ -1,43 +1,33 @@
 import { Link } from 'react-router-dom';
 
 /**
- * Card for announced-but-unreleased drops (the Void Carry Case teaser).
+ * Plate for announced-but-unreleased objects (the Field Case teaser).
  */
-export default function UpcomingCard({ drop, className = '' }) {
+export default function UpcomingCard({ drop, index = null, className = '' }) {
   return (
-    <article className={`card group relative flex h-full flex-col overflow-hidden ${className}`}>
-      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden border-b border-glass-stroke bg-surface-container">
-        <div className="text-center">
-          <span className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-glass-stroke text-outline">
-            <span className="material-symbols-outlined text-xl">lock</span>
-          </span>
-          <p className="text-sm text-on-surface-variant">Coming soon</p>
-          <p className="mt-1 text-xs text-outline">{drop.tagline}</p>
-        </div>
-        <span className="absolute left-4 top-4 rounded-md border border-glass-stroke bg-obsidian-deep/80 px-2.5 py-1 text-xs text-on-surface-variant">
-          {drop.eyebrow}
-        </span>
-        <span className="absolute right-4 top-4 rounded-md border border-glass-stroke bg-obsidian-deep/80 px-2.5 py-1 text-xs text-outline">
-          {drop.badge}
-        </span>
+    <article className={`group relative flex h-full flex-col border-t border-ink pt-4 ${className}`}>
+      <div className="plate plate__ticks relative mb-5 aspect-[4/3] overflow-hidden">
+        <span className="plate__label text-sm">Announced · {drop.tagline}</span>
+        <span className="plate__label">Photograph to be announced</span>
+        <span className="absolute left-3 top-3 bg-paper px-2 py-1 text-xs text-muted">{drop.eyebrow}</span>
       </div>
 
-      <div className="flex flex-grow flex-col p-5">
-        <div className="mb-2 flex items-start justify-between gap-4">
-          <h3 className="font-display text-xl leading-snug text-on-surface">{drop.title}</h3>
-          <span className="meta whitespace-nowrap pt-1 text-outline">TBA</span>
-        </div>
-        <p className="mb-5 line-clamp-2 text-sm leading-relaxed text-on-surface-variant">{drop.description}</p>
-        <div className="mt-auto flex items-center justify-between gap-4 border-t border-glass-stroke pt-4">
-          <span className="truncate text-xs text-outline">{drop.tagline}</span>
-          <Link
-            to="/contact"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm text-primary transition-colors duration-150 hover:text-on-surface"
-          >
-            Notify me
-            <span className="material-symbols-outlined text-base">north_east</span>
-          </Link>
-        </div>
+      <div className="mb-2 flex items-start justify-between gap-4">
+        <h3 className="font-display text-2xl leading-tight text-ink">{drop.title}</h3>
+        <span className="meta whitespace-nowrap pt-1.5 text-muted">TBA</span>
+      </div>
+
+      <p className="mb-5 text-sm leading-relaxed text-muted">{drop.description}</p>
+
+      <div className="mt-auto flex items-center justify-between gap-4 border-t border-rule pt-3 text-xs text-muted">
+        <span>{drop.badge}</span>
+        <Link
+          to="/contact"
+          className="font-medium text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
+        >
+          Ask about availability
+        </Link>
+        {index !== null ? <span className="meta sr-only">{String(index + 1).padStart(2, '0')}</span> : null}
       </div>
     </article>
   );

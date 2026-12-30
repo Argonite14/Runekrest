@@ -1,241 +1,155 @@
-import { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { assetUrl } from '../lib/config';
+import { assetUrl, STORE } from '../lib/config';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import useLockBodyScroll from '../hooks/useLockBodyScroll';
-import useEscapeKey from '../hooks/useEscapeKey';
+
+const FACTS = [
+  { term: 'Studio', detail: 'Lofoten, Norway' },
+  { term: 'Practice', detail: 'Mechanical keyboards, macro pads and desk tools' },
+  { term: 'Production', detail: 'Small runs, assembled and inspected in the studio' },
+  { term: 'Contact', detail: STORE.email },
+];
 
 const PRINCIPLES = [
   {
-    label: '01 · Calibration',
-    title: 'Measured restraint',
-    body: 'We work to an 8-unit grid that mirrors proportions found in Viking shipbuilding. Precision is a discipline, not just a metric.',
+    name: 'Use comes first',
+    body: 'An object earns its place by working well every day. How it looks follows from how it is made and used.',
   },
   {
-    label: '02 · Materiality',
-    title: 'Forged elements',
-    body: 'Obsidian, burnished gold and frosted glass form our physical and digital palette. We choose materials that age with dignity and hold their story.',
+    name: 'Repair over replacement',
+    body: 'We specify standard threads, sockets and switches so a worn part can be swapped instead of the whole object discarded.',
   },
   {
-    label: '03 · Resonance',
-    title: 'Acoustic logic',
-    body: 'Every interaction is designed to feel physical. The click of a toggle, the slide of a panel — all tuned to the feel of stone on stone.',
+    name: 'Answer for the work',
+    body: 'We sell directly, we answer our own messages, and we cover what we make with a clear two-year warranty.',
   },
 ];
 
 export default function About() {
-  useDocumentTitle('About the studio | Runekrest');
-  const [modalOpen, setModalOpen] = useState(false);
-
-  const closeModal = useCallback(() => setModalOpen(false), []);
-  useLockBodyScroll(modalOpen);
-  useEscapeKey(closeModal, modalOpen);
+  useDocumentTitle('Studio | Runekrest');
 
   return (
-    <div className="relative">
-      {/* Hero */}
-      <section className="relative flex h-[70vh] flex-col items-center justify-center px-6 text-center">
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <img
-            className="h-full w-full object-cover grayscale opacity-40"
-            alt="Misty cliffs in Norway"
-            src={assetUrl('/images/misty-cliffs.jpg')}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-obsidian-deep/80 via-obsidian-deep/30 to-background"></div>
-        </div>
-        <div className="relative z-20 max-w-3xl space-y-4">
-          <p className="eyebrow">About Runekrest</p>
-          <h1 className="font-display text-4xl leading-tight text-on-surface md:text-7xl">
-            Forged in the <span className="text-primary">hidden vaults</span>
-          </h1>
-          <div className="mx-auto mt-8 h-px w-16 bg-primary"></div>
+    <main className="relative">
+      {/* Header */}
+      <section className="below-header border-b border-rule">
+        <div className="page-shell grid grid-cols-1 gap-8 py-16 lg:grid-cols-12 lg:items-end lg:py-24">
+          <div className="lg:col-span-7">
+            <h1 className="font-display text-display font-medium leading-[1.02] text-ink">
+              An independent studio, not a factory.
+            </h1>
+          </div>
+          <p className="max-w-xl text-lead leading-relaxed text-muted lg:col-span-5">
+            Runekrest designs and makes objects for the desk: mechanical keyboards, macro pads and small tools in
+            metal, timber and leather. We work in small runs and stand behind every piece.
+          </p>
         </div>
       </section>
 
-      {/* Brand story */}
-      <section className="page-shell grid grid-cols-1 gap-12 py-24 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-3xl leading-tight text-primary md:text-5xl">
-            The convergence of cold steel and elder runes
-          </h2>
+      {/* Wide photograph */}
+      <figure className="page-shell pt-10 lg:pt-14">
+        <div className="aspect-[16/9] overflow-hidden border border-rule lg:aspect-[21/9]">
+          <img
+            className="photo-mono h-full w-full object-cover"
+            src={assetUrl('/images/carpenter.jpg')}
+            alt="A carpenter marking a dark timber plank with a pencil and square"
+            width="1920"
+            height="1280"
+          />
         </div>
-        <div className="space-y-6 lg:col-span-7">
-          <p className="text-base leading-relaxed text-on-surface-variant md:text-lg">
-            Runekrest was founded on a simple idea: modern engineering often lacks soul, and older traditions
-            often lack precision. Our team of engineers and historians works between the laboratory and the
-            longhouse.
+        <figcaption className="mt-3 text-xs leading-relaxed text-muted">
+          Marking timber before a cut. Photograph by Kambai Akau, CC BY-SA 4.0.
+        </figcaption>
+      </figure>
+
+      {/* Story */}
+      <section className="page-shell grid grid-cols-1 gap-10 py-20 lg:grid-cols-12 lg:py-28">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-section font-medium leading-[1.06] text-ink">A studio built around making.</h2>
+          <p className="mt-6 text-lead leading-relaxed text-ink-2">
+            We started Runekrest because the objects we used every day felt disposable: sealed cases, glued
+            enclosures, software that would stop working before the hardware wore out.
           </p>
-          <p className="text-base leading-relaxed text-on-surface-variant md:text-lg">
-            Every instrument we calibrate, every piece we restore and every interface we design is an exercise in
-            precision tempered by the ethereal. We build objects meant to carry the weight of the past into the
-            future.
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            So we set out to make the opposite. Our keyboards open with standard screws, use hot-swap switches and
+            run open firmware. Our desk tools are cut from solid materials that age honestly. Each run is small
+            enough that we can check the parts, assemble the pieces ourselves and know what went into every order.
           </p>
-          <div className="flex flex-wrap gap-10 border-t border-glass-stroke pt-8">
-            <div>
-              <p className="text-sm text-outline">Founder</p>
-              <p className="mt-1 font-display text-xl text-on-surface">Erik Thorsen</p>
+          <p className="mt-4 text-base leading-relaxed text-muted">
+            We are designers and makers rather than a large manufacturer. That keeps us close to the work, and it
+            means when you write to us, you reach the people who built the thing on your desk.
+          </p>
+        </div>
+
+        <dl className="ledger self-start lg:col-span-5 lg:col-start-8">
+          {FACTS.map((fact) => (
+            <div key={fact.term} className="ledger__row grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-4">
+              <dt className="text-sm font-semibold text-ink sm:col-span-4">{fact.term}</dt>
+              <dd className="text-sm leading-relaxed text-muted sm:col-span-8">{fact.detail}</dd>
             </div>
-            <div>
-              <p className="text-sm text-outline">Founder</p>
-              <p className="mt-1 font-display text-xl text-on-surface">Aria Vane</p>
-            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Brand belief */}
+      <section className="bg-ink text-paper">
+        <div className="page-shell grid grid-cols-1 gap-8 py-20 lg:grid-cols-12 lg:py-28">
+          <h2 className="font-display text-section font-medium leading-[1.06] text-paper lg:col-span-7">
+            We believe everyday objects deserve to be made properly.
+          </h2>
+          <div className="flex flex-col justify-end gap-4 lg:col-span-5">
+            <p className="text-lg leading-relaxed text-paper/80">
+              We value thoughtful engineering, honest materials and craftsmanship that stands the test of time. We
+              don’t design products simply to follow trends or fill shelves.
+            </p>
+            <p className="text-base leading-relaxed text-paper/70">
+              We create objects meant to be used, maintained and appreciated for years to come. And we stand behind
+              everything we make.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Principles */}
-      <section className="relative overflow-hidden bg-surface-container-lowest py-24">
-        <div className="page-shell">
-          <div className="mb-12 border-b border-glass-stroke pb-8">
-            <p className="eyebrow">How we work</p>
-            <h2 className="mt-3 max-w-xl font-display text-3xl leading-tight text-on-surface md:text-4xl">
-              Three principles behind every piece
-            </h2>
+      <section className="page-shell py-20 lg:py-28">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="font-display text-section font-medium leading-[1.06] text-ink">How we work.</h2>
+            <p className="mt-5 max-w-sm text-base leading-relaxed text-muted">
+              Three habits that shape the collection, from first sketch to the box on its way out.
+            </p>
           </div>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {PRINCIPLES.map((principle) => (
-              <div key={principle.title} className="card p-8">
-                <p className="text-sm text-primary">{principle.label}</p>
-                <h3 className="mb-4 mt-3 font-display text-2xl text-on-surface">{principle.title}</h3>
-                <p className="text-sm leading-relaxed text-on-surface-variant">{principle.body}</p>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8">
+            {PRINCIPLES.map((principle, index) => (
+              <div key={principle.name} className="border-t border-ink pt-4">
+                <span className="font-sans text-xs tabular-nums text-muted">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 font-display text-2xl leading-snug text-ink">{principle.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{principle.body}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Founding philosophy */}
-      <section className="relative overflow-hidden bg-obsidian-deep py-32">
-        <div className="page-shell">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="eyebrow">Our philosophy</p>
-            <blockquote className="mb-12 mt-6 font-display text-2xl leading-tight text-on-surface md:text-5xl">
-              “We do not build for the next quarter. We build for the next{' '}
-              <span className="text-primary">millennium</span>, using the ghosts of the past as our blueprints.”
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      {/* Visuals & specs */}
-      <section className="page-shell grid grid-cols-1 items-center gap-12 py-24 lg:grid-cols-2 lg:gap-16">
-        <div className="overflow-hidden rounded-2xl border border-glass-stroke">
-          <img
-            className="aspect-square w-full object-cover"
-            alt="Titanium and gold mechanism detail"
-            src={assetUrl('/images/detail-talisman.jpg')}
-            loading="lazy"
-          />
-        </div>
-        <div className="space-y-8">
+      {/* Closing */}
+      <section className="border-t border-rule bg-paper-2">
+        <div className="page-shell flex flex-col justify-between gap-8 py-16 md:flex-row md:items-end lg:py-20">
           <div>
-            <p className="eyebrow">Materials &amp; finish</p>
-            <h2 className="mt-3 font-display text-3xl leading-tight text-on-surface md:text-4xl">
-              The soul in the machine
-            </h2>
+            <h2 className="font-display text-section font-medium leading-[1.06] text-ink">See how the work is made.</h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
+              From the first drawing to the final inspection before dispatch.
+            </p>
           </div>
-          <p className="text-base leading-relaxed text-on-surface-variant">
-            Every physical component produced by Runekrest Engineering undergoes a 48-hour cold-tempering
-            process inspired by the glacial formation of the Scandinavian fjords. It isn’t just about structural
-            integrity — it’s about giving the object the weight of time.
-          </p>
-          <ul className="space-y-5">
-            <li className="flex items-start gap-4">
-              <span className="material-symbols-outlined text-xl text-outline">check_circle</span>
-              <div>
-                <h3 className="text-sm font-medium text-on-surface md:text-base">Thermal stress testing</h3>
-                <p className="mt-1 text-sm text-on-surface-variant">
-                  Simulating the extreme shifts from Arctic nights to volcanic geothermal springs.
-                </p>
-              </div>
-            </li>
-            <li className="flex items-start gap-4">
-              <span className="material-symbols-outlined text-xl text-outline">check_circle</span>
-              <div>
-                <h3 className="text-sm font-medium text-on-surface md:text-base">Geometric harmonisation</h3>
-                <p className="mt-1 text-sm text-on-surface-variant">
-                  Alignment based on ancient rune-stave geometries and modern fractal math.
-                </p>
-              </div>
-            </li>
-          </ul>
-          <button type="button" onClick={() => setModalOpen(true)} className="btn-ghost">
-            View all specifications
-          </button>
-        </div>
-      </section>
-
-      {/* Shop CTA */}
-      <section className="page-shell pb-24">
-        <div className="panel p-10 text-center md:p-16">
-          <p className="eyebrow">The archives are open</p>
-          <h2 className="mb-6 mt-3 font-display text-3xl text-on-surface md:text-5xl">Bring an artifact home</h2>
-          <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-on-surface-variant">
-            Every piece in the collection is produced in numbered runs and inspected before it leaves the studio.
-            Browse the current collection, or read the field manual for shipping and warranty details.
-          </p>
-          <div className="flex flex-col justify-center gap-3 sm:flex-row">
-            <Link to="/shop" className="btn-primary">
-              Shop the collection
+          <div className="flex flex-wrap gap-3">
+            <Link to="/craft" className="btn-primary">
+              Craft & making
             </Link>
-            <Link to="/support" className="btn-ghost">
-              Read the field manual
+            <Link to="/shop" className="btn-ghost">
+              View the collection
             </Link>
           </div>
         </div>
       </section>
-
-      {/* Specifications modal */}
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-background/90 p-6 backdrop-blur-md animate-fade-in"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="about-specs-title"
-          onClick={closeModal}
-        >
-          <div
-            className="panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto p-8 animate-scale-in"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={closeModal}
-              className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface"
-              aria-label="Close specifications"
-            >
-              <span className="material-symbols-outlined">close</span>
-            </button>
-            <p className="eyebrow">Talisman RK-880</p>
-            <h3 id="about-specs-title" className="mb-6 mt-2 font-display text-2xl text-on-surface">
-              Specifications
-            </h3>
-            <dl className="space-y-4 text-sm text-on-surface-variant">
-              {[
-                ['Material', 'Grade 5 anodized titanium'],
-                ['Inlay', 'Burnished 24k gold bands'],
-                ['Engraving', 'Laser-cut Futhark staves'],
-                ['Frequency', '7.4 Hz geothermic resonance'],
-                ['Temperature range', '−40°C to +85°C'],
-                ['Geometric error', '< 0.0002 mm fractal match'],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 border-b border-glass-stroke pb-3">
-                  <dt>{label}</dt>
-                  <dd className="text-right text-on-surface">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link to="/product/talisman-rk-880" onClick={closeModal} className="btn-primary flex-1">
-                View Talisman
-              </Link>
-              <button type="button" onClick={closeModal} className="btn-ghost flex-1">
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+    </main>
   );
 }

@@ -67,7 +67,7 @@ function AuthorizationOverlay({ steps, activeStep }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-obsidian-deep/95 px-6 backdrop-blur-xl animate-fade-in"
+      className="fixed inset-0 z-[420] flex items-center justify-center bg-obsidian-deep/95 px-6 backdrop-blur-xl animate-fade-in"
       role="alertdialog"
       aria-modal="true"
       aria-label="Placing your order"
@@ -81,8 +81,7 @@ function AuthorizationOverlay({ steps, activeStep }) {
           </div>
         </div>
 
-        <p className="eyebrow">Checkout</p>
-        <h2 className="mb-6 mt-2 font-display text-2xl text-on-surface">
+        <h2 className="mb-6 font-display text-2xl text-ink">
           {IS_MOCK_CHECKOUT ? 'Placing your order' : 'Opening secure checkout'}
         </h2>
 
@@ -109,7 +108,7 @@ function AuthorizationOverlay({ steps, activeStep }) {
         <p className="text-xs leading-relaxed text-outline">
           Please keep this page open.{' '}
           {IS_MOCK_CHECKOUT
-            ? 'This is a demo order — no payment will be taken.'
+            ? 'This is a demo order. No payment will be taken.'
             : 'You may be redirected to our payment partner.'}
         </p>
       </div>
@@ -228,8 +227,7 @@ export default function Checkout() {
         {/* Header */}
         <section className="mb-10 border-b border-glass-stroke pb-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="eyebrow">Checkout</p>
-            <ol className="flex items-center gap-2 text-sm text-outline">
+            <ol className="flex items-center gap-2 text-sm text-outline" aria-label="Checkout steps">
               <li>
                 <Link to="/cart" className="transition-colors duration-150 hover:text-on-surface">
                   Cart
@@ -253,7 +251,7 @@ export default function Checkout() {
               <p className="mt-5 max-w-xl text-base leading-relaxed text-on-surface-variant">
                 Confirm your details and choose a delivery method. Payment is completed through{' '}
                 <span className="text-on-surface">{CHECKOUT_PROVIDER_LABEL}</span>
-                {IS_MOCK_CHECKOUT ? ' — this is demo mode, so nothing is charged.' : ' when you continue.'}
+                {IS_MOCK_CHECKOUT ? '. This is demo mode, so nothing is charged.' : ' when you continue.'}
               </p>
             </div>
             <Link
@@ -496,7 +494,7 @@ export default function Checkout() {
                       <p className="text-sm font-medium text-on-surface">{CHECKOUT_PROVIDER_LABEL}</p>
                       <p className="mt-1 max-w-md text-sm leading-relaxed text-on-surface-variant">
                         {IS_MOCK_CHECKOUT
-                          ? 'Demo mode is active. Placing an order creates a sample receipt stored only on this device — no card details are requested and no payment is taken.'
+                          ? 'Demo mode is active. Placing an order creates a sample receipt stored only on this device. No card details are requested and no payment is taken.'
                           : 'When you continue, you will be redirected to our payment partner to complete payment. Card details never touch Runekrest servers.'}
                       </p>
                     </div>
@@ -530,7 +528,7 @@ export default function Checkout() {
                     </Link>
                     .{' '}
                     {IS_MOCK_CHECKOUT
-                      ? 'Demo order — nothing will be charged.'
+                      ? 'Demo order. Nothing will be charged.'
                       : 'Payment is processed by our payment partner.'}
                   </p>
                 </div>
@@ -596,7 +594,7 @@ export default function Checkout() {
                   </p>
                   <p className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-base text-outline">lock</span>
-                    {IS_MOCK_CHECKOUT ? 'Demo checkout — no charge' : `Payment via ${CHECKOUT_PROVIDER_LABEL}`}
+                    {IS_MOCK_CHECKOUT ? 'Demo checkout. No charge.' : `Payment via ${CHECKOUT_PROVIDER_LABEL}`}
                   </p>
                   <p className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-base text-outline">support_agent</span>

@@ -26,7 +26,7 @@ export function buildCheckoutPayload({ items = [], customer = {}, shippingAddres
 }
 
 /**
- * Starts an acquisition.
+ * Starts a checkout.
  *
  * mock   -> creates a simulated order locally and returns { type: 'order', order }
  * hosted -> POST /checkout/session, expects { url, sessionId } and returns
@@ -69,7 +69,7 @@ export async function completeHostedCheckout({ sessionId }) {
   });
   const order = data?.order ?? data;
   if (!order || !order.id) {
-    throw new ApiError('The payment provider has not confirmed this acquisition yet.', { code: 'ORDER_PENDING' });
+    throw new ApiError('The payment provider has not confirmed this order yet.', { code: 'ORDER_PENDING' });
   }
   return { order, alreadyFulfilled: Boolean(data?.alreadyFulfilled) };
 }

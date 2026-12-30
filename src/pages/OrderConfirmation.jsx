@@ -11,8 +11,8 @@ function ReceiptNotice({ icon, label, title, children }) {
     <main className="page-shell relative z-10 pb-28 pt-32 md:pt-40">
       <div className="panel mx-auto max-w-2xl p-10 text-center md:p-14 animate-fade-up">
         <span className="material-symbols-outlined mb-5 text-4xl text-outline">{icon}</span>
-        <p className="eyebrow">{label}</p>
-        <h1 className="mb-4 mt-3 font-display text-3xl text-on-surface md:text-4xl">{title}</h1>
+        <h1 className="font-display text-3xl text-ink md:text-4xl">{title}</h1>
+        <p className="lede-small mb-4 mt-2">{label}</p>
         {children}
       </div>
     </main>
@@ -88,7 +88,7 @@ export default function OrderConfirmation() {
       <ReceiptNotice icon="receipt_long" label={id ? `Reference ${id}` : 'Not found'} title="Order not found">
         <p className="mb-8 text-base leading-relaxed text-on-surface-variant">
           No order with that reference exists in this browser. Demo orders are stored only in the browser that
-          placed them — clearing site data or switching devices will hide them. If you completed a hosted payment,
+          placed them. Clearing site data or switching devices will hide them. If you completed a hosted payment,
           contact the studio with your confirmation email and we’ll trace the order.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
@@ -126,11 +126,11 @@ export default function OrderConfirmation() {
       <section className="mb-10 border-b border-glass-stroke pb-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="eyebrow">
+            <h1 className="font-display text-display font-medium leading-[1.02] text-ink">Order confirmed</h1>
+            <p className="lede-small mt-3">
               Order {order.id}
               {order.simulated ? ' · Demo order' : ''}
             </p>
-            <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Order confirmed</h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-on-surface-variant">
               Thank you for your order. A receipt is on its way to{' '}
               <span className="text-on-surface">{customer.email || 'your inbox'}</span>.
@@ -258,7 +258,7 @@ export default function OrderConfirmation() {
               <dl className="space-y-3 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="shrink-0 text-outline">Email</dt>
-                  <dd className="break-all text-right text-on-surface">{customer.email || '—'}</dd>
+                  <dd className="break-all text-right text-on-surface">{customer.email || 'Not provided'}</dd>
                 </div>
                 {customer.phone ? (
                   <div className="flex justify-between gap-4">
@@ -284,7 +284,7 @@ export default function OrderConfirmation() {
 
               <p className="text-xs leading-relaxed text-outline">
                 {order.simulated
-                  ? 'Demo order — no payment was taken and no card details were collected. This receipt is stored only in this browser.'
+                  ? 'Demo order: no payment was taken and no card details were collected. This receipt is stored only in this browser.'
                   : 'Payment was processed by our payment partner. Card details never touch Runekrest servers.'}
               </p>
             </section>

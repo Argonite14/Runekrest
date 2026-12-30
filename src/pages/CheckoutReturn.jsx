@@ -19,8 +19,8 @@ function StatusPanel({ icon, label, title, children }) {
     <main className="page-shell relative z-10 pb-28 pt-32 md:pt-40">
       <div className="panel mx-auto max-w-2xl p-10 text-center md:p-14 animate-fade-up">
         <span className="material-symbols-outlined mb-5 text-4xl text-outline">{icon}</span>
-        <p className="eyebrow">{label}</p>
-        <h1 className="mb-4 mt-3 font-display text-3xl text-on-surface md:text-4xl">{title}</h1>
+        <h1 className="font-display text-3xl text-ink md:text-4xl">{title}</h1>
+        <p className="lede-small mb-4 mt-2">{label}</p>
         {children}
       </div>
     </main>
@@ -151,14 +151,14 @@ export default function CheckoutReturn() {
         </div>
         <p className="mb-8 text-base leading-relaxed text-on-surface-variant">
           If payment completed with {CHECKOUT_PROVIDER_LABEL}, the confirmation may take a moment to arrive. Try
-          again below — your cart stays untouched until the order is confirmed.
+          again below. Your cart stays untouched until the order is confirmed.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row">
           <button type="button" onClick={handleRetry} className="btn-primary">
             Try again
           </button>
           <Link to="/support" className="btn-ghost">
-            Read the field manual
+            Read the maker’s promise
           </Link>
         </div>
         <p className="meta mt-6 text-xs text-outline">
@@ -180,8 +180,8 @@ export default function CheckoutReturn() {
             </div>
           </div>
 
-          <p className="eyebrow">Verifying payment</p>
-          <h1 className="mb-6 mt-2 font-display text-3xl text-on-surface">Confirming your order</h1>
+          <h1 className="font-display text-3xl text-ink">Confirming your order</h1>
+          <p className="lede-small mb-6 mt-2">Verifying payment</p>
 
           <ul className="mb-7 w-full max-w-sm space-y-3 text-left text-sm">
             {VERIFY_STEPS.map((step, index) => {

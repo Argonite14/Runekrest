@@ -2,25 +2,28 @@ import { Link } from 'react-router-dom';
 import { STORE, IS_MOCK_CHECKOUT } from '../lib/config';
 import { formatMoney } from '../lib/format';
 import useDocumentTitle from '../hooks/useDocumentTitle';
-import Reveal from '../components/Reveal';
 
 const SECTIONS = [
-  { id: 'shipping', title: 'Shipping & delivery', icon: 'local_shipping' },
-  { id: 'returns', title: 'Returns', icon: 'assignment_return' },
-  { id: 'warranty', title: 'Warranty', icon: 'verified_user' },
-  { id: 'faq', title: 'FAQ', icon: 'help' },
-  { id: 'terms', title: 'Terms', icon: 'gavel' },
-  { id: 'privacy', title: 'Privacy', icon: 'shield_lock' },
+  { id: 'shipping', title: 'Shipping & delivery' },
+  { id: 'returns', title: 'Returns' },
+  { id: 'warranty', title: 'Warranty & repairs' },
+  { id: 'faq', title: 'Questions' },
+  { id: 'terms', title: 'Terms' },
+  { id: 'privacy', title: 'Privacy' },
 ];
 
 const FAQ_ITEMS = [
   {
-    q: 'How do I choose the right size?',
-    a: 'Apparel and footwear run true to size. The Sigil Heavyweight Tee is cut with a structured box pattern — if you prefer a closer fit, size down; if you layer over hoodies, size up. Runestride Footwear uses EU sizing; if you sit between sizes, take the larger one. The Aether Headphones ship with one detachable braided cable in your chosen termination.',
+    q: 'Which switch type do the keyboards use?',
+    a: 'All keyboards use standard MX-compatible 5-pin switches on a hot-swap PCB, so you can change switches at any time with a switch puller and no soldering. Boards ship with factory-lubed linear switches unless otherwise noted on the product page.',
   },
   {
-    q: 'Are numbered editions restocked?',
-    a: 'No. The Chronos Rune Watch is capped at fifty pieces, and each Talisman RK-880 is hand-numbered. Once the stock for an edition reaches zero, that run is retired. Standard apparel and footwear are restocked when fabrication capacity allows.',
+    q: 'Which layouts and keycaps are supported?',
+    a: 'The Kiruna 65 is a 65% ANSI layout and the Ledger TKL is a tenkeyless ANSI layout. Both accept standard MX-compatible keycaps. Keycaps are not included; the plate and stabiliser mounts follow standard spacing.',
+  },
+  {
+    q: 'How do I remap keys?',
+    a: 'Keyboards and the Foundry Pad run QMK and VIA over USB-C. You can remap keys, layers and the rotary encoder in the browser or with open-source tools. No account or vendor software is required, and the board works without any configuration out of the box.',
   },
   {
     q: 'Is checkout secure?',
@@ -39,8 +42,8 @@ const FAQ_ITEMS = [
     a: 'Enter a promo code in your cart or at checkout. One code applies per order and codes cannot be stacked. During the demo, RUNE10 takes 10% off merchandise and NORTH50 takes $50 off orders of $500 or more. Real codes are validated by the backend and re-checked when the order is authorized.',
   },
   {
-    q: 'When is the Void Carry Case released?',
-    a: 'The Void Carry Case is scheduled for spring 2027. Send a message through the contact page and we will let you know when it is available.',
+    q: 'When is the Field Case released?',
+    a: 'The Field Case is scheduled for spring 2027. Send a message through the contact page and we will let you know when it is available.',
   },
   {
     q: 'How do I track my order?',
@@ -50,23 +53,16 @@ const FAQ_ITEMS = [
   },
 ];
 
-function SectionHeading({ title, icon }) {
-  return (
-    <div className="mb-6 flex items-center gap-4 border-b border-glass-stroke pb-5">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-glass-stroke text-outline">
-        <span className="material-symbols-outlined text-xl">{icon}</span>
-      </div>
-      <h2 className="font-display text-2xl leading-tight text-on-surface md:text-3xl">{title}</h2>
-    </div>
-  );
+function SectionHeading({ title }) {
+  return <h2 className="mb-6 font-display text-3xl leading-tight text-ink md:text-4xl">{title}</h2>;
 }
 
 function SubHeading({ children }) {
-  return <h3 className="mb-3 mt-8 text-base font-medium text-on-surface first:mt-0">{children}</h3>;
+  return <h3 className="mb-3 mt-8 text-base font-semibold text-ink first:mt-0">{children}</h3>;
 }
 
 export default function Support() {
-  useDocumentTitle('Support | Runekrest');
+  useDocumentTitle('Maker’s promise & support | Runekrest');
 
   const standard = STORE.shippingMethods[0];
   const express = STORE.shippingMethods[1];
@@ -74,48 +70,43 @@ export default function Support() {
   return (
     <main className="page-shell relative z-10 pb-24 pt-28 md:pt-36">
       {/* Page header */}
-      <section className="mb-12 border-b border-glass-stroke pb-10">
-        <div className="max-w-2xl">
-          <p className="eyebrow">Client care</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">Field manual</h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-surface-variant">
-            Shipping times, returns, warranty coverage and the details behind every order. If the answer isn’t
-            here, the studio is always happy to help.
-          </p>
+      <section className="mb-12 grid grid-cols-1 gap-6 border-b border-ink pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-display font-medium leading-[1.02] text-ink">The maker’s promise.</h1>
         </div>
+        <p className="max-w-xl text-base leading-relaxed text-muted lg:col-span-5">
+          We stand behind everything we make. Here is what that means in practice: how orders are sent, what happens
+          if something isn’t right, and how we keep objects working for years.
+        </p>
       </section>
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 xl:gap-10">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 xl:gap-14">
         {/* Table of contents */}
         <aside className="lg:sticky lg:top-24 lg:col-span-3">
-          <nav aria-label="Field manual sections" className="panel p-5 md:p-6">
-            <p className="mb-3 text-sm font-medium text-on-surface">On this page</p>
-            <ul className="space-y-1">
+          <nav aria-label="Support sections" className="border-t border-ink pt-4">
+            <p className="mb-3 text-sm font-semibold text-ink">On this page</p>
+            <ul>
               {SECTIONS.map((section) => (
                 <li key={section.id}>
                   <Link
                     to={`/support#${section.id}`}
-                    className="group flex items-center justify-between gap-3 border-b border-glass-stroke py-2.5 text-sm text-on-surface-variant transition-colors duration-150 hover:text-primary"
+                    className="block border-b border-rule py-2.5 text-sm text-muted transition-colors duration-150 hover:text-ink"
                   >
                     {section.title}
-                    <span className="material-symbols-outlined text-base text-outline transition-colors duration-150 group-hover:text-primary">
-                      arrow_forward
-                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-6 border-t border-glass-stroke pt-5">
-              <p className="mb-2 text-sm font-medium text-on-surface">Contact</p>
+            <div className="mt-6 border-t border-rule pt-5">
+              <p className="mb-2 text-sm font-semibold text-ink">Contact</p>
               <a
                 href={`mailto:${STORE.email}`}
-                className="break-all text-sm text-primary transition-colors duration-150 hover:text-on-surface"
+                className="break-all text-sm text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
               >
                 {STORE.email}
               </a>
               <Link to="/contact" className="btn-ghost mt-4 w-full">
-                <span className="material-symbols-outlined text-base">alternate_email</span>
                 Contact the studio
               </Link>
             </div>
@@ -123,89 +114,80 @@ export default function Support() {
         </aside>
 
         {/* Sections */}
-        <div className="space-y-6 lg:col-span-9">
+        <div className="lg:col-span-9">
           {/* Shipping */}
-          <Reveal as="section" id="shipping" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Shipping & delivery" icon="local_shipping" />
-            <p className="text-sm leading-relaxed text-on-surface-variant md:text-base">
+          <section id="shipping" className="scroll-mt-24 border-t border-ink pb-12">
+            <SectionHeading title="Shipping & delivery" />
+            <p className="text-base leading-relaxed text-muted">
               Every order is inspected, packed and handed to the courier within 48 hours of payment (Monday–Friday,
               excluding Norwegian public holidays). Orders placed on weekends are processed on the next business
               day.
             </p>
 
             <SubHeading>Delivery options</SubHeading>
-            <div className="overflow-x-auto rounded-lg border border-glass-stroke">
+            <div className="overflow-x-auto border border-rule">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-glass-stroke bg-obsidian-deep/50">
-                    <th className="px-4 py-3 font-medium text-outline">Method</th>
-                    <th className="px-4 py-3 font-medium text-outline">Estimated time</th>
-                    <th className="px-4 py-3 font-medium text-outline">Cost</th>
+                  <tr className="border-b border-rule">
+                    <th className="px-4 py-3 font-semibold text-ink">Method</th>
+                    <th className="px-4 py-3 font-semibold text-ink">Estimated time</th>
+                    <th className="px-4 py-3 font-semibold text-ink">Cost</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-glass-stroke">
-                    <td className="px-4 py-3 text-on-surface">{standard.name}</td>
-                    <td className="px-4 py-3 text-on-surface-variant">{standard.eta}</td>
-                    <td className="px-4 py-3 text-on-surface">
+                  <tr className="border-b border-rule">
+                    <td className="px-4 py-3 text-ink">{standard.name}</td>
+                    <td className="px-4 py-3 text-muted">{standard.eta}</td>
+                    <td className="px-4 py-3 text-ink">
                       {formatMoney(standard.price)}
-                      <span className="mt-0.5 block text-xs text-primary">
+                      <span className="mt-0.5 block text-xs text-accent">
                         Free over {formatMoney(STORE.freeShippingThreshold)}
                       </span>
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-3 text-on-surface">{express.name}</td>
-                    <td className="px-4 py-3 text-on-surface-variant">{express.eta}</td>
-                    <td className="px-4 py-3 text-on-surface">{formatMoney(express.price)}</td>
+                    <td className="px-4 py-3 text-ink">{express.name}</td>
+                    <td className="px-4 py-3 text-muted">{express.eta}</td>
+                    <td className="px-4 py-3 text-ink">{formatMoney(express.price)}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
-            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-on-surface-variant">
-              <li className="flex items-start gap-3">
-                <span className="material-symbols-outlined mt-0.5 shrink-0 text-lg text-outline">check_circle</span>
-                <span>
-                  Tracking is emailed the moment the shipping label is created. Standard parcels are tracked door
-                  to door; Express requires a signature on delivery.
-                </span>
+            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-muted">
+              <li className="border-l-2 border-rule pl-4">
+                Tracking is emailed the moment the shipping label is created. Standard parcels are tracked door to
+                door; Express requires a signature on delivery.
               </li>
-              <li className="flex items-start gap-3">
-                <span className="material-symbols-outlined mt-0.5 shrink-0 text-lg text-outline">check_circle</span>
-                <span>
-                  We currently ship to Norway, the United States, the United Kingdom, Canada, the EU, Australia,
-                  Japan and Singapore. Other destinations can be arranged through the contact page.
-                </span>
+              <li className="border-l-2 border-rule pl-4">
+                We currently ship to Norway, the United States, the United Kingdom, Canada, the EU, Australia, Japan
+                and Singapore. Other destinations can be arranged through the contact page.
               </li>
-              <li className="flex items-start gap-3">
-                <span className="material-symbols-outlined mt-0.5 shrink-0 text-lg text-outline">check_circle</span>
-                <span>
-                  International orders may attract import duties and taxes charged by the destination customs
-                  authority. These are the responsibility of the recipient and are not included in the order total.
-                </span>
+              <li className="border-l-2 border-rule pl-4">
+                International orders may attract import duties and taxes charged by the destination customs
+                authority. These are the responsibility of the recipient and are not included in the order total.
               </li>
             </ul>
-          </Reveal>
+          </section>
 
           {/* Returns */}
-          <Reveal as="section" id="returns" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Returns" icon="assignment_return" />
-            <p className="text-sm leading-relaxed text-on-surface-variant md:text-base">
-              If something isn’t right, you have <span className="text-primary">30 days from delivery</span> to return
-              it. Items must be unused, in their original condition, with all tags, seals and packaging intact.
+          <section id="returns" className="scroll-mt-24 border-t border-ink py-12">
+            <SectionHeading title="Returns" />
+            <p className="text-base leading-relaxed text-muted">
+              If something isn’t right, you have 30 days from delivery to return it. Items must be unused, in their
+              original condition, with all tags, seals and packaging intact.
             </p>
 
             <SubHeading>Starting a return</SubHeading>
-            <ol className="space-y-3 text-sm leading-relaxed text-on-surface-variant">
+            <ol className="space-y-3 text-sm leading-relaxed text-muted">
               {[
-                'Contact the studio through the contact page or email nexus@runekrest.no with your order reference (RK-YY-XXXXX) and the reason for return.',
+                `Contact the studio through the contact page or email ${STORE.email} with your order reference (RK-YY-XXXXX) and the reason for return.`,
                 'We reply within two business days with a return authorisation number and the correct return address.',
                 'Pack the item securely, include the authorisation number inside the parcel, and send it with a tracked service.',
                 'Once inspected, we refund the merchandise total to the original payment method within 5–10 business days. Original delivery charges are refunded only when the item is faulty or incorrect.',
               ].map((step, index) => (
                 <li key={step} className="flex items-start gap-4">
-                  <span className="meta flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-glass-stroke text-xs text-outline">
+                  <span className="meta flex h-7 w-7 shrink-0 items-center justify-center border border-rule text-xs text-muted">
                     {index + 1}
                   </span>
                   <span>{step}</span>
@@ -214,74 +196,74 @@ export default function Support() {
             </ol>
 
             <SubHeading>Exclusions</SubHeading>
-            <p className="text-sm leading-relaxed text-on-surface-variant">
-              Hand-numbered or engraved pieces, worn footwear and apparel without tags, and items damaged through
-              misuse cannot be returned for change of mind. Faulty items are always handled under the warranty.
-              Return shipping is paid by the customer unless the item arrived damaged or incorrect.
+            <p className="text-sm leading-relaxed text-muted">
+              Hand-numbered or engraved pieces, used switches and keycaps, and items damaged through misuse cannot be
+              returned for change of mind. Faulty items are always handled under the warranty. Return shipping is
+              paid by the customer unless the item arrived damaged or incorrect.
             </p>
-          </Reveal>
+          </section>
 
           {/* Warranty */}
-          <Reveal as="section" id="warranty" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Warranty" icon="verified_user" />
-            <p className="text-sm leading-relaxed text-on-surface-variant md:text-base">
-              Every Runekrest piece carries a <span className="text-primary">two-year limited warranty</span> from the
-              date of delivery against defects in materials and workmanship under normal use.
+          <section id="warranty" className="scroll-mt-24 border-t border-ink py-12">
+            <SectionHeading title="Warranty & repairs" />
+            <p className="text-base leading-relaxed text-muted">
+              Every Runekrest piece carries a two-year limited warranty from the date of delivery against defects in
+              materials and workmanship under normal use.
             </p>
 
             <SubHeading>What’s covered</SubHeading>
-            <ul className="grid gap-3 text-sm leading-relaxed text-on-surface-variant sm:grid-cols-2">
+            <ul className="grid gap-3 text-sm leading-relaxed text-muted sm:grid-cols-2">
               {[
-                'Chronos Rune Watch — movement, hands, crown and crystal delamination',
-                'Aether Headphones — drivers, housing and factory cabling',
-                'Sigil Heavyweight Tee & Runestride Footwear — stitching, seams and hardware',
-                'Talisman RK-880 — structure, inlay seating and engraving integrity',
+                'Kiruna 65 and Ledger TKL: case threads, PCB, hot-swap sockets and factory assembly',
+                'Foundry Pad: PCB, encoder and case hardware',
+                'Bench Wrist Rest: timber splitting and cork base separation',
+                'Tray No. 1 and Rule No. 1: stitching, edge finish and etching',
               ].map((line) => (
-                <li key={line} className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined mt-0.5 shrink-0 text-base text-outline">check</span>
+                <li key={line} className="flex items-start gap-3">
+                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 bg-accent"></span>
                   <span>{line}</span>
                 </li>
               ))}
             </ul>
 
             <SubHeading>What’s not covered</SubHeading>
-            <p className="text-sm leading-relaxed text-on-surface-variant">
-              Accidental damage, cosmetic wear such as scratches and patina, water damage beyond the stated rating,
-              damage from unauthorised repair or modification, and normal battery or pad consumption. Proof of
-              purchase from Runekrest or an authorised stockist is required.
+            <p className="text-sm leading-relaxed text-muted">
+              Accidental damage, cosmetic wear such as patina, scratches or darkened brass, damage from
+              unauthorised repair or modification, and normal consumable wear. Proof of purchase from Runekrest is
+              required.
             </p>
 
             <SubHeading>Making a claim</SubHeading>
-            <p className="text-sm leading-relaxed text-on-surface-variant">
+            <p className="text-sm leading-relaxed text-muted">
               Send your order reference, a description of the fault and clear photographs through the contact page.
               We will repair the item, replace it with an equivalent piece where available, or refund the purchase
-              price if neither is possible. Out-of-warranty servicing is available for watches and headphones at
-              cost — request a service estimate any time.
+              price if neither is possible. Out-of-warranty servicing and spare parts are available at cost. Ask
+              the studio any time.
             </p>
-          </Reveal>
+          </section>
 
           {/* FAQ */}
-          <Reveal as="section" id="faq" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Frequently asked questions" icon="help" />
-            <div className="border-t border-glass-stroke">
+          <section id="faq" className="scroll-mt-24 border-t border-ink py-12">
+            <SectionHeading title="Questions" />
+            <div className="border-t border-rule">
               {FAQ_ITEMS.map((item) => (
-                <details key={item.q} className="group border-b border-glass-stroke">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-medium text-on-surface transition-colors duration-150 hover:text-primary [&::-webkit-details-marker]:hidden">
+                <details key={item.q} className="group border-b border-rule">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-ink transition-colors duration-150 hover:text-accent [&::-webkit-details-marker]:hidden">
                     <span>{item.q}</span>
-                    <span className="material-symbols-outlined shrink-0 text-lg text-outline transition-transform duration-200 group-open:rotate-180">
-                      expand_more
+                    <span aria-hidden="true" className="shrink-0 text-lg font-normal text-muted">
+                      +
                     </span>
                   </summary>
-                  <p className="pb-5 pr-8 text-sm leading-relaxed text-on-surface-variant">{item.a}</p>
+                  <p className="pb-5 pr-8 text-sm leading-relaxed text-muted">{item.a}</p>
                 </details>
               ))}
             </div>
-          </Reveal>
+          </section>
 
           {/* Terms */}
-          <Reveal as="section" id="terms" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Terms" icon="gavel" />
-            <div className="space-y-5 text-sm leading-relaxed text-on-surface-variant md:text-base">
+          <section id="terms" className="scroll-mt-24 border-t border-ink py-12">
+            <SectionHeading title="Terms" />
+            <div className="space-y-5 text-sm leading-relaxed text-muted md:text-base">
               <p>
                 All prices are shown in US dollars (USD) and exclude sales tax and delivery unless stated otherwise.
                 Estimated tax is calculated at checkout; the final amount is confirmed before payment. We reserve
@@ -290,9 +272,8 @@ export default function Support() {
               </p>
               <p>
                 Your order is an offer to buy. Acceptance occurs only when the order is confirmed and a receipt is
-                issued. Until then, stock is not reserved and an item may sell out while an order is pending. Each
-                numbered edition is limited to the quantity stated on its product page, and we may limit quantities
-                per customer.
+                issued. Until then, stock is not reserved and an item may sell out while an order is pending. Limited
+                runs are capped at the quantity stated on the product page, and we may limit quantities per customer.
               </p>
               <p>
                 Promotional codes are valid for one use per order, cannot be combined, and may be withdrawn at any
@@ -305,26 +286,23 @@ export default function Support() {
               </p>
             </div>
             {IS_MOCK_CHECKOUT ? (
-              <div className="mt-7 flex items-start gap-3 rounded-lg border border-primary/25 bg-primary/5 px-4 py-3.5">
-                <span className="material-symbols-outlined shrink-0 text-lg text-primary">science</span>
-                <p className="text-sm leading-relaxed text-on-surface-variant">
-                  <span className="font-medium text-on-surface">Demo notice.</span> Checkout currently runs in demo
-                  mode. Orders placed here are demonstrations only, are not binding, and are stored solely in this
-                  browser.
+              <div className="mt-7 border-l-2 border-accent bg-paper-2 px-4 py-3.5">
+                <p className="text-sm leading-relaxed text-muted">
+                  <span className="font-semibold text-ink">Demo notice.</span> Checkout currently runs in demo mode.
+                  Orders placed here are demonstrations only, are not binding, and are stored solely in this browser.
                 </p>
               </div>
             ) : null}
-          </Reveal>
+          </section>
 
           {/* Privacy */}
-          <Reveal as="section" id="privacy" className="panel scroll-mt-24 p-6 md:p-9">
-            <SectionHeading title="Privacy" icon="shield_lock" />
-            <div className="space-y-5 text-sm leading-relaxed text-on-surface-variant md:text-base">
+          <section id="privacy" className="scroll-mt-24 border-t border-ink py-12">
+            <SectionHeading title="Privacy" />
+            <div className="space-y-5 text-sm leading-relaxed text-muted md:text-base">
               <p>
                 We collect only what an order needs: your name, email address, optional phone number and shipping
-                address, plus the contents of any message you send through the contact form or newsletter form. We
-                use it to fulfil orders, provide support and — only if you subscribe — send occasional updates about
-                new releases. You can unsubscribe at any time.
+                address, plus the contents of any message you send through the contact form. We use it to fulfil
+                orders and provide support. We do not run a mailing list from this site.
               </p>
               <p>
                 Payment card details are never entered on or transmitted through Runekrest servers. When hosted
@@ -334,29 +312,28 @@ export default function Support() {
               <p>
                 {IS_MOCK_CHECKOUT
                   ? 'In this demo build, your cart, applied promo code and order receipts are stored only in this browser’s localStorage. Nothing is sent to a server. Clearing site data removes them permanently.'
-                  : 'Your cart is kept in this browser’s localStorage so it survives a refresh. Contact and newsletter messages are transmitted to our backend for handling.'}
+                  : 'Your cart is kept in this browser’s localStorage so it survives a refresh. Contact messages are transmitted to our backend for handling.'}
               </p>
               <p>
                 We do not sell personal data. To request a copy of the data we hold about you, or to ask us to erase
                 it, contact the studio.
               </p>
             </div>
-          </Reveal>
+          </section>
 
           {/* Closing CTA */}
-          <section className="panel p-8 text-center md:p-10">
-            <p className="eyebrow">Still need help?</p>
-            <h2 className="mb-4 mt-3 font-display text-2xl text-on-surface md:text-4xl">Get in touch</h2>
-            <p className="mx-auto mb-8 max-w-lg text-sm leading-relaxed text-on-surface-variant md:text-base">
-              Order questions, sizing advice, warranty claims or press enquiries — send us a message and we’ll reply
+          <section className="border-t border-ink pt-10">
+            <h2 className="font-display text-3xl font-medium leading-tight text-ink md:text-4xl">Still need help?</h2>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-muted">
+              Order questions, sizing advice, warranty claims or press enquiries? Send us a message and we’ll reply
               within two business days.
             </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary">
                 Contact the studio
               </Link>
               <Link to="/shop" className="btn-ghost">
-                Browse the shop
+                Browse the collection
               </Link>
             </div>
           </section>

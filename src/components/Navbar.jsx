@@ -6,10 +6,10 @@ import useLockBodyScroll from '../hooks/useLockBodyScroll';
 import useEscapeKey from '../hooks/useEscapeKey';
 
 const navLinks = [
-  { name: 'Shop', path: '/shop' },
-  { name: 'About', path: '/about' },
+  { name: 'Collection', path: '/shop' },
+  { name: 'Craft', path: '/craft' },
+  { name: 'Studio', path: '/about' },
   { name: 'Support', path: '/support' },
-  { name: 'Contact', path: '/contact' },
 ];
 
 function isLinkActive(pathname, path) {
@@ -42,42 +42,29 @@ export default function Navbar() {
     openCart();
   };
 
-  const desktopLinkClass = (path) => {
-    const active = isLinkActive(pathname, path);
-    return `inline-flex h-8 items-center border-b text-sm transition-colors duration-150 ${
-      active
-        ? 'border-primary font-medium text-on-surface'
-        : 'border-transparent text-on-surface-variant hover:text-on-surface'
+  const linkClass = (path) =>
+    `inline-flex h-full items-center border-b-2 text-sm transition-colors duration-150 ${
+      isLinkActive(pathname, path)
+        ? 'border-accent font-medium text-ink'
+        : 'border-transparent text-muted hover:text-ink'
     }`;
-  };
-
-  const mobileLinkClass = (path) => {
-    const active = isLinkActive(pathname, path);
-    return `text-lg transition-colors duration-150 ${
-      active ? 'font-medium text-primary' : 'text-on-surface-variant hover:text-on-surface'
-    }`;
-  };
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-stroke bg-background/85 backdrop-blur-md">
-        <nav aria-label="Primary" className="page-shell flex h-16 items-center justify-between gap-4">
-          <Link
-            to="/"
-            onClick={closeMobileMenu}
-            className="flex shrink-0 items-center gap-2.5 text-on-surface"
-          >
-            <Logomark className="h-6 w-6 text-primary" />
-            <span className="font-display text-xl font-medium leading-none tracking-tight md:text-2xl">Runekrest</span>
+      <header className="site-header border-b border-rule bg-paper">
+        <nav aria-label="Primary" className="page-shell flex h-full items-center justify-between gap-4">
+          <Link to="/" onClick={closeMobileMenu} className="flex shrink-0 items-center gap-3 text-ink">
+            <Logomark className="h-6 w-6 text-accent" />
+            <span className="font-display text-2xl font-medium leading-none tracking-tight">Runekrest</span>
           </Link>
 
-          <div className="hidden items-center gap-8 md:flex">
+          <div className="hidden h-full items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 aria-current={isLinkActive(pathname, link.path) ? 'page' : undefined}
-                className={desktopLinkClass(link.path)}
+                className={linkClass(link.path)}
               >
                 {link.name}
               </Link>
@@ -88,26 +75,24 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleOpenCart}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface"
+              className="inline-flex h-11 items-center gap-2 border border-rule px-3 text-sm text-ink transition-colors duration-150 hover:border-ink"
               aria-label={`Open cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}`}
             >
-              <span className="material-symbols-outlined text-xl">shopping_bag</span>
-              {itemCount > 0 ? (
-                <span className="meta absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded bg-primary px-1 text-[10px] font-medium leading-none text-on-primary">
-                  {itemCount > 99 ? '99+' : itemCount}
-                </span>
-              ) : null}
+              <span>Cart</span>
+              <span className="meta text-muted" aria-hidden="true">
+                ({itemCount > 99 ? '99+' : itemCount})
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant transition-colors duration-150 hover:bg-surface-container hover:text-on-surface md:hidden"
+              className="inline-flex h-11 items-center border border-rule px-3 text-sm text-ink transition-colors duration-150 hover:border-ink md:hidden"
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-menu"
             >
-              <span className="material-symbols-outlined text-xl">{mobileMenuOpen ? 'close' : 'menu'}</span>
+              {mobileMenuOpen ? 'Close' : 'Menu'}
             </button>
           </div>
         </nav>
@@ -115,33 +100,36 @@ export default function Navbar() {
 
       {/*
         Mobile drawer is rendered outside <header> on purpose: the header's
-        backdrop-filter creates a containing block that would clip a fixed child.
+        stacking context would otherwise clip the fixed panel.
       */}
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto border-t border-glass-stroke bg-background/95 backdrop-blur-lg animate-fade-in md:hidden"
+          className="menu-panel overflow-y-auto border-t border-rule bg-paper animate-fade-in md:hidden"
         >
-          <div className="page-shell flex min-h-full flex-col justify-center items-start gap-6 py-10">
+          <div className="page-shell flex min-h-full flex-col justify-center items-start gap-2 py-10">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={closeMobileMenu}
                 aria-current={isLinkActive(pathname, link.path) ? 'page' : undefined}
-                className={mobileLinkClass(link.path)}
+                className="w-full border-b border-rule py-5 font-display text-3xl text-ink transition-colors duration-150 hover:text-accent"
               >
                 {link.name}
               </Link>
             ))}
 
-            <button
-              type="button"
-              onClick={handleOpenCart}
-              className="btn-ghost mt-4 w-full px-5 py-3"
+            <Link
+              to="/contact"
+              onClick={closeMobileMenu}
+              className="w-full border-b border-rule py-5 font-display text-3xl text-ink transition-colors duration-150 hover:text-accent"
             >
-              <span className="material-symbols-outlined text-lg">shopping_bag</span>
-              Cart{itemCount > 0 ? ` (${itemCount})` : ''}
+              Contact
+            </Link>
+
+            <button type="button" onClick={handleOpenCart} className="btn-ghost mt-8 w-full">
+              View cart{itemCount > 0 ? ` (${itemCount})` : ''}
             </button>
           </div>
         </div>

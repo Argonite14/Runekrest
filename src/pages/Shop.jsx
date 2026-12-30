@@ -4,7 +4,6 @@ import { useCatalog } from '../context/CatalogContext';
 import { UPCOMING_DROPS } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import UpcomingCard from '../components/UpcomingCard';
-import Reveal from '../components/Reveal';
 import useDocumentTitle from '../hooks/useDocumentTitle';
 
 const SORT_OPTIONS = [
@@ -31,7 +30,7 @@ function sortBuyable(list, sort) {
 }
 
 export default function Shop() {
-  useDocumentTitle('Shop | Runekrest');
+  useDocumentTitle('Collection | Runekrest');
   const { products, categories, status, error, reload } = useCatalog();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -104,24 +103,25 @@ export default function Shop() {
   return (
     <main className="page-shell relative z-10 pb-24 pt-28 md:pt-36">
       {/* Page header */}
-      <section className="mb-10 border-b border-glass-stroke pb-10">
-        <div className="max-w-2xl">
-          <p className="eyebrow">{activeCategoryData ? `Collection · ${activeCategoryData.label}` : 'Collection'}</p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.05] text-on-surface md:text-6xl">The archives</h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-on-surface-variant">
-            {activeCategoryData
-              ? activeCategoryData.description
-              : 'Precision instruments, technical apparel and objects of daily ritual — where ancestral geometry meets modern fabrication.'}
-          </p>
+      <section className="mb-10 grid grid-cols-1 gap-6 border-b border-ink pb-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-display font-medium leading-[1.02] text-ink">
+            {activeCategoryData ? activeCategoryData.label : 'The collection.'}
+          </h1>
         </div>
+        <p className="max-w-xl text-base leading-relaxed text-muted lg:col-span-5">
+          {activeCategoryData
+            ? activeCategoryData.description
+            : 'Mechanical keyboards, macro pads and desk tools made in small runs. Honest materials, repairable construction, and nothing added without reason.'}
+        </p>
       </section>
 
       {/* Toolbar: categories, search, sort */}
-      <div className="sticky top-16 z-30 -mx-6 mb-8 border-b border-glass-stroke bg-background/95 px-6 py-4 backdrop-blur md:mx-0 md:rounded-lg md:border md:px-5">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <div className="mb-8 border-y border-rule py-4">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
           <nav
             aria-label="Filter products by category"
-            className="scroll-hide flex max-w-full gap-1 self-start overflow-x-auto rounded-lg border border-glass-stroke bg-surface-container-low p-1"
+            className="scroll-hide flex max-w-full gap-6 self-start overflow-x-auto"
           >
             {[{ id: 'all', label: 'All' }, ...categories].map((category) => {
               const active = activeCategory === category.id;
@@ -134,35 +134,35 @@ export default function Shop() {
                   type="button"
                   onClick={() => updateParams({ category: category.id })}
                   aria-pressed={active}
-                  className={`flex items-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm transition-colors duration-150 ${
+                  className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-1 text-sm transition-colors duration-150 ${
                     active
-                      ? 'bg-primary font-medium text-on-primary'
-                      : 'text-on-surface-variant hover:text-on-surface'
+                      ? 'border-accent font-semibold text-ink'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
                   {category.label}
-                  <span className={`meta text-xs ${active ? 'opacity-70' : 'text-outline'}`}>{count}</span>
+                  <span className="meta text-xs text-muted">{count}</span>
                 </button>
               );
             })}
           </nav>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:gap-6">
-            <div className="relative flex-1 sm:w-60 sm:flex-none">
-              <span className="material-symbols-outlined pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-lg text-outline">
-                search
-              </span>
+            <div className="flex-1 sm:w-56 sm:flex-none">
+              <label htmlFor="shop-search" className="sr-only">
+                Search products
+              </label>
               <input
+                id="shop-search"
                 type="search"
                 value={query}
                 onChange={(event) => updateParams({ q: event.target.value })}
                 placeholder="Search products"
-                aria-label="Search products"
-                className="w-full border-0 border-b border-outline/30 bg-transparent py-2 pl-7 pr-2 text-sm text-on-surface transition-colors duration-150 placeholder:text-outline/70 focus:border-primary focus:outline-none"
+                className="w-full border-0 border-b border-rule bg-transparent py-2 text-sm text-ink transition-colors duration-150 placeholder:text-muted focus:border-ink focus:outline-none"
               />
             </div>
 
-            <div className="relative shrink-0">
+            <div className="shrink-0">
               <label htmlFor="shop-sort" className="sr-only">
                 Sort products
               </label>
@@ -170,7 +170,7 @@ export default function Shop() {
                 id="shop-sort"
                 value={sort}
                 onChange={(event) => updateParams({ sort: event.target.value })}
-                className="w-full cursor-pointer appearance-none border-0 border-b border-outline/30 bg-transparent py-2 pl-0 pr-7 text-sm text-on-surface-variant transition-colors duration-150 focus:border-primary focus:outline-none sm:w-48"
+                className="w-full cursor-pointer appearance-none border-0 border-b border-rule bg-transparent py-2 pr-6 text-sm text-ink transition-colors duration-150 focus:border-ink focus:outline-none sm:w-48"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -178,9 +178,6 @@ export default function Shop() {
                   </option>
                 ))}
               </select>
-              <span className="material-symbols-outlined pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-lg text-outline">
-                expand_more
-              </span>
             </div>
           </div>
         </div>
@@ -188,19 +185,18 @@ export default function Shop() {
 
       {/* Result meta */}
       {status === 'ready' ? (
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm text-outline">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
           <span>
-            Showing <span className="tabular-nums text-on-surface">{filtered.length}</span> of{' '}
-            <span className="tabular-nums">{catalog.length}</span> products
-            {query.trim() ? <span className="text-on-surface-variant"> for “{query.trim()}”</span> : null}
+            Showing <span className="tabular-nums text-ink">{filtered.length}</span> of{' '}
+            <span className="tabular-nums">{catalog.length}</span> objects
+            {query.trim() ? <span> for “{query.trim()}”</span> : null}
           </span>
           {hasActiveFilters ? (
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1.5 text-primary transition-colors duration-150 hover:text-on-surface"
+              className="text-sm text-ink underline decoration-accent underline-offset-4 transition-colors duration-150 hover:text-accent"
             >
-              <span className="material-symbols-outlined text-base">restart_alt</span>
               Clear filters
             </button>
           ) : null}
@@ -210,27 +206,24 @@ export default function Shop() {
       {/* Catalog grid */}
       {status === 'loading' ? (
         <div
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3"
+          className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3"
           aria-label="Loading products"
           aria-busy="true"
         >
           {[0, 1, 2, 3, 4, 5].map((index) => (
-            <div key={index} className="card overflow-hidden">
-              <div className="aspect-[4/5] bg-surface-container"></div>
-              <div className="space-y-3 p-5">
-                <div className="h-5 w-2/3 rounded bg-surface-container"></div>
-                <div className="h-4 w-full rounded bg-surface-container"></div>
-                <div className="h-4 w-4/5 rounded bg-surface-container"></div>
-              </div>
+            <div key={index} className="border-t border-rule pt-4">
+              <div className="aspect-[4/3] border border-rule bg-paper-2"></div>
+              <div className="mt-5 h-6 w-2/3 bg-paper-2"></div>
+              <div className="mt-3 h-4 w-full bg-paper-2"></div>
+              <div className="mt-2 h-4 w-4/5 bg-paper-2"></div>
             </div>
           ))}
         </div>
       ) : status === 'error' ? (
         <div className="panel mx-auto max-w-xl p-10 text-center md:p-16">
-          <span className="material-symbols-outlined mb-4 text-4xl text-outline">cloud_off</span>
-          <h2 className="mb-3 font-display text-2xl text-on-surface">Couldn’t load the catalog</h2>
-          <p className="mb-8 text-sm leading-relaxed text-on-surface-variant">
-            {error || 'The catalog could not be loaded.'}
+          <h2 className="font-display text-3xl text-ink">The collection could not be loaded</h2>
+          <p className="mx-auto mb-8 mt-3 max-w-md text-sm leading-relaxed text-muted">
+            {error || 'Please try again in a moment.'}
           </p>
           <button type="button" onClick={reload} className="btn-primary">
             Try again
@@ -238,9 +231,8 @@ export default function Shop() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="panel mx-auto max-w-xl p-10 text-center md:p-16">
-          <span className="material-symbols-outlined mb-4 text-4xl text-outline">search_off</span>
-          <h2 className="mb-3 font-display text-2xl text-on-surface">No products match your search</h2>
-          <p className="mb-8 text-sm leading-relaxed text-on-surface-variant">
+          <h2 className="font-display text-3xl text-ink">Nothing matches that search</h2>
+          <p className="mx-auto mb-8 mt-3 max-w-md text-sm leading-relaxed text-muted">
             Try a broader term, or clear the filters to see the full collection.
           </p>
           <button type="button" onClick={clearFilters} className="btn-primary">
@@ -248,12 +240,14 @@ export default function Shop() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {filtered.map((product, index) => (
-            <Reveal key={product.id} delay={(index % 3) * 80} className="h-full">
-              {product.locked ? <UpcomingCard drop={product} /> : <ProductCard product={product} />}
-            </Reveal>
-          ))}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
+          {filtered.map((product, index) =>
+            product.locked ? (
+              <UpcomingCard key={product.id} drop={product} index={index} />
+            ) : (
+              <ProductCard key={product.id} product={product} index={index} />
+            ),
+          )}
         </div>
       )}
     </main>
